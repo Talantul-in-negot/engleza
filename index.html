@@ -331,12 +331,12 @@ function drawSnd(){$('#snd').textContent='Sunet: '+(SND?'pornit':'oprit');$('#sn
 $('#snd').onclick=()=>{SND=!SND;sv('snd',SND);drawSnd();if(SND)ding(true)};drawSnd();
 const SYN='speechSynthesis' in window;
 let VOICE=null;
-const FEM=/(libby|sonia|jenny|aria|ava|emma|amy|samantha|karen|moira|serena|tessa|zira|hazel|susan|fiona|allison|joanna|salli|kendra|female)/i,MAL=/\b(david|mark|george|ryan|thomas|guy|daniel|alex|fred|oliver|james|richard|brian|eric|male)\b/i;
+const FEM=/(google us english|google uk english female|libby|sonia|jenny|aria|ava|emma|amy|samantha|karen|moira|serena|tessa|zira|hazel|susan|fiona|allison|joanna|salli|kendra|female)/i,MAL=/\b(david|mark|george|ryan|thomas|guy|daniel|alex|fred|oliver|james|richard|brian|eric|male)\b/i;
 const vscore=x=>(FEM.test(x.name)?4:0)+(/natural|online|neural/i.test(x.name)?3:0)+(/en-GB/i.test(x.lang)?1:0)-(MAL.test(x.name)&&!/female/i.test(x.name)?6:0);
 const enVoices=()=>SYN?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
 function pickVoice(){const vs=enVoices(),sv0=ld('voice','');VOICE=vs.find(x=>x.name===sv0)||[...vs].sort((a,b)=>vscore(b)-vscore(a))[0]||null;if(SYN&&$('#vsel'))drawVoices()}
 function drawVoices(){const vs=enVoices().sort((a,b)=>vscore(b)-vscore(a));$('#vsel').innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.name)}" ${VOICE&&v.name===VOICE.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Nicio voce engleză găsită</option>';
-  $('#vnote').textContent=!SYN?'Acest browser nu poate citi cu voce.':!vs.length?'Dispozitivul nu are voci englezești instalate. Pe Windows: Setări → Timp și limbă → Vorbire → adaugă voci.':VOICE&&FEM.test(VOICE.name)?'Voce aleasă automat: '+VOICE.name+'.':'Nu am găsit o voce de femeie cunoscută; alege una din listă.'}
+  $('#vnote').textContent=!SYN?'Acest browser nu poate citi cu voce.':!vs.length?'Dispozitivul nu are voci englezești instalate. Pe Windows: Setări → Timp și limbă → Vorbire → adaugă voci.':VOICE&&FEM.test(VOICE.name)?'Voce aleasă automat: '+VOICE.name+'.':(vs.length===1?'Singura voce disponibilă pe dispozitiv: '+VOICE.name+'. Folosesc aceasta.':'Nu am găsit o voce de femeie cunoscută; alege una din listă.')}
 if(SYN){speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice);setTimeout(pickVoice,0)}
 function say(t,rate=.9){if(!SYN)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VOICE?VOICE.lang:'en-GB';if(VOICE)u.voice=VOICE;u.rate=rate*.95;u.pitch=1.08;speechSynthesis.speak(u)}catch(e){}}
 const sayPrompt=q=>q.c==='irr'?q.p.split(' →')[0]:q.p.replace(/\[\[|\]\]/g,'').replace(/\s*\(.*?\)\s*/g,' ').replace('___','blank').replace(/\s+/g,' ').trim();
