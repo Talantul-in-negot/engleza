@@ -71,7 +71,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .bot .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.bot .tip{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
 .mas{position:absolute;right:12px;top:6px;width:50px;height:56px;cursor:pointer}
 #askbtn{position:fixed;right:12px;bottom:12px;z-index:30;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
-#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
+#askbtn canvas{width:72px;height:80px;display:block}#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
 @keyframes rbf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{display:none}
 .askpanel{position:fixed;right:12px;bottom:92px;z-index:60;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--ac);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.askpanel[hidden]{display:none}
@@ -639,7 +639,69 @@ const AP=E('div','askpanel');AP.id='askpanel';AP.setAttribute('role','dialog');A
 AP.innerHTML=`<div class="ahead">${ROBOT('bot')}<div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" aria-label="Închide">×</button></div><div class="achips" id="achips"></div><form class="aform" id="aform"><input type="text" id="ain" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p>`;
 document.body.append(btn,AP);
 const ain=$('#ain'),aout=$('#aout');let rt=0;
-const react=m=>{const r=btn.querySelector('svg');r.classList.remove('happy','sad');void r.getBoundingClientRect();r.classList.add(m);clearTimeout(rt);rt=setTimeout(()=>r.classList.remove('happy','sad'),2600)};
+const react=m=>{if(rbBot)return react3(m==='happy'?'happy':'worry');const r=btn.querySelector('svg');r.classList.remove('happy','sad');void r.getBoundingClientRect();r.classList.add(m);clearTimeout(rt);rt=setTimeout(()=>r.classList.remove('happy','sad'),2600)};
+  const BOTS = [];
+  function makeBot(w, h) {
+    var T = window.THREE; if (!T) return null;
+    var ren; try { ren = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return null; }
+    ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); ren.setSize(w, h);
+    ren.outputEncoding = T.sRGBEncoding;
+    var scene = new T.Scene(), cam = new T.PerspectiveCamera(28, w / h, 0.1, 50);
+    cam.position.set(0, 0.35, 7.2); cam.lookAt(0, 0.15, 0);
+    scene.add(new T.HemisphereLight(0xffffff, 0x5a6a85, 0.9));
+    var key = new T.DirectionalLight(0xffffff, 0.9); key.position.set(-3, 4, 5); scene.add(key);
+    var rim = new T.DirectionalLight(0x9cc8ff, 0.6); rim.position.set(3, 1, -3); scene.add(rim);
+    var std = function (c, r, m, e) { return new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m || 0, emissive: e || 0x000000 }); };
+    var g = new T.Group(); scene.add(g);
+    var head = new T.Group(); g.add(head);
+    // body: soft rounded shell
+    var shell = new T.Mesh(new T.SphereGeometry(1, 64, 48), std(0x3f86d8, 0.32, 0.15)); shell.scale.set(1.08, 0.95, 0.92); head.add(shell);
+    // face screen
+    var screen = new T.Mesh(new T.SphereGeometry(1, 64, 48), std(0x0f2440, 0.18, 0.3)); screen.scale.set(0.8, 0.6, 0.42); screen.position.set(0, 0.02, 0.6); head.add(screen);
+    // eyes and mouth glow
+    var glow = new T.MeshStandardMaterial({ color: 0x8ff0ff, emissive: 0x4fdcff, emissiveIntensity: 1.1, roughness: 0.3 });
+    var eyes = [-0.3, 0.3].map(function (x) { var e = new T.Mesh(new T.SphereGeometry(1, 32, 24), glow); e.scale.set(0.12, 0.17, 0.06); e.position.set(x, 0.08, 1.0); head.add(e); return e; });
+    var mouth = new T.Mesh(new T.TorusGeometry(0.15, 0.035, 12, 32, Math.PI), glow); mouth.position.set(0, -0.2, 1.0); mouth.rotation.z = Math.PI; head.add(mouth);
+    // ears, antenna
+    [-1, 1].forEach(function (s) { var ear = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.14, 32), std(0x1c4f8f, 0.35, 0.2)); ear.rotation.z = Math.PI / 2; ear.position.set(s * 1.07, 0.02, 0); head.add(ear); });
+    var stalk = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.42, 16), std(0x1c4f8f, 0.4)); stalk.position.y = 1.08; head.add(stalk);
+    var tipMat = new T.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xffb300, emissiveIntensity: 0.8, roughness: 0.3 });
+    var tip = new T.Mesh(new T.SphereGeometry(0.13, 32, 24), tipMat); tip.position.y = 1.34; head.add(tip);
+    // little arms
+    var arms = [-1, 1].map(function (s) { var a = new T.Mesh(new T.SphereGeometry(1, 32, 24), std(0x2f6fb8, 0.35, 0.1)); a.scale.set(0.16, 0.24, 0.16); a.position.set(s * 1.0, -0.62, 0.15); g.add(a); return a; });
+    var self = { el: ren.domElement, mood: 'ok', hopAt: -9, look: 0 };
+    self.setMood = function (m) {
+      self.mood = m;
+      tipMat.color.set(m === 'worry' ? 0xff8a65 : 0xffd54f); tipMat.emissive.set(m === 'worry' ? 0xff5722 : 0xffb300);
+      mouth.rotation.z = Math.PI; mouth.position.y = -0.2;
+      mouth.scale.set(m === 'happy' ? 1.35 : 1, m === 'happy' ? 1.35 : 1, 1);
+    };
+    self.hop = function (t) { self.hopAt = t; };
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    self.tick = function (t) {
+      self.lastT = t;
+      var a = still ? 0 : 1, dt = t - self.hopAt, hop = dt < 0.6 ? Math.sin(dt / 0.6 * Math.PI) * 0.35 : 0;
+      var cheer = self.mood === 'happy' && dt < 2.2 ? dt / 2.2 * Math.PI * 2 : 0;
+      g.position.y = a * (Math.sin(t * 1.8) * 0.07 + hop);
+      g.rotation.y = a * (Math.sin(t * 0.6) * 0.3 + self.look * 0.5) + cheer;
+      head.rotation.z = a * (self.mood === 'worry' ? Math.sin(t * 1.3) * 0.08 : Math.sin(t * 0.9) * 0.04);
+      var blink = (t % 4.3) < 0.13 ? 0.15 : 1;
+      eyes.forEach(function (e) { e.scale.y = 0.17 * blink; e.position.x = Math.sign(e.position.x) * 0.3 + self.look * 0.08; });
+      arms.forEach(function (arm, i) { arm.rotation.z = a * (self.mood === 'happy' && dt < 2.2 ? (i ? -1 : 1) * Math.sin(t * 9) * 0.6 : Math.sin(t * 1.8 + i) * 0.15); });
+      tipMat.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 3.5);
+      ren.render(scene, cam);
+    };
+    BOTS.push(self); return self;
+  }
+
+let rbBot=null,hdBot=null;const T0=performance.now(),clock=()=>(performance.now()-T0)/1000,vis=el=>el.isConnected&&el.offsetWidth>0;
+function init3D(){
+  rbBot=makeBot(72,80);hdBot=makeBot(46,52);if(!rbBot)return;
+  btn.replaceChildren(rbBot.el);btn.classList.add('bot3d');const hs=AP.querySelector('.ahead svg');if(hs&&hdBot)hs.replaceWith(hdBot.el);
+  addEventListener('mousemove',e=>{const l=(e.clientX/innerWidth-.5)*1.2;BOTS.forEach(x=>{x.look=l})});
+  (function loop(){const t=clock();BOTS.forEach(x=>{if(vis(x.el))x.tick(t)});requestAnimationFrame(loop)})()}
+const react3=m=>{BOTS.forEach(b=>{b.setMood(m);b.hop(clock())});clearTimeout(rt3);if(m!=='ok')rt3=setTimeout(()=>BOTS.forEach(b=>b.setMood('ok')),2600)};let rt3=0;
+if(window.THREE)init3D();else{const sc=document.createElement('script');sc.async=true;sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE&&init3D();sc.onerror=()=>{};document.head.append(sc)}
 function chips(){const h=location.hash.slice(1),l=['Când folosim Past Simple?','Cum fac negativul?','Care e trecutul lui go?','Cum se scrie verbul cu -ed?','Cum învăț cu aplicația?','Cum câștig XP?'];
   if(h==='harti')l.unshift('Cum fac întrebarea cu did?');if(h==='verbe')l.unshift('Care e trecutul lui buy?');
   $('#achips').replaceChildren(...l.slice(0,6).map(q=>{const b=E('button','',q);b.type='button';b.onclick=()=>ask(q);return b}))}
