@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past Simple – exersare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly school notebook, calm and encouraging. IDEA: a ruled copybook page, blue pen ink, yellow highlighter.
+   PICTURE: the exercise itself sits right under a modest title, as the working thing. COLOUR: white paper, ink blue #2434c9, highlighter yellow; night = graphite with light ink.
+   TYPE: Caveat for handwritten titles, Inter for reading. LAYOUT: one centred column, tabs on top, stacked cards on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13141c);--card:light-dark(#f4f6ff,#1c1e2b);--ink:light-dark(#171a3a,#e8eaf8);--mut:light-dark(#555a80,#a3a8cc);--line:light-dark(#d5d9f0,#2f3249);--ac:light-dark(#2434c9,#9aa7ff);--acfg:light-dark(#fff,#10121c);--hl:#ffe94d;--ok:light-dark(#167a36,#6fd68f);--bad:light-dark(#c62828,#ff8a80);--grn:light-dark(#2e7d32,#3d9a45);--okbg:light-dark(#e3f6e9,#183324);--badbg:light-dark(#fde8e8,#3a1d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-image:repeating-linear-gradient(transparent 0 31px,light-dark(#e6e9f8,#1e2030) 31px 32px)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+h1{font:700 clamp(40px,7vw,60px)/1.05 Caveat,cursive;margin:0;color:var(--ac)}
+h1 span{background:var(--hl);color:#171a3a;padding:0 .25em;border-radius:3px}
+h2{font:700 30px/1.1 Caveat,cursive;margin:0 0 10px;color:var(--ac)}h3{font-size:17px;margin:18px 0 6px}
+.sub{margin:6px 0 0;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;margin:18px 0 0;border-bottom:2px solid var(--line);overflow-x:auto}
+nav a{flex:none;padding:11px 16px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
+nav a[aria-current=page]{color:var(--ac);border-color:var(--ac)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,24px);margin:14px 0}
+.hl{background:var(--hl);color:#171a3a;padding:0 .25em;border-radius:3px;font-weight:600}
+code,.f{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:light-dark(#e6e9fb,#2a2d45);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:600}
+.ex{color:var(--mut);margin:2px 0}.ex b{color:var(--ink)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+button.pri{background:var(--ac);color:var(--acfg)}button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--hl);border-color:#d4bd00;color:#171a3a;font-weight:600}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-bottom:10px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ac);border:1.5px solid var(--ac);border-radius:99px;padding:1px 10px}
+.q{font-size:clamp(19px,3.2vw,24px);line-height:1.4;margin:12px 0 16px;font-weight:500}.q u{text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--ac)}
+input[type=text],input[type=search]{width:100%;font:500 18px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{border-color:var(--ac)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:500}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}.fb small{display:block;font-weight:400;color:var(--ink);margin-top:4px}
+.big{font:700 64px/1 Caveat,cursive;color:var(--ac)}
+.m{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:6px 0;font-size:15px}.m .t{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.m .t i{display:block;height:100%;background:var(--ok)}.m b{text-align:right}
+.miss{border-top:1px solid var(--line);padding:10px 0}.miss p{margin:2px 0}
+.cv{filter:blur(7px);cursor:pointer;user-select:none}
+.sr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sr input[type=search]{flex:1 1 200px;width:auto}
+.vt td:nth-child(1){font-weight:600}.vt{font-size:17px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}label.ck input{width:20px;height:20px}
+.hide{display:none}
+.hub{background:var(--grn);color:#fff;font:700 clamp(22px,4vw,30px)/1.1 Caveat,cursive;text-align:center;padding:12px 16px;border-radius:14px;margin:12px 0}
+.bx{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.bx h3{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.bd{flex:none;min-width:30px;height:30px;border-radius:99px;background:var(--grn);color:#fff;display:inline-grid;place-items:center;font-weight:700;padding:0 8px;font-size:14px}
+.fm{font-weight:600;font-size:15px;margin:0 0 6px}.fm .r{color:var(--bad)}.fm .b{color:var(--ac)}
+.bx p{margin:4px 0}.bx table td{padding:4px 8px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Past <span>Simple</span></h1>
+<p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
+<nav class="scroll" aria-label="Secțiuni"><a href="#exersare">Exersează</a><a href="#test">Test</a><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a></nav>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section id="p-exersare" class="hide">
+<div class="card" id="setup"><h2>Alege ce exersezi</h2><div class="chips" id="chips"></div>
+<div class="row"><button class="pri" id="go">Începe</button></div></div>
+<div id="quiz"></div>
+</section>
+
+<section id="p-test" class="hide"><div class="card" id="testbox"></div><div id="tquiz"></div></section>
+
+<section id="p-harti" class="hide">
+<div class="card"><h2>Past Simple al verbului TO BE</h2><p class="ex">Hărți gramaticale, workbook pag. 100</p>
+<div class="hub">PAST SIMPLE OF THE VERB TO BE</div>
+<div class="g2">
+<div class="bx"><h3><span class="bd">+</span>Afirmativ</h3><p class="fm"><span class="b">SUBJECT</span> + <span class="r">WAS / WERE</span> + COMPLEMENT</p><p>I <b>was</b> late.</p></div>
+<div class="bx"><h3><span class="bd">−</span>Negativ</h3><p class="fm"><span class="b">SUBJECT</span> + <span class="r">WAS / WERE</span> + NOT + COMPLEMENT</p><p>I <b>was not (wasn't)</b> late.</p></div>
+<div class="bx"><h3><span class="bd">?</span>Întrebare</h3><p class="fm"><span class="r">WAS / WERE</span> + <span class="b">SUBJECT</span> + COMPLEMENT</p><p><b>Were</b> you late?</p></div>
+<div class="bx"><h3><span class="bd">USE</span>Folosire</h3><p>Vorbim despre acțiuni care au început și s-au terminat în trecut.</p><p>I <b>was</b> on holiday last week.</p></div>
+</div>
+<div class="bx" style="margin-top:12px"><h3><span class="bd">?</span>Răspunsuri scurte</h3>
+<p class="fm">Afirmativ (doar forma lungă): YES + <span class="b">SUBJECT</span> + <span class="r">WAS / WERE</span></p><p>Yes, I <b>was</b>.</p>
+<p class="fm">Negativ (și forma scurtă): NO + <span class="b">SUBJECT</span> + <span class="r">WAS / WERE</span> + NOT</p><p>No, I <b>wasn't</b>.</p></div></div>
+
+<div class="card"><h2>Past Simple afirmativ</h2><p class="ex">Hărți gramaticale, workbook pag. 101</p>
+<div class="hub">PAST SIMPLE · AFFIRMATIVE FORM</div>
+<div class="g2">
+<div class="bx"><h3><span class="bd">USE</span>Folosire</h3><p>Vorbim despre evenimente care s-au terminat în trecut.</p><p>Yesterday I <b>walked</b> to school.</p></div>
+<div class="bx"><h3><span class="bd">!</span>Remember</h3><p class="fm">Expresii de timp</p><p><code>ago</code> <code>yesterday</code> <code>last week / month / year</code> <code>in 1492</code></p></div>
+<div class="bx"><h3>Verbe regulate</h3><p class="fm"><span class="b">SUBJECT</span> + BASE FORM OF THE VERB + <span class="r">-ED</span></p><p>I played. / He played.</p></div>
+<div class="bx"><h3>Verbe neregulate</h3><table><tbody><tr><td>drink</td><td>→</td><td>drank</td></tr><tr><td>eat</td><td>→</td><td>ate</td></tr><tr><td>get</td><td>→</td><td>got</td></tr><tr><td>go</td><td>→</td><td><b>went</b></td></tr><tr><td>make</td><td>→</td><td><b>made</b></td></tr><tr><td>see</td><td>→</td><td><b>saw</b></td></tr></tbody></table></div>
+</div>
+<div class="bx" style="margin-top:12px"><h3><span class="bd">ABC</span>Reguli de scriere</h3><table><tbody>
+<tr><td>Verbe în <b>-e</b></td><td>like → liked · change → changed</td><td>+ -d</td></tr>
+<tr><td><b>consoană + y</b></td><td>study → studied</td><td>y → -ied</td></tr>
+<tr><td>o silabă, <b>vocală + consoană</b></td><td>stop → stopped · chat → chatted · travel → travelled</td><td>dublezi consoana + -ed</td></tr></tbody></table></div></div>
+
+<div class="card"><h2>Past Simple: +, −, ?</h2><p class="ex">Hărți gramaticale, workbook pag. 102</p>
+<div class="hub">PAST SIMPLE</div>
+<p style="margin-top:0"><span class="hl">The past simple is the same for all subjects.</span> (Nu se schimbă la he/she/it.)</p>
+<div class="g2">
+<div class="bx"><h3><span class="bd">+</span>Afirmativ</h3><p class="fm"><span class="b">SUBJECT</span> + BASE FORM + <span class="r">-ED</span></p><p>They play<b>ed</b> tennis.</p><p class="fm"><span class="b">SUBJECT</span> + IRREGULAR VERB IN THE PAST SIMPLE</p><p>I <b>drank</b> cola.</p></div>
+<div class="bx"><h3><span class="bd">−</span>Negativ</h3><p class="fm"><span class="b">SUBJECT</span> + <span class="r">DID + NOT</span> + BASE FORM OF THE VERB</p><p>You <b>didn't play</b> tennis.</p></div>
+<div class="bx"><h3><span class="bd">?</span>Întrebare</h3><p class="fm"><span class="r">DID</span> + <span class="b">SUBJECT</span> + BASE FORM OF THE VERB</p><p><b>Did</b> you <b>play</b> tennis?</p></div>
+<div class="bx"><h3><span class="bd">?</span>Răspunsuri scurte</h3><p class="fm">YES + SUBJECT + <span class="r">DID</span></p><p>Yes, I <b>did</b>.</p><p class="fm">NO + SUBJECT + <span class="r">DIDN'T</span></p><p>No, we <b>didn't</b>.</p></div>
+</div>
+<div class="row"><button class="pri" onclick="location.hash='exersare'">Exersează aceste forme</button></div></div>
+</section>
+
+<section id="p-reguli" class="hide">
+<div class="card"><h2>Când folosim Past Simple</h2>
+<p>Pentru acțiuni care au <span class="hl">început și s-au terminat în trecut</span>. Cuvinte care ajută: <code>yesterday</code> <code>last night</code> <code>last week</code> <code>two days ago</code> <code>in 2020</code>.</p>
+<p class="ex"><b>We watched</b> a film last night.</p></div>
+
+<div class="card"><h2>Verbe regulate: + -ed</h2>
+<p>Formula: <span class="hl">verb de bază + -ed</span>: <code>ask → asked</code> <code>wait → waited</code> <code>open → opened</code> <code>show → showed</code></p>
+<h3>Reguli de scriere</h3>
+<table><thead><tr><th>Regula</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>Se termină în <b>-e</b>: adaugi doar <b>-d</b></td><td>change → chang<b class="ok">ed</b> · like → like<b class="ok">d</b></td></tr>
+<tr><td><b>consoană + y</b>: y devine <b>-ied</b></td><td>study → stud<b class="ok">ied</b> · dry → dr<b class="ok">ied</b> · cry → cr<b class="ok">ied</b> · empty → empt<b class="ok">ied</b></td></tr>
+<tr><td><b>vocală + y</b>: adaugi doar -ed</td><td>play → play<b class="ok">ed</b></td></tr>
+<tr><td>Cuvinte cu <b>o silabă</b> (sau 2 silabe cu accent pe a doua) care se termină în <b>vocală + consoană</b>: dublezi consoana</td><td>stop → sto<b class="ok">pp</b>ed · chat → cha<b class="ok">tt</b>ed · prefer → prefe<b class="ok">rr</b>ed · slap → sla<b class="ok">pp</b>ed</td></tr>
+</tbody></table></div>
+
+<div class="card"><h2>Verbe neregulate</h2>
+<p>Nu primesc -ed. Le înveți din tabel (pagina 118 din workbook): <code>go → went</code> <code>write → wrote</code> <code>eat → ate</code> <code>see → saw</code>.</p>
+<p><a href="#verbe" style="color:var(--ac);font-weight:600">Deschide lista și exersează verbele →</a></p></div>
+
+<div class="card"><h2>Verbul „be”: was / were</h2>
+<table><tbody><tr><td>I / he / she / it</td><td><b>was</b></td><td>wasn't</td></tr><tr><td>you / we / they</td><td><b>were</b></td><td>weren't</td></tr></tbody></table>
+<p class="ex">Întrebare fără did: <b>Where were you</b> at 9:30? · <b>Was</b> he in the café? · <span class="bad">Did he was…</span> nu există.</p></div>
+
+<div class="card"><h2>Forma negativă</h2>
+<p><span class="hl">subject + didn't (did not) + verb de bază</span></p>
+<p class="ex">I saw John, but I <b>didn't see</b> Mary. · I <b>didn't write</b> everything down.</p>
+<p class="bad">Atenție: didn't wrote ✗ — după didn't verbul rămâne la forma de bază.</p>
+<h3>Negativ neregulat la modale</h3>
+<div class="g2"><div><code>can → couldn't</code></div><div><code>may → might not</code></div><div><code>will → wouldn't</code></div><div><code>shall → shouldn't</code></div></div>
+<p class="ex">must nu are formă de trecut.</p></div>
+
+<div class="card"><h2>Forma interogativă</h2>
+<p><span class="hl">did + subject + verb de bază</span> …?</p>
+<p class="ex"><b>Did</b> they <b>go</b> to the mall? → Yes, they <b>did</b>. / No, they <b>didn't</b>.</p>
+<h3>Cuvinte Wh</h3>
+<table><tbody><tr><td><b>Who</b></td><td>cine</td><td><b>When</b></td><td>când</td></tr><tr><td><b>What</b></td><td>ce</td><td><b>Where</b></td><td>unde</td></tr><tr><td><b>How</b></td><td>cum</td><td><b>Why</b></td><td>de ce</td></tr></tbody></table>
+<p><span class="hl">Wh-word + did + subject + verb de bază</span>?</p>
+<p class="ex"><b>Where did</b> you <b>go</b>? · <b>What did</b> you <b>do</b> in Edinburgh? · <b>How did</b> I <b>go</b> to work? (răspuns: by bus)</p>
+<p class="ex"><b>Întrebare despre subiect</b> (Who): nu se folosește did. <b>Who</b> broke the window? · <b>Who didn't come</b> to the party?</p></div>
+
+<div class="card"><h2>Tipuri de exerciții la test</h2>
+<ol><li>Completează cu <code>was</code> sau <code>were</code></li><li>Completează cu forma corectă a verbului (pozitiv, negativ)</li><li>Pune întrebări pentru cuvintele subliniate</li><li>Transformă propoziția la trecut: <i>He always goes to work → He went to work</i></li><li>Forma negativă: <i>I saw John, but I didn't see Mary</i></li></ol>
+<p><a href="#test" style="color:var(--ac);font-weight:600">Încearcă un test de probă →</a></p></div>
+</section>
+
+<section id="p-verbe" class="hide"><div class="card"><h2>Verbe neregulate</h2>
+<div class="sr"><input type="search" id="vs" placeholder="Caută un verb…" aria-label="Caută un verb"><label class="ck"><input type="checkbox" id="vh">Ascunde forma de trecut (atinge ca s-o vezi)</label></div>
+<p class="ex" id="vc"></p><table class="vt"><thead><tr><th>Base form</th><th>Past simple</th></tr></thead><tbody id="vb"></tbody></table></div></section>
+
+</div></main>
+
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\[\[(.*?)\]\]/g,'<u>$1</u>');
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\bdid not\b/g,"didn't").replace(/\bwas not\b/g,"wasn't").replace(/\bwere not\b/g,"weren't").replace(/\bcould not\b/g,"couldn't").replace(/\bwould not\b/g,"wouldn't").replace(/\bcannot\b/g,"can't").replace(/[.?!,;]+$/,'').replace(/\s+/g,' ').trim();
+
+const IRR=`be|was/were;beat|beat;become|became;begin|began;bend|bent;bet|bet;bite|bit;bleed|bled;blow|blew;break|broke;bring|brought;build|built;burn|burned/burnt;burst|burst;buy|bought;catch|caught;choose|chose;come|came;cost|cost;cut|cut;deal|dealt;dig|dug;do|did;draw|drew;dream|dreamed/dreamt;drink|drank;drive|drove;eat|ate;fall|fell;feed|fed;feel|felt;fight|fought;find|found;fly|flew;forbid|forbade;forget|forgot;forgive|forgave;freeze|froze;get|got;give|gave;go|went;grow|grew;hang|hung;have|had;hear|heard;hide|hid;hit|hit;hold|held;hurt|hurt;keep|kept;know|knew;lay|laid;lead|led;learn|learned/learnt;leave|left;lend|lent;let|let;lie|lay (a se întinde) / lied (a minți);light|lit;lose|lost;make|made;mean|meant;meet|met;pay|paid;put|put;read|read /red/;ride|rode;ring|rang;rise|rose;run|ran;say|said;see|saw;seek|sought;sell|sold;send|sent;set|set;sew|sewed;shake|shook;shine|shone;shoot|shot;show|showed;shrink|shrank;shut|shut;sing|sang;sink|sank;sit|sat;sleep|slept;smell|smelled/smelt;speak|spoke;spell|spelled/spelt;spend|spent;split|split;spread|spread;spring|sprang;stand|stood;steal|stole;stick|stuck;sting|stung;stink|stank;strike|struck;swear|swore;sweep|swept;swim|swam;swing|swung;take|took;teach|taught;tear|tore;tell|told;think|thought;throw|threw;understand|understood;wake|woke;wear|wore;win|won;write|wrote`.split(';').map(r=>r.split('|'));
+const IRRQ=IRR.filter(r=>!/\(/.test(r[1])&&!/\/red\//.test(r[1]));
+
+const CATS={be:['was / were','Completează cu was sau were.'],form:['Forma verbului','Scrie forma corectă a verbului din paranteză.'],irr:['Verbe neregulate','Scrie forma de Past Simple.'],trans:['La trecut','Rescrie propoziția la trecut.'],neg:['Negativ','Rescrie propoziția la forma negativă.'],q:['Întrebări da/nu','Transformă propoziția în întrebare.'],wh:['Întrebări Wh-','Pune întrebarea pentru partea subliniată.'],sa:['Răspunsuri scurte','Scrie răspunsul scurt (Yes/No + subiect + did / was / were …).']};
+const N={e:'Verb care se termină în -e: adaugi doar -d.',y:'Consoană + y: y devine -ied.',v:'Vocală + y: adaugi doar -ed.',d:'Vocală + consoană (o silabă sau accent pe a doua silabă): dublezi consoana.',r:'Verb regulat: bază + -ed. (w, x și y nu se dublează.)',i:'Verb neregulat: se învață din tabel.',n:"Negativ: didn't + verbul la forma de bază (didn't write, nu didn't wrote).",be:'I/he/she/it → was, you/we/they → were. Negativ: wasn\'t / weren\'t.',t:'Schimbă verbul la Past Simple; restul propoziției rămâne la fel.',q:'did + subiect + verb de bază. Cu was/were: Was/Were + subiect.',sa:'Da: Yes, I did. / Nu: No, I didn\'t. (cu was/were: Yes, I was. / No, I wasn\'t.) Se repetă subiectul, nu și verbul.',l:'Engleza britanică: travel → travelled (l se dublează).',wh:'Wh-word + did + subiect + verb de bază. La „Who” (subiect) nu se folosește did.'};
+const A=(c,p,a,n)=>({c,p,a:[].concat(a),n});
+const items=[];
+[['My keys ___ under the chair.','were'],['The movie ___ wonderful.','was'],['The English test ___ easy.','was'],['Last week we ___ on vacation in Eilat.','were'],['The trees ___ small five years ago.','were'],['I ___ at home last night.','was'],['She ___ very tall.','was'],['They ___ in Italy last summer.','were'],['You ___ my best friend in primary school.','were'],['Fred ___ in the library an hour ago.','was'],['The boys ___ here five minutes ago.','were'],['Harry and Sam ___ late for school.','were'],['Where ___ you at 9:30?','were'],['___ the teacher in the café? (Întrebare)','Was'],['Harry ___ on holiday last week. (negativ)',"wasn't"],['We ___ at the shops last Saturday. (negativ)',"weren't"],['I ___ late for school. (negativ)',"wasn't"],['There ___ a lot of people last night. (negativ)',"weren't"],['Our pets ___ in the house. (negativ)',"weren't"],['The girl ___ in the café half an hour ago.','was']].forEach(x=>items.push(A('be',x[0],x[1],'be')));
+[['The actor ___ (slap) the man in his face.','slapped','d'],['My mother ___ (dry) her hair with a drying machine.','dried','y'],['Ann ___ (empty) all her clothes into boxes.','emptied','y'],['I ___ (answer) a letter yesterday.','answered','r'],['My sister ___ (bake) a big cake for my birthday.','baked','e'],['The phone ___ (ring) last night.','rang','i'],['We ___ (stop) at the red light.','stopped','d'],['She ___ (study) English last night.','studied','y'],['They ___ (chat) for an hour.','chatted','d'],['He ___ (prefer) tea to coffee.','preferred','d'],['I ___ (like) the film.','liked','e'],['We ___ (travel) to Spain last year.',['travelled','traveled'],'l'],['The kids ___ (play) football yesterday.','played','v'],['We ___ (change) the plan.','changed','e'],['She ___ (cry) at the end of the film.','cried','y'],['I ___ (show) him my photos.','showed','r'],['He ___ (open) the window.','opened','r'],['They ___ (listen) to music.','listened','r'],['We ___ (wait) for the bus.','waited','r'],['I ___ (eat) a lot of sweets.','ate','i'],['We ___ (go) to the cinema.','went','i'],['He ___ (write) a letter.','wrote','i'],['She ___ (take) the big suitcase.','took','i'],['I ___ (buy) a new bike.','bought','i'],['They ___ (see) their grandparents in Italy.','saw','i'],['He ___ (swim) in the sea.','swam','i'],['The boy ___ (break) the window.','broke','i'],
+["I ___ (not have) time to clean my room yesterday.","didn't have",'n'],["My friends ___ (not tell) me about the concert.","didn't tell",'n'],["Danny ___ (not want) to go to sleep last night.","didn't want",'n'],["He ___ (not let) me study.","didn't let",'n'],["I ___ (not see) Mary.","didn't see",'n'],["We ___ (not run) five kilometers yesterday.","didn't run",'n'],["It ___ (not rain) all week in London.","didn't rain",'n'],["She ___ (not forget) her sunglasses.","didn't forget",'n'],["I ___ (not speak) five languages.","didn't speak",'n'],["They ___ (not meet) the boys in the restaurant.","didn't meet",'n']].forEach(x=>items.push(A('form',x[0],x[1],x[2])));
+[['Did you play tennis? (da)','Yes, I did.'],['Did you play tennis? (nu)',"No, I didn't."],['Were you late? (da)','Yes, I was.'],['Was he at home? (nu)',"No, he wasn't."],['Did they win the game? (da)','Yes, they did.'],['Did she call you? (nu)',"No, she didn't."],['Were they at school? (nu)',"No, they weren't."],['Was it cold yesterday? (da)','Yes, it was.'],['Did we eat pizza? (nu)',"No, we didn't."],['Did Tom go to the party? (da)','Yes, he did.']].forEach(x=>items.push(A('sa',x[0],x[1],'sa')));
+IRRQ.forEach(r=>{const a=r[1].split('/').map(s=>s.trim());items.push(A('irr',r[0]+' → ?',a,'i'),A('irr',a[0]+' → ? (forma de bază)',r[0],'i'))});
+[['He always goes to work.','He went to work.|He always went to work.'],['We usually go to the cinema.','We went to the cinema.|We usually went to the cinema.'],['They often play football.','They played football.|They often played football.'],['She always eats breakfast at home.','She ate breakfast at home.|She always ate breakfast at home.'],['I usually take the bus.','I took the bus.|I usually took the bus.'],['My father always drives to work.','My father drove to work.|My father always drove to work.'],['The children usually sleep late.','The children slept late.|The children usually slept late.'],['Tom often forgets his keys.','Tom forgot his keys.|Tom often forgot his keys.'],['We always study in the library.','We studied in the library.|We always studied in the library.'],['She usually writes long emails.','She wrote long emails.|She usually wrote long emails.'],['Anna always cries at the cinema.','Anna cried at the cinema.|Anna always cried at the cinema.'],['I never see my cousins.','I never saw my cousins.']].forEach(x=>items.push(A('trans',x[0],x[1].split('|'),'t')));
+[['I saw John.',"I didn't see John."],['She played the saxophone.',"She didn't play the saxophone."],['We went to Iceland.',"We didn't go to Iceland."],['They ate chips.',"They didn't eat chips."],['Sam felt tired last night.',"Sam didn't feel tired last night."],['I took the big suitcase.',"I didn't take the big suitcase."],['He forgot his sunglasses.',"He didn't forget his sunglasses."],['It rained all week.',"It didn't rain all week."],['You stayed in a hotel.',"You didn't stay in a hotel."],['I had long hair.',"I didn't have long hair."],['I was two meters tall.',"I wasn't two meters tall."],['They were at the shops.',"They weren't at the shops."],['We liked our teacher.',"We didn't like our teacher."],['She wrote a letter.',"She didn't write a letter."]].forEach(x=>items.push(A('neg',x[0],x[1],'n')));
+[['They went to the mall.','Did they go to the mall?'],['Harry played football last term.','Did Harry play football last term?'],['You met your cousins at the party.','Did you meet your cousins at the party?'],['They wanted chips with their burgers.','Did they want chips with their burgers?'],['She stayed in a hotel.','Did she stay in a hotel?'],['Ricky was on holiday.','Was Ricky on holiday?'],['The boys were here.','Were the boys here?'],['You did your homework.','Did you do your homework?'],['We cycled in Edinburgh.','Did we cycle in Edinburgh?'],['He bought a new phone.','Did he buy a new phone?']].forEach(x=>items.push(A('q',x[0],x[1],'q')));
+[['We came back [[at 16:00]].','When did we come back?|When did you come back?'],['They lived in [[Cohen street]].','Where did they live?'],['I went to work [[by bus]].','How did I go to work?|By what did I go to work?'],['[[Anat]] didn\'t come to the party.',"Who didn't come to the party?"],['She bought a book [[yesterday]].','When did she buy a book?'],['[[Tom]] broke the window.','Who broke the window?'],['They went to [[the cinema]].','Where did they go?'],['He ate [[a sandwich]].','What did he eat?'],['We stayed at home [[because it was raining]].','Why did we stay at home?'],['She wrote [[a letter]].','What did she write?'],['I met [[my cousins]] at the party.','Who did I meet at the party?|Who did I meet?'],['He left [[at 8 o\'clock]].','When did he leave?'],['I did [[my homework]] after school.','What did I do after school?']].forEach(x=>items.push(A('wh',x[0],x[1].split('|'),'wh')));
+
+const sample=(c,n)=>shuf(items.filter(i=>i.c===c)).slice(0,n);
+const CK=a=>{const s=Object.keys(CATS).filter(k=>a.has(k));return s};
+let S=null,sel=new Set(Object.keys(CATS));
+
+function startQuiz(list,mode,root){
+  S={q:list,i:0,ok:0,mode,res:[],root,done:false,checked:false,req:new Set()};drawQ();
+}
+function drawQ(){
+  const r=S.root;
+  if(S.i>=S.q.length){return finish()}
+  const q=S.q[S.i],t=S.mode==='test',pct=Math.round(S.i/S.q.length*100);
+  r.innerHTML=`<div class="card"><div class="top"><span>Întrebarea ${S.i+1} din ${S.q.length}</span><span>${t?'Test':'Corecte: '+S.ok}</span></div>
+  <div class="bar"><i style="width:${pct}%"></i></div><span class="tag">${CATS[q.c][0]}</span>
+  <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p><p class="q">${fmt(q.p)}</p>
+  <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Răspunsul tău" placeholder="Scrie răspunsul…">
+  <div class="row"><button class="pri" id="chk">${t?'Următoarea':'Verifică'}</button>${t?'':'<button id="skp">Nu știu</button>'}</div><div id="fb" aria-live="polite"></div></div>`;
+  const inp=r.querySelector('#ans');inp.focus({preventScroll:true});
+  r.querySelector('#chk').onclick=()=>act(inp);
+  const sk=r.querySelector('#skp');if(sk)sk.onclick=()=>{if(!S.checked){inp.value='';judge('',true)}};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act(inp)}};
+}
+function act(inp){
+  if(S.checked){S.i++;S.checked=false;return drawQ()}
+  if(S.mode==='test'){record(inp.value,S.q[S.i]);S.i++;return drawQ()}
+  judge(inp.value,false);
+}
+function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.push({q,v,ok});return ok}
+function judge(v,skip){
+  const q=S.q[S.i],ok=!skip&&record(v,q);if(skip)S.res.push({q,v:'',ok:false});
+  S.checked=true;const r=S.root,fb=r.querySelector('#fb');
+  if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
+  fb.innerHTML=ok?`<div class="fb ok">Corect!<small>${esc(N[q.n]||'')}</small></div>`:`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b>${esc(q.a[0])}</b>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;
+  r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.textContent='Următoarea';const sk=r.querySelector('#skp');if(sk)sk.hidden=true;b.focus();
+}
+function finish(){
+  const r=S.root,t=S.mode==='test',firsts=S.res.filter(x=>!x.re);
+  const tot=t?S.q.length:new Set(S.res.map(x=>x.q)).size,okSet=new Set(S.res.filter(x=>x.ok).map(x=>x.q)),right=t?S.ok:okSet.size;
+  const miss=S.res.filter(x=>!x.ok);const missQ=[...new Set(miss.map(x=>x.q))].filter(q=>!okSet.has(q)||t);
+  const by={};S.res.forEach(x=>{const b=by[x.q.c]||(by[x.q.c]={n:0,k:0});b.n++;if(x.ok)b.k++});
+  let msg=right/tot>=.9?'Excelent!':right/tot>=.7?'Foarte bine, mai ai puțin de lucrat.':'Mai exersează, merge din ce în ce mai bine.';
+  let best='';if(t){const b=ld('best',0),p=Math.round(right/tot*100);if(p>b){sv('best',p)}best=`<p class="ex">Cel mai bun scor: ${Math.max(b,p)}%</p>`}
+  r.innerHTML=`<div class="card"><h2>${t?'Rezultatul testului':'Rundă terminată'}</h2><div class="big">${right} / ${tot}</div><p>${msg}</p>${best}
+  <h3>Pe tipuri de exerciții</h3>${Object.keys(by).map(c=>`<div class="m"><span>${CATS[c][0]}</span><span class="t"><i style="width:${by[c].k/by[c].n*100}%"></i></span><b>${by[c].k}/${by[c].n}</b></div>`).join('')}
+  ${missQ.length?`<h3>Ce ai greșit</h3>`+(t?miss:S.res.filter(x=>!x.ok&&missQ.includes(x.q))).map(x=>`<div class="miss"><p>${fmt(x.q.p)}</p><p class="bad">Tu: ${esc(x.v||'(fără răspuns)')}</p><p class="ok">Corect: ${esc(x.q.a[0])}</p></div>`).join(''):''}
+  <div class="row"><button class="pri" id="again">${t?'Alt test':'Încă o rundă'}</button>${missQ.length?'<button id="rm">Exersează greșelile</button>':''}</div></div>`;
+  r.querySelector('#again').onclick=()=>t?newTest():newPractice();
+  const rm=r.querySelector('#rm');if(rm)rm.onclick=()=>startQuiz(shuf(missQ),'prac',$('#quiz'));
+  if(rm&&t)rm.onclick=()=>{go('exersare');startQuiz(shuf(missQ),'prac',$('#quiz'))};
+  r.scrollIntoView({block:'start'});
+}
+function newPractice(){const l=[];CK(sel).forEach(c=>l.push(...sample(c,c==='irr'?10:8)));if(!l.length)return;startQuiz(shuf(l),'prac',$('#quiz'));$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})}
+function newTest(){const mix={be:4,form:6,irr:1,sa:1,trans:2,neg:2,q:2,wh:2},l=[];for(const c in mix)l.push(...sample(c,mix[c]));$('#testbox').classList.add('hide');startQuiz(shuf(l),'test',$('#tquiz'))}
+
+/* chips */
+const chips=$('#chips');
+const drawChips=()=>{chips.innerHTML=Object.keys(CATS).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${sel.has(c)}">${CATS[c][0]}</button>`).join('')+`<button class="chip" data-c="*" aria-pressed="false">Toate</button>`;$('#go').disabled=!sel.size};
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(c==='*')sel=new Set(Object.keys(CATS));else sel.has(c)?sel.delete(c):sel.add(c);drawChips()};
+$('#go').onclick=newPractice;drawChips();
+$('#testbox').innerHTML=`<h2>Test de probă</h2><p>20 de întrebări în stilul testului din clasă: was/were, forma verbului, verbe neregulate, trecut, negativ, întrebări. Primești rezultatul la final, fără indicii pe parcurs.</p>${ld('best',0)?`<p class="ex">Cel mai bun scor: ${ld('best',0)}%</p>`:''}<div class="row"><button class="pri" id="tgo">Începe testul</button></div>`;
+$('#tgo').onclick=newTest;
+
+/* verbs */
+const vb=$('#vb');
+function drawV(){const f=norm($('#vs').value),h=$('#vh').checked;
+  const l=IRR.filter(r=>!f||r[0].includes(f)||r[1].toLowerCase().includes(f));
+  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span></td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
+  $('#vc').textContent=l.length+' verbe';}
+$('#vs').oninput=drawV;$('#vh').onchange=drawV;
+vb.onclick=e=>{const s=e.target.closest('.cv');if(s)s.classList.remove('cv')};
+vb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cv');if(s){e.preventDefault();s.classList.remove('cv')}}};
+drawV();
+
+/* routing */
+const tabs=['exersare','test','reguli','harti','verbe'];
+function go(h){h=tabs.includes(h)?h:'exersare';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
+function show(h){h=tabs.includes(h)?h:'exersare';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+}</script></body></html>
