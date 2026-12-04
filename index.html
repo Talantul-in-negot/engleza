@@ -73,7 +73,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 #askbtn{position:fixed;right:12px;bottom:12px;z-index:30;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
 #askbtn.bot3d{width:auto;height:auto}#askbtn canvas{display:block}#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
 @keyframes rbf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
-body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{display:none}
+body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{bottom:calc(var(--sh,190px) + 8px)}
 .askpanel{position:fixed;right:12px;bottom:92px;z-index:60;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--ac);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.askpanel[hidden]{display:none}
 .ahead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}.ahead svg{width:40px;height:45px;flex:none}.ahead div{display:flex;flex-direction:column;line-height:1.25;margin-right:auto}.ahead span{font-size:13px;color:var(--mut)}
 .ahead button{border:0;background:none;color:var(--mut);font-size:26px;cursor:pointer;min-height:0;padding:0 6px}
@@ -322,7 +322,7 @@ function typeInto(el,t){if(!el)return;if(RM){el.textContent=t;return}let i=0;con
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 let SND=ld('snd',false),AC=null;
 function tone(f,t,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
-const ding=ok=>{if(!SND)return;if(ok){tone(660,0,.15);tone(880,.12,.28)}else tone(330,0,.28)};
+const ding=ok=>{if(ok)requestAnimationFrame(()=>{const f=document.querySelector('.fb.sheet');if(f)document.documentElement.style.setProperty('--sh',f.offsetHeight+'px');window.HELPER&&HELPER.react('happy')});if(!SND)return;if(ok){tone(660,0,.15);tone(880,.12,.28)}else tone(330,0,.28)};
 function drawSnd(){$('#snd').textContent='Sunet: '+(SND?'pornit':'oprit');$('#snd').setAttribute('aria-pressed',SND)}
 $('#snd').onclick=()=>{SND=!SND;sv('snd',SND);drawSnd();if(SND)ding(true)};drawSnd();
 const SYN='speechSynthesis' in window;
@@ -676,7 +676,7 @@ const react=m=>{if(rbBot)return react3(m==='happy'?'happy':'worry');const r=btn.
       self.mood = m;
       tipMat.color.set(m === 'worry' ? 0xff8a65 : 0xffd54f); tipMat.emissive.set(m === 'worry' ? 0xff5722 : 0xffb300);
       mouth.rotation.z = Math.PI; mouth.position.y = -0.2;
-      mouth.scale.set(m === 'happy' ? 1.35 : 1, m === 'happy' ? 1.35 : 1, 1);
+      mouth.scale.set(m === 'happy' ? 1.7 : 1, m === 'happy' ? 1.7 : 1, 1); mouth.position.y = m === 'happy' ? -0.24 : -0.2;
     };
     self.hop = function (t) { self.hopAt = t; };
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
