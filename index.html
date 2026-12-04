@@ -66,7 +66,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 @keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{40%{transform:translateY(-14px)}}@keyframes wob{30%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
 .qc{position:relative}.qc .top,.qc .q,.qc h2{padding-right:58px}.shake{animation:shake .4s}
 .mas{position:absolute;right:14px;top:12px;width:44px;height:66px;overflow:visible}.mas .mo{fill:none;stroke:#171a3a;stroke-width:3;stroke-linecap:round;display:none}.mas .m-i{display:block}
-.mas.happy .m-h,.mas.sad .m-s{display:block}.mas.happy .m-i,.mas.sad .m-i{display:none}.mas.happy{animation:hop .6s 2}.mas.sad{animation:wob .6s}
+.mas.happy .m-h,.mas.sad .m-s{display:block}.mas.happy .m-i,.mas.sad .m-i{display:none}.mas.happy{animation:hop .6s 2}.mas.sad{animation:none}
 .mas .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
 .ck{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.ck path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:dr .45s .05s forwards}
 .xp{font-weight:700;color:var(--ok);margin-left:6px}.fl{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-weight:700;color:light-dark(#c25a00,#ffb066)}.fl svg{width:20px;height:20px;fill:#ff8a00;animation:fl .6s infinite alternate}
@@ -83,8 +83,8 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 select{font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .spk{min-height:34px;width:34px;padding:0;border-radius:99px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;border-width:1.5px}.spk svg{width:17px;height:17px;fill:var(--ac);stroke:var(--ac)}.spk .w{fill:none;stroke-width:2;stroke-linecap:round}
 .wd{display:inline-flex;align-items:center;margin:2px 12px 2px 0;font-weight:600}
-.hb{display:grid;gap:4px;text-align:left;padding:14px;min-height:78px;height:auto;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}.hb b{color:var(--ac);font-size:17px}.hb span{font-weight:400;color:var(--mut);font-size:14px}.hb.bs{border-color:var(--bad)}.hb.bs b{color:var(--bad)}.hb:disabled{opacity:.5;cursor:default}
-.boss{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bo{width:84px;flex:none}.bo.hit{animation:shake .4s}.bb{flex:1}.bn{font-weight:700;margin-bottom:4px}.hpb{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.hpb i{display:block;height:100%;background:var(--bad);transition:width .5s}.hts{margin-top:6px;display:flex;gap:4px}.ht{width:22px;height:22px;fill:var(--bad)}.ht.off{fill:var(--line)}
+.hb{display:grid;gap:4px;text-align:left;padding:14px;min-height:78px;height:auto;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}.hb b{color:var(--ac);font-size:17px}.hb span{font-weight:400;color:var(--mut);font-size:14px}.hb.bs{border-color:var(--ok)}.hb.bs b{color:var(--ok)}.hb:disabled{opacity:.5;cursor:default}
+.boss{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bo{width:84px;flex:none}.bo.hit{animation:shake .4s}.bb{flex:1}.bn{font-weight:700;margin-bottom:4px}.hpb{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.hpb i{display:block;height:100%;background:var(--ok);transition:width .5s}.hts{margin-top:6px;display:flex;gap:4px}.ht{width:22px;height:22px;fill:var(--bad)}.ht.off{fill:var(--line)}
 input.gap,.card input.gap{display:inline-block;width:auto;min-height:38px;font-size:17px;padding:0 8px;margin:2px;border-width:2px}.gap.okf{border-color:var(--ok)}.gap.nof{border-color:var(--bad)}.story{line-height:2.4;font-size:18px}.fix{color:var(--ok);font-weight:600;font-size:15px}
 .sh ol{padding-left:22px}.sh li{margin:0 0 14px}.sh .ln{border-bottom:1px solid var(--mut);height:26px}.sh small{color:var(--mut)}textarea{width:100%;min-height:120px;font:14px ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px}
 @media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
@@ -254,10 +254,10 @@ let P,ST,FR=ld('friends',{}),lastT=0;
 function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{})}loadP();
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
-const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Vânător de boss','Ai învins un boss']};
+const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Alpinist','Ai ajuns pe vârful unei provocări de nivel']};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
-const MAS='<svg class="mas" viewBox="0 0 60 90" aria-hidden="true"><rect x="14" y="14" width="32" height="52" rx="4" fill="#ffd93b" stroke="#171a3a" stroke-width="3"/><rect x="14" y="6" width="32" height="12" rx="4" fill="#f48fb1" stroke="#171a3a" stroke-width="3"/><path d="M14 66h32L30 87z" fill="#f5d7a8" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/><path d="M26.5 79l3.5 8 3.5-8z" fill="#171a3a"/><g class="ey"><circle cx="23" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="37" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="24" cy="35" r="2.2" fill="#171a3a"/><circle cx="38" cy="35" r="2.2" fill="#171a3a"/></g><path class="mo m-h" d="M22 47q8 9 16 0"/><path class="mo m-s" d="M22 54q8-8 16 0"/><path class="mo m-i" d="M25 50h10"/></svg>';
+const MAS='<svg class="mas" viewBox="0 0 60 90" aria-hidden="true"><rect x="14" y="14" width="32" height="52" rx="4" fill="#ffd93b" stroke="#171a3a" stroke-width="3"/><rect x="14" y="6" width="32" height="12" rx="4" fill="#f48fb1" stroke="#171a3a" stroke-width="3"/><path d="M14 66h32L30 87z" fill="#f5d7a8" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/><path d="M26.5 79l3.5 8 3.5-8z" fill="#171a3a"/><g class="ey"><circle cx="23" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="37" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="24" cy="35" r="2.2" fill="#171a3a"/><circle cx="38" cy="35" r="2.2" fill="#171a3a"/></g><path class="mo m-h" d="M22 47q8 9 16 0"/><path class="mo m-s" d="M24 50q6 4 12 0"/><path class="mo m-i" d="M25 50h10"/></svg>';
 const lvl=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
 let run=0,gain=0;
 const save=()=>{sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
@@ -290,18 +290,16 @@ function srs(q,ok){const k=q.c+'|'+q.p,e=ST[k]||(ST[k]={b:0,d:0,w:0,n:0}),n=Date
   if(ok){e.b=Math.min(e.b+1,5);e.d=today()+[0,1,2,4,7,14][e.b]}else{e.b=0;e.w++;e.d=today()}
   const c=P.cs[q.c]||(P.cs[q.c]={n:0,k:0});c.n++;if(ok)c.k++;save()}
 const dueList=()=>Object.keys(ST).filter(k=>ST[k].w>0&&ST[k].b<4&&ST[k].d<=today()&&IDX[k]);
-const BN=['','Monstrul Was/Were','Hidra Neregulată',"Dragonul Didn't",'Sfinxul Întrebărilor','Titanul Trecutului','Boss-ul Final'];
-const BOSS='<svg class="bo" viewBox="0 0 80 70" aria-hidden="true"><path d="M14 22L8 4l16 10zM66 22l6-18-16 10z" fill="#2e7d32" stroke="#171a3a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="40" cy="40" rx="30" ry="26" fill="#58b45c" stroke="#171a3a" stroke-width="3"/><circle cx="29" cy="34" r="7" fill="#fff" stroke="#171a3a" stroke-width="2.5"/><circle cx="51" cy="34" r="7" fill="#fff" stroke="#171a3a" stroke-width="2.5"/><circle cx="30" cy="36" r="3" fill="#171a3a"/><circle cx="50" cy="36" r="3" fill="#171a3a"/><path d="M20 24l14 6M60 24l-14 6" stroke="#171a3a" stroke-width="3" stroke-linecap="round"/><path d="M24 50l6 7 5-7 5 7 5-7 6 7 4-7" fill="#fff" stroke="#171a3a" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-const hearts=()=>[0,1,2].map(i=>`<svg class="ht${i<S.lives?'':' off'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>`).join('');
-const bossHdr=()=>`<div class="boss">${BOSS}<div class="bb"><div class="bn">${esc(S.bn||'Boss')}</div><div class="hpb" role="img" aria-label="Viața boss-ului: ${S.hp}%"><i style="width:${S.hp}%"></i></div><div class="hts" aria-label="${S.lives} vieți">${hearts()}</div></div></div>`;
-function updBoss(r,hit){const b=r.querySelector('.boss');if(!b)return;b.querySelector('.hpb i').style.width=S.hp+'%';b.querySelector('.hpb').setAttribute('aria-label','Viața boss-ului: '+S.hp+'%');b.querySelector('.hts').innerHTML=hearts();if(hit){const o=b.querySelector('.bo');o.classList.remove('hit');void o.getBoundingClientRect();o.classList.add('hit')}}
+const BN=['','Poteca Verbelor','Dealul Neregulat','Crângul Întrebărilor','Pasul Negațiilor','Vârful Past Simple','Cununa Maestrului'];
+const BOSS='<svg class="bo" viewBox="0 0 90 70" aria-hidden="true"><circle cx="70" cy="16" r="9" fill="#ffe94d" stroke="#171a3a" stroke-width="2.5"/><path d="M4 62L34 14l16 26 10-14 26 36z" fill="#58b45c" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/><path d="M34 14l-8 13 8-4 5 5z" fill="#fff" stroke="#171a3a" stroke-width="2" stroke-linejoin="round"/><path d="M34 14V3" stroke="#171a3a" stroke-width="2.5" stroke-linecap="round"/><path d="M34 3l11 4-11 4z" fill="#ff8a00" stroke="#171a3a" stroke-width="2" stroke-linejoin="round"/></svg>';
+const bossHdr=()=>`<div class="boss">${BOSS}<div class="bb"><div class="bn">${esc(S.bn||'Provocare')}</div><div class="hpb" role="img" aria-label="Ai urcat ${100-S.hp}%"><i style="width:${100-S.hp}%"></i></div><div class="ex">Ai urcat ${100-S.hp}% spre vârf</div></div></div>`;
+function updBoss(r,hit){const b=r.querySelector('.boss');if(!b)return;b.querySelector('.hpb i').style.width=(100-S.hp)+'%';b.querySelector('.hpb').setAttribute('aria-label','Ai urcat '+(100-S.hp)+'%');b.querySelector('.ex').textContent='Ai urcat '+(100-S.hp)+'% spre vârf'}
 const BC=['form','irr','neg','q','wh','fix','trans'];
 const bossPool=n=>shuf(items.filter(i=>BC.includes(i.c))).slice(0,n);
-function startBoss(){startQuiz(bossPool(10),'boss',$('#quiz'));S.bn=BN[lvl(P.xp)]||'Boss';drawQ();$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
-function finishBoss(){const r=S.root,win=S.hp<=0,bn=S.bn;
-  if(win){P.bossDone=lvl(P.xp);addXP(50);badge('boss');save();drawHome()}
-  r.innerHTML=`<div class="card qc">${MAS}<h2>${win?'Ai învins boss-ul!':'Boss-ul a câștigat de data asta'}</h2><div class="big">${win?'+50 XP':'0 vieți'}</div><p>${win?esc(bn)+' a fost învins. Bravo!':'Mai exersează puțin și încearcă din nou.'}</p><div class="row"><button class="pri" id="bag">${win?'Închide':'Încearcă din nou'}</button></div></div>`;
-  setMas(r,win?'happy':'sad');if(win)confetti(r.querySelector('.big'),70);$('#bag').onclick=()=>win?(r.innerHTML=''):startBoss()}
+function startBoss(){startQuiz(bossPool(10),'boss',$('#quiz'));S.bn=BN[lvl(P.xp)]||'Provocare';drawQ();$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function finishBoss(){const r=S.root,bn=S.bn;P.bossDone=lvl(P.xp);addXP(50);badge('boss');save();drawHome();
+  r.innerHTML=`<div class="card qc">${MAS}<h2>Ai ajuns pe vârf!</h2><div class="big">+50 XP</div><p>Ai terminat provocarea „${esc(bn)}”. Bravo!</p><div class="row"><button class="pri" id="bag">Închide</button></div></div>`;
+  setMas(r,'happy');confetti(r.querySelector('.big'),70);$('#bag').onclick=()=>{r.innerHTML=''}}
 /* provocarea zilei */
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function dailyList(){const r=rng(today()*7919+13),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -323,7 +321,7 @@ function startStory(){const [ti,x]=STO[SI%STO.length];SI++;const r=$('#quiz');
 function drawHome(){const n=dueList().length,dn=P.daily.d===dk(new Date())&&P.daily.done,bp=lvl(P.xp)>P.bossDone;
   $('#home').innerHTML=`<h2>Azi</h2><div class="g2"><button class="hb" id="h-d"><b>Provocarea zilei</b><span>${dn?'Făcută: '+P.daily.sc+'/5. Serie: '+P.dstreak+(P.dstreak===1?' zi':' zile'):'5 întrebări, +20 XP. La fel pentru toți.'}</span></button>
 <button class="hb" id="h-r" ${n?'':'disabled'}><b>Recapitulare</b><span>${n?n+' lucruri de recapitulat':'Nimic de recapitulat azi'}</span></button>
-<button class="hb" id="h-s"><b>Povestire</b><span>Completează o poveste cu verbe la trecut</span></button>${bp?`<button class="hb bs" id="h-b"><b>Boss: ${esc(BN[lvl(P.xp)]||'Boss')}</b><span>10 întrebări grele, 3 vieți</span></button>`:''}</div>`;
+<button class="hb" id="h-s"><b>Povestire</b><span>Completează o poveste cu verbe la trecut</span></button>${bp?`<button class="hb bs" id="h-b"><b>Provocare de nivel: ${esc(BN[lvl(P.xp)]||'Provocare')}</b><span>10 întrebări, urci spre vârf. +50 XP</span></button>`:''}</div>`;
   $('#h-d').onclick=()=>{startQuiz(dailyList(),'daily',$('#quiz'));$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
   $('#h-r').onclick=()=>{const l=shuf(dueList()).slice(0,12).map(k=>IDX[k]);if(l.length){startQuiz(l,'prac',$('#quiz'));$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
   $('#h-s').onclick=startStory;const b=$('#h-b');if(b)b.onclick=startBoss}
@@ -333,7 +331,7 @@ function reward(ok,mode){if(ok){run++;P.ok++;addXP((mode==='test'?15:10)+Math.mi
 let S=null,sel=new Set(Object.keys(CATS));
 
 function startQuiz(list,mode,root){
-  S={q:list,i:0,ok:0,mode,res:[],root,done:false,checked:false,req:new Set(),hp:100,lives:3};drawQ();
+  S={q:list,i:0,ok:0,mode,res:[],root,done:false,checked:false,req:new Set(),hp:100};drawQ();
 }
 function drawQ(){
   const r=S.root;
@@ -351,7 +349,7 @@ function drawQ(){
   if(q.c==='dict')wireDict(q);
 }
 function act(inp){
-  if(S.checked){if(S.mode==='boss'&&(S.hp<=0||S.lives<=0))return finishBoss();S.i++;S.checked=false;return drawQ()}
+  if(S.checked){if(S.mode==='boss'&&S.hp<=0)return finishBoss();S.i++;S.checked=false;return drawQ()}
   if(S.mode==='test'){record(inp.value,S.q[S.i]);S.i++;return drawQ()}
   judge(inp.value,false);
 }
@@ -359,7 +357,7 @@ function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.
 function judge(v,skip){
   const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});srs(q,false);reward(false,S.mode)}
   S.checked=true;const r=S.root,fb=r.querySelector('#fb');
-  if(S.mode==='boss'){if(ok)S.hp=Math.max(0,S.hp-10);else{S.lives--;S.q.push(...bossPool(1))}}
+  if(S.mode==='boss'){if(ok)S.hp=Math.max(0,S.hp-10);else S.q.push(...bossPool(1))}
   else if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
   if(ok){fb.innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
   else{fb.innerHTML=`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
