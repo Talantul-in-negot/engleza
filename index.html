@@ -58,7 +58,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .prof .bar{height:10px;margin:4px 0 10px}.prof .bar i{transition:width .7s}
 .bdg{display:flex;gap:6px;flex-wrap:wrap}.bg{width:42px;height:42px;min-height:42px;padding:0;border-radius:99px;display:grid;place-items:center}
 .bg svg{width:22px;height:22px;fill:var(--hl);stroke:#171a3a;stroke-width:1.5;stroke-linejoin:round}.bg.lk{border-color:var(--line)}.bg.lk svg{fill:var(--line);stroke:var(--mut)}.bg.new{animation:pop .7s}
-#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+#toasts{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
 .toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;animation:pop .35s both}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
@@ -87,6 +87,24 @@ select{font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
 .boss{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bo{width:84px;flex:none}.bo.hit{animation:shake .4s}.bb{flex:1}.bn{font-weight:700;margin-bottom:4px}.hpb{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.hpb i{display:block;height:100%;background:var(--ok);transition:width .5s}.hts{margin-top:6px;display:flex;gap:4px}.ht{width:22px;height:22px;fill:var(--bad)}.ht.off{fill:var(--line)}
 input.gap,.card input.gap{display:inline-block;width:auto;min-height:38px;font-size:17px;padding:0 8px;margin:2px;border-width:2px}.gap.okf{border-color:var(--ok)}.gap.nof{border-color:var(--bad)}.story{line-height:2.4;font-size:18px}.fix{color:var(--ok);font-weight:600;font-size:15px}
 .sh ol{padding-left:22px}.sh li{margin:0 0 14px}.sh .ln{border-bottom:1px solid var(--mut);height:26px}.sh small{color:var(--mut)}textarea{width:100%;min-height:120px;font:14px ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px}
+button{transition:transform .08s,box-shadow .08s}
+.pri{box-shadow:0 4px 0 light-dark(#16208a,#4252c4)}.pri:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 light-dark(#16208a,#4252c4)}
+.qc .pri,.cont{background:#2f8f00;border-color:#2f8f00;color:#fff;box-shadow:0 4px 0 #1f6400;font-weight:700;letter-spacing:.2px}
+.qc .pri:active:not(:disabled),.cont:active{transform:translateY(3px);box-shadow:0 1px 0 #1f6400}
+.qc .pri:disabled{background:var(--line);border-color:var(--line);color:var(--mut);box-shadow:0 4px 0 light-dark(#bfc4de,#3a3d55);opacity:1}
+.hb,.tile:not(.in){box-shadow:0 4px 0 var(--line)}.hb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.tile:active{transform:translateY(3px)}
+.qc>.bar{height:16px;margin-bottom:18px}.qc>.bar i{background:#58cc02;border-radius:99px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.qc>.bar i::after{content:'';position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
+.qc:has(.fb.sheet){margin-bottom:190px}
+.fb.sheet{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;border-radius:22px 22px 0 0;padding:18px max(16px,calc((100vw - 900px)/2)) calc(22px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:21px;font-weight:700;animation:up .32s cubic-bezier(.2,1.2,.4,1) both;box-shadow:0 -4px 22px rgba(0,0,0,.14)}
+.fb.sheet.ok{background:light-dark(#d7ffb8,#1f3a12);color:light-dark(#2a7a00,#9be85a)}
+.fb.sheet.no{background:light-dark(#ffe9c7,#3d2b10);color:light-dark(#a35200,#ffc069)}
+.fb.sheet small{order:3;flex:1 1 220px;color:inherit;font-weight:500;font-size:15px;margin:0}
+.fb.sheet .cont{order:4;margin-left:auto;min-width:140px}
+.fb.sheet.no .cont{background:#e07b00;border-color:#e07b00;box-shadow:0 4px 0 #a35200}.fb.sheet.no .cont:active{box-shadow:0 1px 0 #a35200}
+.fb.sheet .xp,.fb.sheet .fl{color:inherit}.fb.sheet .ck{width:32px;height:32px;margin:0;animation:pop .45s both}.fb.sheet .ck path{stroke:currentColor}
+.fb.sheet .spk{border-color:currentColor}.fb.sheet .spk svg{fill:currentColor;stroke:currentColor}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
@@ -94,7 +112,7 @@ input.gap,.card input.gap{display:inline-block;width:auto;min-height:38px;font-s
 <h1>Past <span>Simple</span></h1>
 <p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
 <nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a><a href="#profil">Profil</a></nav>
-<div class="prof" id="prof" role="group" aria-label="Profilul tău"><div class="pl"><b id="plv"></b><span id="pxp"></span><span id="pds"></span></div><div class="bar"><i id="pbar"></i></div><div class="bdg" id="bdg"></div></div>
+<div class="prof" id="prof" role="group" aria-label="Profilul tău"><div class="pl"><b id="plv"></b><span id="pxp"></span><span id="pds"></span><button class="chip" id="snd" aria-pressed="false" style="margin-left:auto">Sunet: oprit</button></div><div class="bar"><i id="pbar"></i></div><div class="bdg" id="bdg"></div></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 
@@ -278,6 +296,11 @@ function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{l
 const setMas=(r,s)=>{const m=r.querySelector('.mas');if(!m)return;m.classList.remove('happy','sad');void m.getBoundingClientRect();if(s)m.classList.add(s)};
 function typeInto(el,t){if(!el)return;if(RM){el.textContent=t;return}let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},35)}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+let SND=ld('snd',false),AC=null;
+function tone(f,t,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const ding=ok=>{if(!SND)return;if(ok){tone(660,0,.15);tone(880,.12,.28)}else tone(330,0,.28)};
+function drawSnd(){$('#snd').textContent='Sunet: '+(SND?'pornit':'oprit');$('#snd').setAttribute('aria-pressed',SND)}
+$('#snd').onclick=()=>{SND=!SND;sv('snd',SND);drawSnd();if(SND)ding(true)};drawSnd();
 const SYN='speechSynthesis' in window;
 function say(t,rate=.9){if(!SYN)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
 const SPK=(t,r)=>SYN?`<button class="spk" type="button" data-say="${esc(t)}" ${r?`data-r="${r}"`:''} aria-label="Ascultă: ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>`:'';
@@ -344,8 +367,9 @@ function drawQ(){
   <div class="row"><button class="pri" id="chk">${t?'Următoarea':'Verifică'}</button>${t?'':'<button id="skp">Nu știu</button>'}</div><div id="fb" aria-live="polite"></div></div>`;
   const inp=r.querySelector('#ans');inp.focus({preventScroll:true});
   r.querySelector('#chk').onclick=()=>act(inp);
+  if(!t){const c=r.querySelector('#chk');c.disabled=true;inp.addEventListener('input',()=>{c.disabled=!inp.value.trim()})}
   const sk=r.querySelector('#skp');if(sk)sk.onclick=()=>{if(!S.checked){inp.value='';judge('',true)}};
-  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act(inp)}};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!S.checked&&!t&&!inp.value.trim())return;act(inp)}};
   if(q.c==='dict')wireDict(q);
 }
 function act(inp){
@@ -359,10 +383,10 @@ function judge(v,skip){
   S.checked=true;const r=S.root,fb=r.querySelector('#fb');
   if(S.mode==='boss'){if(ok)S.hp=Math.max(0,S.hp-10);else S.q.push(...bossPool(1))}
   else if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
-  if(ok){fb.innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
-  else{fb.innerHTML=`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
-  fb.firstChild.insertAdjacentHTML('beforeend',SPK(sayText(q)));if(S.mode==='boss')updBoss(r,ok);
-  r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.textContent='Următoarea';const sk=r.querySelector('#skp');if(sk)sk.hidden=true;b.focus();
+  if(ok){fb.innerHTML=`<div class="fb ok sheet"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
+  else{fb.innerHTML=`<div class="fb no sheet">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
+  ding(ok);fb.firstChild.insertAdjacentHTML('beforeend',SPK(sayText(q))+'<button class="cont" type="button" id="cnt">Continuă</button>');if(S.mode==='boss')updBoss(r,ok);
+  r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.hidden=true;const sk=r.querySelector('#skp');if(sk)sk.hidden=true;const cn=r.querySelector('#cnt');cn.onclick=()=>act(r.querySelector('#ans'));cn.focus();
 }
 function finish(){
   const r=S.root,t=S.mode==='test',firsts=S.res.filter(x=>!x.re);
