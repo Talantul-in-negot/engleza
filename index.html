@@ -45,7 +45,7 @@ input:focus{border-color:var(--ac)}
 .cv{filter:blur(7px);cursor:pointer;user-select:none}
 .sr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sr input[type=search]{flex:1 1 200px;width:auto}
 .vt td:nth-child(1){font-weight:600}.vt{font-size:17px}
-label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}label.ck input{width:20px;height:20px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.sr label.ck{flex:1 1 260px}label.ck input{flex:none}label.ck input{width:20px;height:20px}
 .hide{display:none}
 .hub{background:var(--grn);color:#fff;font:700 clamp(22px,4vw,30px)/1.1 Caveat,cursive;text-align:center;padding:12px 16px;border-radius:14px;margin:12px 0}
 .bx{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;position:relative}
@@ -211,7 +211,7 @@ button{transition:transform .08s,box-shadow .08s}
 </section>
 
 <section id="p-verbe" class="hide"><div class="card" style="padding-block:12px"><div class="chips" id="vmode" style="margin:0"><button class="chip" data-m="list" aria-pressed="true">Listă</button><button class="chip" data-m="cards" aria-pressed="false">Cartonașe</button><button class="chip" data-m="timer" aria-pressed="false">Cronometru 60 s</button></div></div><div class="card" id="vlist"><h2>Verbe neregulate</h2>
-<div class="sr"><input type="search" id="vs" placeholder="Caută un verb…" aria-label="Caută un verb"><label class="ck"><input type="checkbox" id="vh">Ascunde forma de trecut (atinge ca s-o vezi)</label></div>
+<div class="sr"><input type="search" id="vs" placeholder="Caută un verb…" aria-label="Caută un verb"><label class="ck"><input type="checkbox" id="vh"><span>Ascunde forma de trecut (atinge ca s-o vezi)</span></label></div>
 <p class="ex" id="vc"></p><table class="vt"><thead><tr><th>Base form</th><th>Past simple</th></tr></thead><tbody id="vb"></tbody></table></div>
 <div class="card hide" id="vcards"><h2>Cartonașe</h2><p class="ex" id="cinfo"></p><div id="fcw"></div><div class="row" id="cbtn" style="justify-content:center"><button id="cno">Nu știu</button><button class="pri" id="cyes">Știu</button><button id="cspk" class="hide">Ascultă</button></div><p class="ex" style="text-align:center">Atinge cartonașul ca să-l întorci. Trage-l la dreapta (Știu) sau la stânga (Nu știu). Tastatură: Spațiu întoarce, ← nu știu, → știu.</p></div>
 <div class="card hide" id="vtimer"><h2>Cronometru: 60 de secunde</h2><div id="tstart"><p>Vezi forma de bază, scrii forma de Past Simple și apeși Enter. Câte verbe poți în 60 de secunde?</p><div class="row"><button class="pri" id="tmgo">Start</button></div><p class="ex" id="tbest"></p></div>
@@ -225,6 +225,8 @@ button{transition:transform .08s,box-shadow .08s}
 <table><thead><tr><th>#</th><th>Nume</th><th>Nivel</th><th>XP</th><th>Insigne</th></tr></thead><tbody id="lb"></tbody></table>
 <h3>Codul tău pentru prieteni</h3><div class="sr"><input type="text" id="mycode" readonly aria-label="Codul tău"><button id="cpc">Copiază</button></div>
 <div class="sr"><input type="text" id="frc" placeholder="Lipește codul unui prieten" aria-label="Codul unui prieten"><button id="frb">Adaugă în clasament</button></div></div>
+<div class="card"><h2>Vocea</h2><p class="ex">Aplicația citește cuvintele și propozițiile cu o voce de femeie, caldă. Vocile vin de la dispozitiv: pe Windows și Edge sunt cele mai naturale (de exemplu Jenny sau Aria).</p>
+<div class="sr"><label for="vsel" class="ex">Voce</label><select id="vsel"></select><button id="vtest">Ascultă</button></div><p class="ex" id="vnote"></p></div>
 <div class="card"><h2>Raport de progres</h2><div id="rep"></div><div class="row"><button id="rcp">Copiază raportul</button></div><textarea id="rta" class="hide" readonly aria-label="Raport"></textarea></div>
 <div class="card"><h2>Fișă printabilă</h2><p>Un test nou, aleatoriu, cu răspunsurile pe pagina a doua.</p><div class="row"><button class="pri" id="shg">Generează fișa</button><button id="shp">Printează</button></div></div>
 <div id="sheet"></div>
@@ -302,7 +304,16 @@ const ding=ok=>{if(!SND)return;if(ok){tone(660,0,.15);tone(880,.12,.28)}else ton
 function drawSnd(){$('#snd').textContent='Sunet: '+(SND?'pornit':'oprit');$('#snd').setAttribute('aria-pressed',SND)}
 $('#snd').onclick=()=>{SND=!SND;sv('snd',SND);drawSnd();if(SND)ding(true)};drawSnd();
 const SYN='speechSynthesis' in window;
-function say(t,rate=.9){if(!SYN)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+let VOICE=null;
+const FEM=/(libby|sonia|jenny|aria|ava|emma|amy|samantha|karen|moira|serena|tessa|zira|hazel|susan|fiona|allison|joanna|salli|kendra|female)/i,MAL=/\b(david|mark|george|ryan|thomas|guy|daniel|alex|fred|oliver|james|richard|brian|eric|male)\b/i;
+const vscore=x=>(FEM.test(x.name)?4:0)+(/natural|online|neural/i.test(x.name)?3:0)+(/en-GB/i.test(x.lang)?1:0)-(MAL.test(x.name)&&!/female/i.test(x.name)?6:0);
+const enVoices=()=>SYN?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+function pickVoice(){const vs=enVoices(),sv0=ld('voice','');VOICE=vs.find(x=>x.name===sv0)||[...vs].sort((a,b)=>vscore(b)-vscore(a))[0]||null;if(SYN&&$('#vsel'))drawVoices()}
+function drawVoices(){const vs=enVoices().sort((a,b)=>vscore(b)-vscore(a));$('#vsel').innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.name)}" ${VOICE&&v.name===VOICE.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Nicio voce engleză găsită</option>';
+  $('#vnote').textContent=!SYN?'Acest browser nu poate citi cu voce.':!vs.length?'Dispozitivul nu are voci englezești instalate. Pe Windows: Setări → Timp și limbă → Vorbire → adaugă voci.':VOICE&&FEM.test(VOICE.name)?'Voce aleasă automat: '+VOICE.name+'.':'Nu am găsit o voce de femeie cunoscută; alege una din listă.'}
+if(SYN){speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice);setTimeout(pickVoice,0)}
+function say(t,rate=.9){if(!SYN)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VOICE?VOICE.lang:'en-GB';if(VOICE)u.voice=VOICE;u.rate=rate*.95;u.pitch=1.08;speechSynthesis.speak(u)}catch(e){}}
+const sayPrompt=q=>q.c==='irr'?q.p.split(' →')[0]:q.p.replace(/\[\[|\]\]/g,'').replace(/\s*\(.*?\)\s*/g,' ').replace('___','blank').replace(/\s+/g,' ').trim();
 const SPK=(t,r)=>SYN?`<button class="spk" type="button" data-say="${esc(t)}" ${r?`data-r="${r}"`:''} aria-label="Ascultă: ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b)say(b.dataset.say,+b.dataset.r||.9)});
 const pastSay=r=>r[0]==='read'?'red':r[1].split(/[\/ (]/)[0];
@@ -362,7 +373,7 @@ function drawQ(){
   const q=S.q[S.i],t=S.mode==='test',pct=Math.round(S.i/S.q.length*100);
   r.innerHTML=`<div class="card qc">${MAS}<div class="top"><span>Întrebarea ${S.i+1} din ${S.q.length}</span><span>${t?'Test':'Corecte: '+S.ok}</span></div>
   ${S.mode==='boss'?bossHdr():`<div class="bar"><i style="width:${pct}%"></i></div>`}<span class="tag">${CATS[q.c][0]}</span>
-  <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p>${q.c==='dict'?dictUI(q):`<p class="q">${fmt(q.p)}</p>`}
+  <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p>${q.c==='dict'?dictUI(q):`<p class="q">${fmt(q.p)}${SPK(sayPrompt(q))}</p>`}
   <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Răspunsul tău" placeholder="Scrie răspunsul…">
   <div class="row"><button class="pri" id="chk">${t?'Următoarea':'Verifică'}</button>${t?'':'<button id="skp">Nu știu</button>'}</div><div id="fb" aria-live="polite"></div></div>`;
   const inp=r.querySelector('#ans');inp.focus({preventScroll:true});
@@ -507,6 +518,7 @@ function repText(){const d=repData(),L=[`Raport Past Simple: ${cur}`,`Nivel: ${L
   if(d.miss.length){L.push('Cel mai des greșite:');d.miss.forEach(x=>L.push(`- ${IDX[x[0]].p} → ${IDX[x[0]].a[0]} (${x[1].w}×)`))}
   return L.join('\n')}
 function renderProfil(){
+  if(SYN)drawVoices();
   $('#pls').innerHTML=PL.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
   const rows=[...PL.map(n=>{const o=n===cur?P:ld('prof_'+n,{});return{n,x:o.xp||0,b:(o.badges||[]).length,src:n===cur?'activ':'',f:0}}),...Object.keys(FR).map(n=>({n,x:FR[n].x,b:FR[n].b,src:'cod, '+FR[n].d,f:1}))].sort((a,b)=>b.x-a.x);
   $('#lb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n===cur&&!r.f?'<b>'+esc(r.n)+'</b>':esc(r.n)}${r.src?` <small class="ex">${esc(r.src)}</small>`:''}${r.f?` <button class="chip" data-f="${esc(r.n)}" aria-label="Șterge ${esc(r.n)}" style="min-height:28px;padding:0 8px">×</button>`:''}</td><td>${LV[lvl(r.x)][1]}</td><td>${r.x}</td><td>${r.b}</td></tr>`).join('');
@@ -514,6 +526,8 @@ function renderProfil(){
   const d=repData();$('#rep').innerHTML=d.tn?`<p><b>${esc(cur)}</b>: nivel ${LV[lvl(P.xp)][1]}, ${P.xp} XP, ${d.tn} întrebări, <b>${Math.round(d.tk/d.tn*100)}%</b> corect, aprox. ${Math.max(1,Math.round(P.sec/60))} min, ${P.ds} zile la rând.</p>${d.cs.map(x=>`<div class="m"><span>${CATS[x[0]][0]}</span><span class="t"><i style="width:${x[1].k/x[1].n*100}%"></i></span><b>${x[1].k}/${x[1].n}</b></div>`).join('')}${d.weak.length?`<h3>De exersat</h3><p>${d.weak.map(x=>CATS[x[0]][0]).join(', ')}</p>`:''}${d.miss.length?`<h3>Cel mai des greșite</h3>${d.miss.map(x=>`<div class="miss"><p>${fmt(IDX[x[0]].p)}</p><p class="ok">${esc(IDX[x[0]].a[0])} <small class="ex">(${x[1].w}×)</small></p></div>`).join('')}`:''}`:'<p>Încă nu ai răspuns la întrebări. Raportul apare după primele exerciții.</p>'}
 function switchP(n){cur=n;PL.includes(n)||PL.push(n);loadP();initDay();save();run=0;drawProf();drawHome();renderProfil()}
 $('#pls').onchange=e=>switchP(e.target.value);
+$('#vsel').onchange=e=>{sv('voice',e.target.value);pickVoice();say('Hello! I went to school yesterday.')};
+$('#vtest').onclick=()=>say('Hello! Yesterday I played football and we won.');
 $('#pna').onclick=()=>{const n=$('#pnn').value.trim().slice(0,20);if(!n){return}if(PL.includes(n)){toast('Numele există deja');return}$('#pnn').value='';switchP(n);toast('Jucător nou: '+n)};
 $('#lb').onclick=e=>{const b=e.target.closest('[data-f]');if(b){delete FR[b.dataset.f];sv('friends',FR);renderProfil()}};
 $('#cpc').onclick=()=>copyTxt($('#mycode').value,$('#mycode'));
