@@ -395,7 +395,7 @@ function judge(v,skip){
   if(S.mode==='boss'){if(ok)S.hp=Math.max(0,S.hp-10);else S.q.push(...bossPool(1))}
   else if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
   if(ok){fb.innerHTML=`<div class="fb ok sheet"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
-  else{fb.innerHTML=`<div class="fb no sheet">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
+  else{fb.innerHTML=`<div class="fb no sheet">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('#ans'))}
   ding(ok);fb.firstChild.insertAdjacentHTML('beforeend',SPK(sayText(q))+'<button class="cont" type="button" id="cnt">Continuă</button>');if(S.mode==='boss')updBoss(r,ok);
   r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.style.visibility='hidden';const sk=r.querySelector('#skp');if(sk)sk.style.visibility='hidden';const cn=r.querySelector('#cnt');cn.onclick=()=>act(r.querySelector('#ans'));cn.focus({preventScroll:true});
 }
@@ -455,7 +455,7 @@ function drawGame(){const r=$('#quiz');
   $('#gchk').onclick=()=>{if(G.done){G.i++;return drawGame()}
     const v=G.line.map(t=>t.t).join(' ');
     if(q.a.some(x=>norm(x)===norm(v))){G.done=true;if(!G.tries)G.ok++;addXP(15);P.game++;save();if(P.game>=5)badge('g5');$('#gfb').innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+15 XP</span></div>`;confetti($('#gfb').firstChild);setMas(r,'happy');$('#gchk').textContent='Următoarea';$('#gsh').classList.add('hide')}
-    else{G.tries++;shake(r.querySelector('.qc'));setMas(r,'sad');$('#gfb').innerHTML=`<div class="fb no">Mai încearcă: ordinea nu e corectă încă.</div>`;$('#gsh').classList.remove('hide')}};
+    else{G.tries++;shake(r.querySelector('#ans'));setMas(r,'sad');$('#gfb').innerHTML=`<div class="fb no">Mai încearcă: ordinea nu e corectă încă.</div>`;$('#gsh').classList.remove('hide')}};
 }
 function tiles(){const t=c=>x=>`<button class="tile${c}" data-id="${x.id}">${esc(x.t)}</button>`;$('#gl').innerHTML=G.line.map(t(' in')).join('');$('#gp').innerHTML=G.pool.map(t('')).join('')}
 $('#gm').onclick=startGame;
