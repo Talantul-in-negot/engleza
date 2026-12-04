@@ -56,8 +56,8 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 
 .prof{margin-top:14px}.pl{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--mut)}.pl b{font:700 26px Caveat,cursive;color:var(--ac)}
 .prof .bar{height:10px;margin:4px 0 10px}.prof .bar i{transition:width .7s}
-.bdg{display:flex;gap:6px;flex-wrap:wrap}.bg{width:42px;height:42px;min-height:42px;padding:0;border-radius:99px;display:grid;place-items:center}
-.bg svg{width:22px;height:22px;fill:var(--hl);stroke:#171a3a;stroke-width:1.5;stroke-linejoin:round}.bg.lk{border-color:var(--line)}.bg.lk svg{fill:var(--line);stroke:var(--mut)}.bg.new{animation:pop .7s}
+.bdg{display:flex;gap:6px;flex-wrap:wrap}.bg{width:42px;height:42px;min-height:42px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.bg svg{width:38px;height:38px;fill:url(#stG);stroke:none;filter:drop-shadow(0 3px 2px rgba(150,90,0,.45));transition:transform .15s}.bg:hover svg{transform:scale(1.12) rotate(-6deg)}.bg.lk svg{fill:url(#stL);filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}.bg.new{animation:pop .7s}
 #toasts{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
 .toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;animation:pop .35s both}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
@@ -65,9 +65,27 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 @keyframes dr{to{stroke-dashoffset:0}}@keyframes fl{to{transform:scale(1.18) rotate(4deg)}}
 @keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{40%{transform:translateY(-14px)}}@keyframes wob{30%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
 .qc{position:relative}.qc .top,.qc .q,.qc h2{padding-right:62px}.shake{animation:shake .4s}
-.mas{position:absolute;right:12px;top:8px;width:50px;height:76px;overflow:visible;filter:drop-shadow(0 2px 2px rgba(23,26,58,.18))}.mas .mo{fill:none;stroke:#171a3a;stroke-width:3;stroke-linecap:round;display:none}.mas .m-i{display:block}
-.mas.happy .m-h,.mas.sad .m-s{display:block}.mas.happy .m-i,.mas.sad .m-i{display:none}.mas.happy{animation:hop .6s 2}.mas.sad{animation:none}
-.mas .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
+.bot{overflow:visible;filter:drop-shadow(0 2px 2px rgba(23,26,58,.2))}
+.bot .mo{fill:none;stroke:#173e70;stroke-width:2;stroke-linecap:round;display:none}.bot .m-i{display:block}.bot .m-h{fill:#173e70}
+.bot.happy .m-h,.bot.sad .m-s{display:block}.bot.happy .m-i,.bot.sad .m-i{display:none}.bot.happy{animation:hop .6s 2}.bot.sad{animation:none}.bot.sad .tip{fill:#ff8a65}
+.bot .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.bot .tip{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
+.mas{position:absolute;right:12px;top:6px;width:50px;height:56px;cursor:pointer}
+#askbtn{position:fixed;right:12px;bottom:12px;z-index:30;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
+#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
+@keyframes rbf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{display:none}
+.askpanel{position:fixed;right:12px;bottom:92px;z-index:60;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--ac);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.askpanel[hidden]{display:none}
+.ahead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}.ahead svg{width:40px;height:45px;flex:none}.ahead div{display:flex;flex-direction:column;line-height:1.25;margin-right:auto}.ahead span{font-size:13px;color:var(--mut)}
+.ahead button{border:0;background:none;color:var(--mut);font-size:26px;cursor:pointer;min-height:0;padding:0 6px}
+.achips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}.achips button{border:1.5px solid var(--ac);background:var(--bg);color:var(--ac);border-radius:99px;padding:3px 11px;font-size:13px;min-height:0;cursor:pointer}
+.aform{display:flex;gap:6px;padding:10px 12px}.aform input{min-height:42px;font-size:16px;flex:1;min-width:0}.aform button{min-height:42px;padding:0 14px}
+.aout{overflow:auto;padding:0 12px 8px;display:flex;flex-direction:column;gap:10px}.aout:empty{display:none}
+.aq{align-self:flex-end;background:var(--ac);color:var(--acfg);border-radius:12px;padding:6px 12px;font-size:15px}
+.acard{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px}.acard p{margin:4px 0;font-size:15px}.acard b{font-size:16px}
+.akind{font-size:12px;color:var(--mut)}.ago{margin-top:6px;border:0;border-radius:10px;background:var(--ac);color:var(--acfg);font-weight:700;padding:6px 12px;cursor:pointer;min-height:0}.ago.g{background:none;border:1.5px solid var(--ac);color:var(--ac)}
+.anote{margin:0;padding:0 12px 10px;font-size:12px;color:var(--mut)}
+.askhit{outline:3px solid var(--hl);outline-offset:3px;border-radius:8px;animation:askhl 2.4s ease-out}@keyframes askhl{0%{background:var(--hl)}100%{background:transparent}}
+@media print{#askbtn,.askpanel{display:none!important}}
 .ck{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.ck path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:dr .45s .05s forwards}
 .xp{font-weight:700;color:var(--ok);margin-left:6px}.fl{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-weight:700;color:light-dark(#c25a00,#ffb066)}.fl svg{width:20px;height:20px;fill:#ff8a00;animation:fl .6s infinite alternate}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -275,9 +293,12 @@ function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
 const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Alpinist','Ai ajuns pe vârful unei provocări de nivel']};
-const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" stroke-width="2" stroke="inherit" d="M12 2.6l2.9 6 6.5.9-4.7 4.5 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.5l6.5-.9z"/><path fill="#fff" opacity=".55" d="M12 4.6l1.6 3.6-3.4 1.2z"/></svg>';
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
-const MAS='<svg class="mas" viewBox="0 0 60 92" aria-hidden="true"><defs><linearGradient id="pb" x1="0" x2="1"><stop offset="0" stop-color="#fff08a"/><stop offset=".35" stop-color="#ffd21f"/><stop offset="1" stop-color="#e59a00"/></linearGradient><linearGradient id="pf" x1="0" x2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset=".45" stop-color="#bfc7d9"/><stop offset="1" stop-color="#7f8aa3"/></linearGradient><linearGradient id="pe" x1="0" x2="1"><stop offset="0" stop-color="#ffc2d4"/><stop offset=".5" stop-color="#f77fa4"/><stop offset="1" stop-color="#d94f7c"/></linearGradient><linearGradient id="pw" x1="0" x2="1"><stop offset="0" stop-color="#fff0d2"/><stop offset=".6" stop-color="#ebc48b"/><stop offset="1" stop-color="#c99556"/></linearGradient><radialGradient id="ps" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#171a3a" stop-opacity=".35"/><stop offset="1" stop-color="#171a3a" stop-opacity="0"/></radialGradient></defs><ellipse cx="30" cy="89" rx="20" ry="3.2" fill="url(#ps)"/><rect x="14" y="3" width="32" height="14" rx="7" fill="url(#pe)" stroke="#171a3a" stroke-width="2"/><rect x="19" y="6" width="9" height="3" rx="1.5" fill="#fff" opacity=".6"/><rect x="13" y="14" width="34" height="9" rx="2" fill="url(#pf)" stroke="#171a3a" stroke-width="2"/><path d="M13 17.5h34M13 20h34" stroke="#171a3a" stroke-width=".8" opacity=".35"/><rect x="14" y="22" width="32" height="46" fill="url(#pb)" stroke="#171a3a" stroke-width="2"/><rect x="18" y="24" width="4" height="42" rx="2" fill="#fff" opacity=".45"/><rect x="40" y="24" width="4" height="42" rx="2" fill="#b36b00" opacity=".25"/><path d="M14 68h32L30 88z" fill="url(#pw)" stroke="#171a3a" stroke-width="2" stroke-linejoin="round"/><path d="M14 68h8l8 20z" fill="#fff" opacity=".35"/><path d="M26.2 81.2L30 88l3.8-6.8z" fill="#2b2f55"/><g class="ey"><ellipse cx="23" cy="38" rx="5.6" ry="6.4" fill="#fff" stroke="#171a3a" stroke-width="1.8"/><ellipse cx="37" cy="38" rx="5.6" ry="6.4" fill="#fff" stroke="#171a3a" stroke-width="1.8"/><circle cx="24" cy="39.5" r="3.3" fill="#171a3a"/><circle cx="38" cy="39.5" r="3.3" fill="#171a3a"/><circle cx="25.2" cy="38" r="1.2" fill="#fff"/><circle cx="39.2" cy="38" r="1.2" fill="#fff"/></g><ellipse cx="17.5" cy="49" rx="3.4" ry="2.2" fill="#ff7f9f" opacity=".55"/><ellipse cx="42.5" cy="49" rx="3.4" ry="2.2" fill="#ff7f9f" opacity=".55"/><path class="mo m-h" d="M23 49q7 9 14 0"/><path class="mo m-s" d="M25 52q5 3 10 0"/><path class="mo m-i" d="M25 50q5 4 10 0"/></svg>';
+const BOTDEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="botBody" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#6fa8e6"/><stop offset=".55" stop-color="#2f6fb8"/><stop offset="1" stop-color="#173e70"/></radialGradient><radialGradient id="botFace" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6e2f0"/></radialGradient><radialGradient id="botTip" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#f5b400"/></radialGradient><linearGradient id="botShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
+document.body.insertAdjacentHTML('afterbegin',BOTDEFS+'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="stG" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6a8"/><stop offset=".45" stop-color="#ffd21f"/><stop offset="1" stop-color="#e08a00"/></radialGradient><radialGradient id="stL" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#e4e6f2"/><stop offset="1" stop-color="#a9aec6"/></radialGradient></defs></svg>');
+const ROBOT=c=>`<svg class="${c}" viewBox="0 0 64 72" aria-hidden="true"><ellipse cx="32" cy="68" rx="17" ry="3.2" fill="#173e70" opacity=".25"/><line x1="32" y1="6" x2="32" y2="15" stroke="#2f6fb8" stroke-width="3" stroke-linecap="round"/><circle class="tip" cx="32" cy="6" r="4.2" fill="url(#botTip)"/><rect x="8" y="26" width="5" height="14" rx="2.5" fill="#173e70"/><rect x="51" y="26" width="5" height="14" rx="2.5" fill="#173e70"/><rect x="10" y="14" width="44" height="40" rx="15" fill="url(#botBody)"/><rect x="15" y="21" width="34" height="25" rx="10" fill="url(#botFace)"/><ellipse cx="25" cy="18.5" rx="11" ry="3" fill="url(#botShine)"/><g class="ey"><ellipse cx="25" cy="32" rx="3.4" ry="4.2" fill="#173e70"/><circle cx="26.2" cy="30.6" r="1.2" fill="#fff"/><ellipse cx="39" cy="32" rx="3.4" ry="4.2" fill="#173e70"/><circle cx="40.2" cy="30.6" r="1.2" fill="#fff"/></g><circle cx="20" cy="38" r="2.3" fill="#f7a1a1" opacity=".7"/><circle cx="44" cy="38" r="2.3" fill="#f7a1a1" opacity=".7"/><path class="mo m-i" d="M27 39.5q5 3.5 10 0"/><path class="mo m-h" d="M26 38.5q6 6 12 0z"/><path class="mo m-s" d="M27 41.5q5-3 10 0"/><rect x="22" y="55" width="20" height="8" rx="4" fill="url(#botBody)"/></svg>`;
+const MAS=ROBOT('bot mas');
 const lvl=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
 let run=0,gain=0;
 const save=()=>{sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
@@ -542,6 +563,107 @@ drawHome();
 function playMaps(){const p=$('#p-harti');p.classList.remove('play');$$('#p-harti .card').forEach(c=>[...c.querySelectorAll('.hub,.bx')].forEach((e,i)=>e.style.setProperty('--i',i)));void p.offsetWidth;p.classList.add('play')}
 
 /* routing */
+
+/* ===== Asistentul robot: răspunde din regulile și hărțile aplicației și te duce la locul răspunsului ===== */
+{
+const an=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const STOPW=new Set('ce este e sunt care cum unde cand cat cate de da in la pe cu si sau un o ar al ale ai fi are am nu se mi imi spune arata explica explicatie despre mai ceva vreau stiu numeste inseamna poti poate pot fac face dintre intre pentru ca cine acest aceasta regula reguli the a to is do of what how i you it'.split(' '));
+const stem=w=>{for(const f of ['ilor','elor','ului','ele','uri','ul','le','ii','ei','ea','a','e','i'])if(w.endsWith(f)&&w.length-f.length>=4)return w.slice(0,-f.length);return w};
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t;
+const clean=(el,hd)=>{const c=el.cloneNode(true);if(hd){const h=c.querySelector(hd);h&&h.remove()}c.querySelectorAll('.bd').forEach(x=>x.remove());c.querySelectorAll('td,th,p,li,div,h3,br').forEach(x=>x.append(' '));c.querySelectorAll('tr').forEach(x=>x.append(' / '));return c.textContent.replace(/\s+/g,' ').trim()};
+const TAB={reguli:'Reguli',harti:'Hărți gramaticale'};
+let KB=null;
+function buildKB(){KB=[];
+  const add=(tab,term,text,el,sub)=>KB.push({tab,term,text,el,sub,nt:an(term),nx:an(text)});
+  $$('#p-reguli>.card').forEach(card=>{const h2=card.querySelector('h2');if(!h2)return;const t2=h2.textContent.trim();
+    add('reguli',t2,clean(card,'h2'),card,0);
+    card.querySelectorAll('h3').forEach(h3=>{let tx='',n=h3.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){tx+=' '+clean(n);n=n.nextElementSibling}add('reguli',t2+' › '+clean(h3),tx.trim(),h3,1)})});
+  $$('#p-harti .card').forEach(card=>{const h2=card.querySelector('h2');if(!h2)return;const t2=h2.textContent.trim();
+    add('harti',t2,clean(card,'h2'),card,0);
+    card.querySelectorAll('.bx').forEach(bx=>{const h3=bx.querySelector('h3');if(!h3)return;add('harti',t2+' › '+clean(h3),clean(bx,'h3'),bx,1)})})}
+function search(n){
+  const toks=n.split(' ').filter(w=>w.length>1&&!STOPW.has(w)).map(stem);if(!toks.length)return[];
+  const at=(t,k)=>(' '+t).includes(' '+k);let hits=[];
+  const pass=rel=>KB.forEach((x,idx)=>{let m=0,sc=0;toks.forEach(k=>{const a=at(x.nt,k),b=at(x.nx,k);if(a||b)m++;sc+=(a?4:0)+(b?1:0)});
+    if(rel?!toks.some(k=>at(x.nt,k)):m<(toks.length<=2?toks.length:Math.ceil(toks.length*2/3))||!sc)return;
+    if(m===toks.length)sc+=3;if(x.sub)sc+=1;hits.push({...x,sc,idx})});
+  pass(false);if(!hits.length&&toks.length>1)pass(true);
+  return hits.sort((a,b)=>b.sc-a.sc||a.idx-b.idx)}
+const FAQ=[
+ {k:/cum (invat|folosesc|merge|se foloseste|ma folosesc)|ce pot face|ce stii|ajutor|aplicati/,q:'Cum învăț cu aplicația?',a:'Citești Regulile și Hărțile, înveți Verbele neregulate, apoi exersezi. Fiecare răspuns corect îți dă XP. Aplicația repetă mai des ce greșești. Când te simți gata, încearcă Testul.',go:['exersare','Mergi la Exersează']},
+ {k:/\bxp\b|puncte|nivel|insign|badge|provocar|munte|serie|streak/,q:'Cum câștig XP și urc de nivel?',a:'Fiecare răspuns corect îți dă XP. Cu XP urci de nivel și deschizi insigne. În Exersează găsești Provocarea de nivel și provocarea zilei.',go:['profil','Vezi profilul']},
+ {k:/repet|spaced|cutie|cand mai apare|de ce mai apare|greseal/,q:'Cum repetă aplicația ce greșesc?',a:'Ce greșești apare mai des, iar ce știi apare tot mai rar: după 1, 2, 4, 7 și 14 zile. Așa rămâne în memorie.',go:['exersare','Exersează']},
+ {k:/(cum merge|ce e|cum functioneaza|ce este).*test|^testul|\btestul\b/,q:'Cum merge Testul?',a:'Testul are întrebări fără indicii. La final vezi cât ai rezolvat corect și ce ai greșit, ca să repeți.',go:['test','Mergi la Test']},
+ {k:/voce|sunet|ascult|pronunt|citeste|difuzor/,q:'Cum aud pronunția?',a:'Apasă butonul cu difuzor de lângă cuvinte și propoziții. Vocea (de femeie) se alege în Profil, la Vocea. Sunetul de răspuns se pornește din bara de profil.',go:['profil','Deschide Profilul']},
+ {k:/prieten|cod|clasament|jucator|cont|profil/,q:'Pot juca cu prietenii?',a:'În Profil poți adăuga jucători, copia codul tău și compara progresul cu prietenii. Totul rămâne salvat pe dispozitivul tău.',go:['profil','Deschide Profilul']},
+ {k:/\bharta\b|\bharti\b|hartile/,q:'Ce sunt Hărțile?',a:'Hărțile arată formulele pe scurt: afirmativ, negativ, întrebare și răspunsuri scurte, cu exemple.',go:['harti','Deschide Hărțile']},
+ {k:/verbe neregulate|lista verbe|ce verbe/,q:'Unde sunt verbele neregulate?',a:'În pagina Verbe neregulate: Listă (cu căutare), Cartonașe și Cronometru de 60 de secunde.',go:['verbe','Mergi la Verbe']}
+];
+const BLOCK=new Set('simple tense verb verbe verbului timp timpul trecut trecutul past forma regula scriere cuvant propozitie ed'.split(' '));
+function regPast(v){
+  if(/e$/.test(v))return[v+'d','se termină în -e: adaugi doar -d'];
+  if(/[^aeiou]y$/.test(v))return[v.slice(0,-1)+'ied','consoană + y: y devine -ied'];
+  if(/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(v))return[v+v.slice(-1)+'ed','cuvânt scurt, vocală + consoană: dublezi consoana și adaugi -ed'];
+  return[v+'ed','în rest adaugi doar -ed']}
+const irrRow=w=>IRR.find(r=>r[0]===w||r[1].split('/').includes(w));
+function verbCard(n){
+  const w=n.split(' ').filter(Boolean),pastQ=/trecut|past|forma/.test(n);
+  let cand=null;
+  if(pastQ)cand=w[w.length-1];
+  else if(w.length<=2)cand=w.find(x=>irrRow(x)&&!/^(be|was|were)$/.test(x))||null;
+  if(!cand||!/^[a-z]{2,12}$/.test(cand)||STOPW.has(cand)||BLOCK.has(cand)||/ului$|ilor$|lui$/.test(cand))return null;
+  const r=irrRow(cand),d=E('div','acard');
+  if(r){d.append(E('div','akind','Verb neregulat'),E('b','',r[0]+' → '+r[1]),E('p','','Forma de trecut a verbelor neregulate se învață pe de rost.'));
+    d.insertAdjacentHTML('beforeend',SPK(r[0]+', '+r[1].split('/')[0]));
+    const b=E('button','ago','📍 Vezi în lista de verbe');b.type='button';b.onclick=()=>{closeAsk();go('verbe');$('#vs').value=r[0];drawV();setTimeout(()=>$('#vlist').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),100)};d.append(b);return d}
+  if(!pastQ)return null;
+  const[p2,why]=regPast(cand);
+  d.append(E('div','akind','Verb regulat (dacă e regulat)'),E('b','',cand+' → '+p2),E('p','','Regula: '+why+'.'),E('p','','Dacă nu găsești verbul în lista neregulată, el e regulat.'));
+  d.insertAdjacentHTML('beforeend',SPK(cand+', '+p2));
+  const b=E('button','ago g','📍 Vezi regulile de scriere');b.type='button';b.onclick=()=>{const t=KB&&KB.find(x=>x.tab==='reguli'&&/scriere/.test(x.nt));goTo(t||{tab:'reguli'})};d.append(b);return d}
+function goTo(x){
+  if(innerWidth<700)closeAsk();go(x.tab);
+  setTimeout(()=>{let el=x.el;if(!el||!el.isConnected)return;$$('.askhit').forEach(e=>e.classList.remove('askhit'));
+    el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.classList.add('askhit');setTimeout(()=>el.classList.remove('askhit'),3200)},180)}
+function noteCard(x,big){
+  const d=E('div','acard'),parts=x.term.split(' › ');
+  d.append(E('div','akind',TAB[x.tab]+' · '+parts[0]),E('b','',parts[parts.length-1]),E('p','',cut(x.text,big?460:150)));
+  const b=E('button','ago'+(big?'':' g'),big?'📍 Du-mă la răspuns':'Vezi în aplicație →');b.type='button';b.onclick=()=>goTo(x);d.append(b);return d}
+function faqCard(f){
+  const d=E('div','acard');d.append(E('b','',f.q),E('p','',f.a));
+  const b=E('button','ago','📍 '+f.go[1]);b.type='button';b.onclick=()=>{if(innerWidth<700)closeAsk();go(f.go[0]);window.scrollTo({top:0,behavior:RM?'auto':'smooth'})};d.append(b);return d}
+
+const btn=E('button');btn.id='askbtn';btn.type='button';btn.title='Întreabă-mă ceva';btn.setAttribute('aria-label','Deschide asistentul');btn.innerHTML=ROBOT('bot rb');
+const AP=E('div','askpanel');AP.id='askpanel';AP.setAttribute('role','dialog');AP.setAttribute('aria-label','Asistent');AP.hidden=true;
+AP.innerHTML=`<div class="ahead">${ROBOT('bot')}<div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" aria-label="Închide">×</button></div><div class="achips" id="achips"></div><form class="aform" id="aform"><input type="text" id="ain" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p>`;
+document.body.append(btn,AP);
+const ain=$('#ain'),aout=$('#aout');let rt=0;
+const react=m=>{const r=btn.querySelector('svg');r.classList.remove('happy','sad');void r.getBoundingClientRect();r.classList.add(m);clearTimeout(rt);rt=setTimeout(()=>r.classList.remove('happy','sad'),2600)};
+function chips(){const h=location.hash.slice(1),l=['Când folosim Past Simple?','Cum fac negativul?','Care e trecutul lui go?','Cum se scrie verbul cu -ed?','Cum învăț cu aplicația?','Cum câștig XP?'];
+  if(h==='harti')l.unshift('Cum fac întrebarea cu did?');if(h==='verbe')l.unshift('Care e trecutul lui buy?');
+  $('#achips').replaceChildren(...l.slice(0,6).map(q=>{const b=E('button','',q);b.type='button';b.onclick=()=>ask(q);return b}))}
+function ask(qq){
+  const q=String(qq).trim();if(!q)return;ain.value=q;if(!KB)buildKB();
+  const n=an(q),out=[E('div','aq',q)],vc=verbCard(n),faq=vc?null:FAQ.find(f=>f.k.test(n)),hits=vc?[]:search(n);
+  if(vc)out.push(vc);
+  if(faq)out.push(faqCard(faq));
+  if(hits.length&&!(faq&&hits[0].sc<7)){
+    if(!faq)out.push(E('p','','Am găsit asta:'));
+    out.push(noteCard(hits[0],!faq));
+    const more=hits.filter((x,i)=>i&&!x.el.contains(hits[0].el)&&!hits[0].el.contains(x.el)&&x.sc>=hits[0].sc*.6).slice(0,2);
+    if(more.length)out.push(E('p','akind','Vezi și:'),...more.map(x=>noteCard(x,false)))}
+  const found=!!(vc||faq||hits.length);
+  if(!found){const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));out.push(d)}
+  aout.replaceChildren(...out);aout.scrollTop=0;react(found?'happy':'sad')}
+function openAsk(){AP.hidden=false;chips();setTimeout(()=>ain.focus({preventScroll:true}),50)}
+function closeAsk(){AP.hidden=true}
+btn.onclick=()=>AP.hidden?openAsk():closeAsk();$('#ax').onclick=closeAsk;
+$('#aform').onsubmit=e=>{e.preventDefault();ask(ain.value)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!AP.hidden)closeAsk()});
+document.addEventListener('click',e=>{if(e.target.closest('.qc .mas'))openAsk()});
+window.HELPER={open:openAsk,close:closeAsk,ask,react};
+}
 const tabs=['reguli','harti','verbe','exersare','test','profil'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
 function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='harti')playMaps();if(h==='profil')renderProfil();if(h==='exersare')drawHome()}
