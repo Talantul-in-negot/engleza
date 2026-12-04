@@ -69,7 +69,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .bot .mo{fill:none;stroke:#173e70;stroke-width:2;stroke-linecap:round;display:none}.bot .m-i{display:block}.bot .m-h{fill:#173e70}
 .bot.happy .m-h,.bot.sad .m-s{display:block}.bot.happy .m-i,.bot.sad .m-i{display:none}.bot.happy{animation:hop .6s 2}.bot.sad{animation:none}.bot.sad .tip{fill:#ff8a65}
 .bot .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.bot .tip{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
-.mas{position:absolute;right:12px;top:6px;width:50px;height:56px;cursor:pointer}
+.mas{position:absolute;right:12px;top:6px;cursor:pointer}svg.mas{width:50px;height:56px}
 #askbtn{position:fixed;right:12px;bottom:12px;z-index:30;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
 #askbtn.bot3d{width:auto;height:auto}#askbtn canvas{display:block}#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
 @keyframes rbf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
@@ -317,7 +317,7 @@ const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset
 function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x0=r.left+r.width/2,y0=r.top+r.height/2;cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),cols=['#ffe94d','#2434c9','#3d9a45','#f48fb1','#ff8a00'];
   const ps=Array.from({length:n},()=>({x:x0,y:y0,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:5+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
   let f=0;(function tick(){c.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++f<70)requestAnimationFrame(tick);else c.clearRect(0,0,cv.width,cv.height)})()}
-const setMas=(r,s)=>{const m=r.querySelector('.mas');if(!m)return;m.classList.remove('happy','sad');void m.getBoundingClientRect();if(s)m.classList.add(s)};
+const setMas=(r,s)=>{const m=r.querySelector('.mas');if(!m)return;if(m.tagName==='CANVAS'&&window.HELPER)HELPER.mas(s);m.classList.remove('happy','sad');void m.getBoundingClientRect();if(s)m.classList.add(s)};
 function typeInto(el,t){if(!el)return;if(RM){el.textContent=t;return}let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},35)}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 let SND=ld('snd',false),AC=null;
@@ -698,11 +698,18 @@ const react=m=>{if(rbBot)return react3(m==='happy'?'happy':'worry');const r=btn.
     BOTS.push(self); return self;
   }
 
-let rbBot=null,hdBot=null;const T0=performance.now(),clock=()=>(performance.now()-T0)/1000,vis=el=>el.isConnected&&el.offsetWidth>0;
+let rbBot=null,hdBot=null,masBot=null;const T0=performance.now(),clock=()=>(performance.now()-T0)/1000,vis=el=>el.isConnected&&el.offsetWidth>0;
 function init3D(){
   const big=innerWidth>=900,W=big?116:72;rbBot=makeBot(W,Math.round(W*1.11));hdBot=makeBot(46,52);if(!rbBot)return;
   btn.replaceChildren(rbBot.el);btn.classList.add('bot3d');const hs=AP.querySelector('.ahead svg');if(hs&&hdBot)hs.replaceWith(hdBot.el);
-  addEventListener('mousemove',e=>{BOTS.forEach(x=>{const r=x.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;x.look=Math.max(-1,Math.min(1,(e.clientX-cx)/350));x.lookY=Math.max(-1,Math.min(1,(e.clientY-cy)/300))})});
+let mx=innerWidth/2,my=innerHeight/2;
+  const aim=(x,px,py)=>{const r=x.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;x.look=Math.max(-1,Math.min(1,(px-cx)/350));x.lookY=Math.max(-1,Math.min(1,(py-cy)/300))};
+  let lockT=0;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(clock()<lockT)return;BOTS.forEach(x=>aim(x,mx,my))});
+  const lookQ=()=>{const q=document.querySelector('.qc .q')||document.querySelector('.qc h2');if(!q)return;const r=q.getBoundingClientRect(),px=r.left+Math.min(r.width/2,160),py=r.top+r.height/2;lockT=clock()+2.8;BOTS.forEach(x=>aim(x,px,py));setTimeout(()=>{if(clock()>=lockT-.05)BOTS.forEach(x=>aim(x,mx,my))},2900)};
+  masBot=makeBot(54,60);if(masBot){masBot.el.className='mas';
+    const up=()=>{const sv=document.querySelector('svg.mas');if(!sv)return false;sv.replaceWith(masBot.el);return true};
+    new MutationObserver(()=>{if(up())lookQ()}).observe(document.body,{childList:true,subtree:true});if(up())lookQ()}
   (function loop(){const t=clock();BOTS.forEach(x=>{if(vis(x.el))x.tick(t)});requestAnimationFrame(loop)})()}
 const react3=m=>{BOTS.forEach(b=>{b.setMood(m);b.hop(clock())});clearTimeout(rt3);if(m!=='ok')rt3=setTimeout(()=>BOTS.forEach(b=>b.setMood('ok')),2600)};let rt3=0;
 if(window.THREE)init3D();else{const sc=document.createElement('script');sc.async=true;sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE&&init3D();sc.onerror=()=>{};document.head.append(sc)}
@@ -728,7 +735,7 @@ btn.onclick=()=>AP.hidden?openAsk():closeAsk();$('#ax').onclick=closeAsk;
 $('#aform').onsubmit=e=>{e.preventDefault();ask(ain.value)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!AP.hidden)closeAsk()});
 document.addEventListener('click',e=>{if(e.target.closest('.qc .mas'))openAsk()});
-window.HELPER={open:openAsk,close:closeAsk,ask,react};
+window.HELPER={mas:st=>{if(masBot){masBot.setMood(st==='happy'?'happy':st==='sad'?'worry':'ok');masBot.hop(clock())}},open:openAsk,close:closeAsk,ask,react};
 }
 const tabs=['reguli','harti','verbe','exersare','test','profil'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
