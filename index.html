@@ -80,17 +80,26 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .line{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.line:empty::before{content:'Atinge cuvintele în ordinea corectă';color:var(--mut);font-size:14px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}.tile{padding:0 14px;border-radius:10px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif;box-shadow:0 3px 0 var(--ac)}.tile.in{background:var(--hl);color:#171a3a;border-color:#d4bd00;box-shadow:0 3px 0 #d4bd00}
 #p-harti.play .hub,#p-harti.play .bx{animation:pop .5s both;animation-delay:calc(var(--i,0)*.14s)}
+select{font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.spk{min-height:34px;width:34px;padding:0;border-radius:99px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;border-width:1.5px}.spk svg{width:17px;height:17px;fill:var(--ac);stroke:var(--ac)}.spk .w{fill:none;stroke-width:2;stroke-linecap:round}
+.wd{display:inline-flex;align-items:center;margin:2px 12px 2px 0;font-weight:600}
+.hb{display:grid;gap:4px;text-align:left;padding:14px;min-height:78px;height:auto;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}.hb b{color:var(--ac);font-size:17px}.hb span{font-weight:400;color:var(--mut);font-size:14px}.hb.bs{border-color:var(--bad)}.hb.bs b{color:var(--bad)}.hb:disabled{opacity:.5;cursor:default}
+.boss{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bo{width:84px;flex:none}.bo.hit{animation:shake .4s}.bb{flex:1}.bn{font-weight:700;margin-bottom:4px}.hpb{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.hpb i{display:block;height:100%;background:var(--bad);transition:width .5s}.hts{margin-top:6px;display:flex;gap:4px}.ht{width:22px;height:22px;fill:var(--bad)}.ht.off{fill:var(--line)}
+input.gap,.card input.gap{display:inline-block;width:auto;min-height:38px;font-size:17px;padding:0 8px;margin:2px;border-width:2px}.gap.okf{border-color:var(--ok)}.gap.nof{border-color:var(--bad)}.story{line-height:2.4;font-size:18px}.fix{color:var(--ok);font-weight:600;font-size:15px}
+.sh ol{padding-left:22px}.sh li{margin:0 0 14px}.sh .ln{border-bottom:1px solid var(--mut);height:26px}.sh small{color:var(--mut)}textarea{width:100%;min-height:120px;font:14px ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px}
+@media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <h1>Past <span>Simple</span></h1>
 <p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
-<nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a></nav>
+<nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a><a href="#profil">Profil</a></nav>
 <div class="prof" id="prof" role="group" aria-label="Profilul tău"><div class="pl"><b id="plv"></b><span id="pxp"></span><span id="pds"></span></div><div class="bar"><i id="pbar"></i></div><div class="bdg" id="bdg"></div></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 
 <section id="p-exersare" class="hide">
+<div class="card" id="home"></div>
 <div class="card" id="setup"><h2>Alege ce exersezi</h2><div class="chips" id="chips"></div>
 <div class="row"><button class="pri" id="go">Începe</button><button id="gm">Joc: construiește propoziția</button></div></div>
 <div id="quiz"></div>
@@ -176,6 +185,8 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 <p class="ex"><b>Where did</b> you <b>go</b>? · <b>What did</b> you <b>do</b> in Edinburgh? · <b>How did</b> I <b>go</b> to work? (răspuns: by bus)</p>
 <p class="ex"><b>Întrebare despre subiect</b> (Who): nu se folosește did. <b>Who</b> broke the window? · <b>Who didn't come</b> to the party?</p></div>
 
+<div class="card"><h2>Pronunția lui -ed</h2><p>Terminația <b>-ed</b> se citește în trei feluri. Apasă pe difuzor ca să asculți.</p><table><thead><tr><th>Sunet</th><th>Când</th><th>Exemple</th></tr></thead><tbody id="edtab"></tbody></table></div>
+
 <div class="card"><h2>Tipuri de exerciții la test</h2>
 <ol><li>Completează cu <code>was</code> sau <code>were</code></li><li>Completează cu forma corectă a verbului (pozitiv, negativ)</li><li>Pune întrebări pentru cuvintele subliniate</li><li>Transformă propoziția la trecut: <i>He always goes to work → He went to work</i></li><li>Forma negativă: <i>I saw John, but I didn't see Mary</i></li></ol>
 <p><a href="#test" style="color:var(--ac);font-weight:600">Încearcă un test de probă →</a></p></div>
@@ -184,11 +195,22 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 <section id="p-verbe" class="hide"><div class="card" style="padding-block:12px"><div class="chips" id="vmode" style="margin:0"><button class="chip" data-m="list" aria-pressed="true">Listă</button><button class="chip" data-m="cards" aria-pressed="false">Cartonașe</button><button class="chip" data-m="timer" aria-pressed="false">Cronometru 60 s</button></div></div><div class="card" id="vlist"><h2>Verbe neregulate</h2>
 <div class="sr"><input type="search" id="vs" placeholder="Caută un verb…" aria-label="Caută un verb"><label class="ck"><input type="checkbox" id="vh">Ascunde forma de trecut (atinge ca s-o vezi)</label></div>
 <p class="ex" id="vc"></p><table class="vt"><thead><tr><th>Base form</th><th>Past simple</th></tr></thead><tbody id="vb"></tbody></table></div>
-<div class="card hide" id="vcards"><h2>Cartonașe</h2><p class="ex" id="cinfo"></p><div id="fcw"></div><div class="row" id="cbtn" style="justify-content:center"><button id="cno">Nu știu</button><button class="pri" id="cyes">Știu</button></div><p class="ex" style="text-align:center">Atinge cartonașul ca să-l întorci. Trage-l la dreapta (Știu) sau la stânga (Nu știu). Tastatură: Spațiu întoarce, ← nu știu, → știu.</p></div>
+<div class="card hide" id="vcards"><h2>Cartonașe</h2><p class="ex" id="cinfo"></p><div id="fcw"></div><div class="row" id="cbtn" style="justify-content:center"><button id="cno">Nu știu</button><button class="pri" id="cyes">Știu</button><button id="cspk" class="hide">Ascultă</button></div><p class="ex" style="text-align:center">Atinge cartonașul ca să-l întorci. Trage-l la dreapta (Știu) sau la stânga (Nu știu). Tastatură: Spațiu întoarce, ← nu știu, → știu.</p></div>
 <div class="card hide" id="vtimer"><h2>Cronometru: 60 de secunde</h2><div id="tstart"><p>Vezi forma de bază, scrii forma de Past Simple și apeși Enter. Câte verbe poți în 60 de secunde?</p><div class="row"><button class="pri" id="tmgo">Start</button></div><p class="ex" id="tbest"></p></div>
 <div id="tmrun" class="hide"><div class="top"><span id="tleft">60 s</span><span id="tscore">Corecte: 0</span></div><div class="bar"><i id="tbar" style="width:100%"></i></div><p class="q" id="tq"></p><input type="text" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Past simple" placeholder="Past simple…"><p class="ex" id="thint" aria-live="polite"></p></div><div id="tres"></div></div>
 </section>
 
+<section id="p-profil" class="hide">
+<div class="card"><h2>Jucători și clasament</h2><p class="ex">Fiecare elev are profilul lui pe acest dispozitiv. Pentru prieteni sau colegi de pe alte dispozitive, schimbați între voi codurile de mai jos.</p>
+<div class="sr"><label for="pls" class="ex">Jucător activ</label><select id="pls"></select></div>
+<div class="sr"><input type="text" id="pnn" placeholder="Nume nou" maxlength="20" aria-label="Nume jucător nou"><button id="pna">Adaugă jucător</button></div>
+<table><thead><tr><th>#</th><th>Nume</th><th>Nivel</th><th>XP</th><th>Insigne</th></tr></thead><tbody id="lb"></tbody></table>
+<h3>Codul tău pentru prieteni</h3><div class="sr"><input type="text" id="mycode" readonly aria-label="Codul tău"><button id="cpc">Copiază</button></div>
+<div class="sr"><input type="text" id="frc" placeholder="Lipește codul unui prieten" aria-label="Codul unui prieten"><button id="frb">Adaugă în clasament</button></div></div>
+<div class="card"><h2>Raport de progres</h2><div id="rep"></div><div class="row"><button id="rcp">Copiază raportul</button></div><textarea id="rta" class="hide" readonly aria-label="Raport"></textarea></div>
+<div class="card"><h2>Fișă printabilă</h2><p>Un test nou, aleatoriu, cu răspunsurile pe pagina a doua.</p><div class="row"><button class="pri" id="shg">Generează fișa</button><button id="shp">Printează</button></div></div>
+<div id="sheet"></div>
+</section>
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
@@ -203,7 +225,7 @@ const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\bdid not\b/g,"d
 const IRR=`be|was/were;beat|beat;become|became;begin|began;bend|bent;bet|bet;bite|bit;bleed|bled;blow|blew;break|broke;bring|brought;build|built;burn|burned/burnt;burst|burst;buy|bought;catch|caught;choose|chose;come|came;cost|cost;cut|cut;deal|dealt;dig|dug;do|did;draw|drew;dream|dreamed/dreamt;drink|drank;drive|drove;eat|ate;fall|fell;feed|fed;feel|felt;fight|fought;find|found;fly|flew;forbid|forbade;forget|forgot;forgive|forgave;freeze|froze;get|got;give|gave;go|went;grow|grew;hang|hung;have|had;hear|heard;hide|hid;hit|hit;hold|held;hurt|hurt;keep|kept;know|knew;lay|laid;lead|led;learn|learned/learnt;leave|left;lend|lent;let|let;lie|lay (a se întinde) / lied (a minți);light|lit;lose|lost;make|made;mean|meant;meet|met;pay|paid;put|put;read|read /red/;ride|rode;ring|rang;rise|rose;run|ran;say|said;see|saw;seek|sought;sell|sold;send|sent;set|set;sew|sewed;shake|shook;shine|shone;shoot|shot;show|showed;shrink|shrank;shut|shut;sing|sang;sink|sank;sit|sat;sleep|slept;smell|smelled/smelt;speak|spoke;spell|spelled/spelt;spend|spent;split|split;spread|spread;spring|sprang;stand|stood;steal|stole;stick|stuck;sting|stung;stink|stank;strike|struck;swear|swore;sweep|swept;swim|swam;swing|swung;take|took;teach|taught;tear|tore;tell|told;think|thought;throw|threw;understand|understood;wake|woke;wear|wore;win|won;write|wrote`.split(';').map(r=>r.split('|'));
 const IRRQ=IRR.filter(r=>!/\(/.test(r[1])&&!/\/red\//.test(r[1]));
 
-const CATS={be:['was / were','Completează cu was sau were.'],form:['Forma verbului','Scrie forma corectă a verbului din paranteză.'],irr:['Verbe neregulate','Scrie forma de Past Simple.'],trans:['La trecut','Rescrie propoziția la trecut.'],neg:['Negativ','Rescrie propoziția la forma negativă.'],q:['Întrebări da/nu','Transformă propoziția în întrebare.'],wh:['Întrebări Wh-','Pune întrebarea pentru partea subliniată.'],sa:['Răspunsuri scurte','Scrie răspunsul scurt (Yes/No + subiect + did / was / were …).']};
+const CATS={be:['was / were','Completează cu was sau were.'],form:['Forma verbului','Scrie forma corectă a verbului din paranteză.'],irr:['Verbe neregulate','Scrie forma de Past Simple.'],trans:['La trecut','Rescrie propoziția la trecut.'],neg:['Negativ','Rescrie propoziția la forma negativă.'],q:['Întrebări da/nu','Transformă propoziția în întrebare.'],wh:['Întrebări Wh-','Pune întrebarea pentru partea subliniată.'],sa:['Răspunsuri scurte','Scrie răspunsul scurt (Yes/No + subiect + did / was / were …).'],fix:['Găsește greșeala','Propoziția are o greșeală. Rescrie-o corect.'],dict:['Dictare','Ascultă propoziția și scrie-o.']};
 const N={e:'Verb care se termină în -e: adaugi doar -d.',y:'Consoană + y: y devine -ied.',v:'Vocală + y: adaugi doar -ed.',d:'Vocală + consoană (o silabă sau accent pe a doua silabă): dublezi consoana.',r:'Verb regulat: bază + -ed. (w, x și y nu se dublează.)',i:'Verb neregulat: se învață din tabel.',n:"Negativ: didn't + verbul la forma de bază (didn't write, nu didn't wrote).",be:'I/he/she/it → was, you/we/they → were. Negativ: wasn\'t / weren\'t.',t:'Schimbă verbul la Past Simple; restul propoziției rămâne la fel.',q:'did + subiect + verb de bază. Cu was/were: Was/Were + subiect.',sa:'Da: Yes, I did. / Nu: No, I didn\'t. (cu was/were: Yes, I was. / No, I wasn\'t.) Se repetă subiectul, nu și verbul.',l:'Engleza britanică: travel → travelled (l se dublează).',wh:'Wh-word + did + subiect + verb de bază. La „Who” (subiect) nu se folosește did.'};
 const A=(c,p,a,n)=>({c,p,a:[].concat(a),n});
 const items=[];
@@ -217,20 +239,28 @@ IRRQ.forEach(r=>{const a=r[1].split('/').map(s=>s.trim());items.push(A('irr',r[0
 [['They went to the mall.','Did they go to the mall?'],['Harry played football last term.','Did Harry play football last term?'],['You met your cousins at the party.','Did you meet your cousins at the party?'],['They wanted chips with their burgers.','Did they want chips with their burgers?'],['She stayed in a hotel.','Did she stay in a hotel?'],['Ricky was on holiday.','Was Ricky on holiday?'],['The boys were here.','Were the boys here?'],['You did your homework.','Did you do your homework?'],['We cycled in Edinburgh.','Did we cycle in Edinburgh?'],['He bought a new phone.','Did he buy a new phone?']].forEach(x=>items.push(A('q',x[0],x[1],'q')));
 [['We came back [[at 16:00]].','When did we come back?|When did you come back?'],['They lived in [[Cohen street]].','Where did they live?'],['I went to work [[by bus]].','How did I go to work?|By what did I go to work?'],['[[Anat]] didn\'t come to the party.',"Who didn't come to the party?"],['She bought a book [[yesterday]].','When did she buy a book?'],['[[Tom]] broke the window.','Who broke the window?'],['They went to [[the cinema]].','Where did they go?'],['He ate [[a sandwich]].','What did he eat?'],['We stayed at home [[because it was raining]].','Why did we stay at home?'],['She wrote [[a letter]].','What did she write?'],['I met [[my cousins]] at the party.','Who did I meet at the party?|Who did I meet?'],['He left [[at 8 o\'clock]].','When did he leave?'],['I did [[my homework]] after school.','What did I do after school?']].forEach(x=>items.push(A('wh',x[0],x[1].split('|'),'wh')));
 
+Object.assign(N,{fx:"Verifică: după did / didn't verbul rămâne la forma de bază; cu they/we/you folosești were; atenție la ortografia lui -ed.",dc:"Ascultă din nou și scrie fiecare cuvânt. Atenție la didn't și la terminația -ed."});
+[["I didn't went to school yesterday.","I didn't go to school yesterday."],["Did he was late?","Was he late?"],["She goed to the cinema.","She went to the cinema."],["We didn't played football.","We didn't play football."],["They was at home last night.","They were at home last night."],["I recieved a letter yesterday.","I received a letter yesterday."],["He studyed all night.","He studied all night."],["Did you saw the film?","Did you see the film?"],["She stoped at the shop.","She stopped at the shop."],["I eated a lot of sweets.","I ate a lot of sweets."],["Where did you went?","Where did you go?"],["We wasn't at the party.","We weren't at the party."],["He didn't wrote the letter.","He didn't write the letter."],["Who did broke the window?","Who broke the window?"],["She cryed at the end of the film.","She cried at the end of the film."]].forEach(x=>items.push(A('fix',x[0],x[1],'fx')));
+["I went to work by bus yesterday.","We didn't play football last Saturday.","Did they go to the mall?","The boys weren't here five minutes ago.","She studied English last night.","My friends didn't tell me about the concert.","Where did you go on holiday?","He wrote a long letter to his cousin.","Harry was late for school.","They stopped at the red light."].forEach(x=>items.push(A('dict','(ascultă)',x,'dc')));
+const IDX={};items.forEach(i=>IDX[i.c+'|'+i.p]=i);
 const sample=(c,n)=>shuf(items.filter(i=>i.c===c)).slice(0,n);
 const CK=a=>{const s=Object.keys(CATS).filter(k=>a.has(k));return s};
 /* ===== efecte, profil, mascotă ===== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const P=Object.assign({xp:0,ok:0,verbs:0,game:0,tbest:0,last:'',ds:0,badges:[]},ld('prof',{}));
+const PL=ld('players',['Elev']);let cur=ld('cur',PL[0]);if(!PL.includes(cur))PL.push(cur);
+const PD=()=>({xp:0,ok:0,verbs:0,game:0,tbest:0,last:'',ds:0,badges:[],cs:{},sec:0,daily:{d:'',done:false,sc:0},dl:'',dstreak:0,bossDone:0,stories:0});
+let P,ST,FR=ld('friends',{}),lastT=0;
+function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{})}loadP();
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
-const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc']};
+const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Vânător de boss','Ai învins un boss']};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
 const MAS='<svg class="mas" viewBox="0 0 60 90" aria-hidden="true"><rect x="14" y="14" width="32" height="52" rx="4" fill="#ffd93b" stroke="#171a3a" stroke-width="3"/><rect x="14" y="6" width="32" height="12" rx="4" fill="#f48fb1" stroke="#171a3a" stroke-width="3"/><path d="M14 66h32L30 87z" fill="#f5d7a8" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/><path d="M26.5 79l3.5 8 3.5-8z" fill="#171a3a"/><g class="ey"><circle cx="23" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="37" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="24" cy="35" r="2.2" fill="#171a3a"/><circle cx="38" cy="35" r="2.2" fill="#171a3a"/></g><path class="mo m-h" d="M22 47q8 9 16 0"/><path class="mo m-s" d="M22 54q8-8 16 0"/><path class="mo m-i" d="M25 50h10"/></svg>';
 const lvl=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
 let run=0,gain=0;
-const save=()=>sv('prof',P);
+const save=()=>{sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
   $('#plv').textContent=LV[i][1];$('#pxp').textContent=b?P.xp+' / '+b+' XP':P.xp+' XP';$('#pds').textContent=P.ds>1?P.ds+' zile la rând':'';
@@ -239,8 +269,8 @@ function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
 function addXP(n){const o=lvl(P.xp);P.xp+=n;gain=n;if(lvl(P.xp)>o)toast('Nivel nou: '+LV[lvl(P.xp)][1]+'!');save();drawProf()}
 function badge(k){if(P.badges.includes(k))return;P.badges.push(k);save();toast('Insignă nouă: '+BD[k][0]);drawProf(k)}
 $('#bdg').onclick=e=>{const b=e.target.closest('.bg');if(b)toast(BD[b.dataset.k][0]+': '+BD[b.dataset.k][1])};
-{const t=dk(new Date());if(P.last!==t){P.ds=P.last===dk(new Date(Date.now()-864e5))?P.ds+1:1;P.last=t;save()}}
-drawProf();if(P.ds>=3)badge('d3');
+function initDay(){const t=dk(new Date());if(P.last!==t){P.ds=P.last===dk(new Date(Date.now()-864e5))?P.ds+1:1;P.last=t;save()}}
+initDay();drawProf();if(P.ds>=3)badge('d3');
 const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';cv.setAttribute('aria-hidden','true');document.body.append(cv);
 function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x0=r.left+r.width/2,y0=r.top+r.height/2;cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),cols=['#ffe94d','#2434c9','#3d9a45','#f48fb1','#ff8a00'];
   const ps=Array.from({length:n},()=>({x:x0,y:y0,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:5+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
@@ -248,39 +278,92 @@ function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{l
 const setMas=(r,s)=>{const m=r.querySelector('.mas');if(!m)return;m.classList.remove('happy','sad');void m.getBoundingClientRect();if(s)m.classList.add(s)};
 function typeInto(el,t){if(!el)return;if(RM){el.textContent=t;return}let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},35)}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+const SYN='speechSynthesis' in window;
+function say(t,rate=.9){if(!SYN)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+const SPK=(t,r)=>SYN?`<button class="spk" type="button" data-say="${esc(t)}" ${r?`data-r="${r}"`:''} aria-label="Ascultă: ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b)say(b.dataset.say,+b.dataset.r||.9)});
+const pastSay=r=>r[0]==='read'?'red':r[1].split(/[\/ (]/)[0];
+function sayText(q){return q.c==='be'||q.c==='form'?q.p.replace(/\s*\(.*?\)\s*/g,' ').replace('___',q.a[0]).replace(/\s+/g,' ').trim():q.a[0]}
+const dictUI=q=>SYN?'<p class="q"><button class="pri" type="button" id="dl">Ascultă</button> <button type="button" id="dls">Mai rar</button></p>':`<p class="q">Browserul nu poate citi cu voce. Propoziția: <i>${esc(q.a[0])}</i></p>`;
+function wireDict(q){if(!SYN)return;$('#dl').onclick=()=>say(q.a[0],.9);$('#dls').onclick=()=>say(q.a[0],.55);setTimeout(()=>say(q.a[0],.9),350)}
+function srs(q,ok){const k=q.c+'|'+q.p,e=ST[k]||(ST[k]={b:0,d:0,w:0,n:0}),n=Date.now();P.sec+=lastT&&n-lastT<6e4?(n-lastT)/1e3:10;lastT=n;e.n++;
+  if(ok){e.b=Math.min(e.b+1,5);e.d=today()+[0,1,2,4,7,14][e.b]}else{e.b=0;e.w++;e.d=today()}
+  const c=P.cs[q.c]||(P.cs[q.c]={n:0,k:0});c.n++;if(ok)c.k++;save()}
+const dueList=()=>Object.keys(ST).filter(k=>ST[k].w>0&&ST[k].b<4&&ST[k].d<=today()&&IDX[k]);
+const BN=['','Monstrul Was/Were','Hidra Neregulată',"Dragonul Didn't",'Sfinxul Întrebărilor','Titanul Trecutului','Boss-ul Final'];
+const BOSS='<svg class="bo" viewBox="0 0 80 70" aria-hidden="true"><path d="M14 22L8 4l16 10zM66 22l6-18-16 10z" fill="#2e7d32" stroke="#171a3a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="40" cy="40" rx="30" ry="26" fill="#58b45c" stroke="#171a3a" stroke-width="3"/><circle cx="29" cy="34" r="7" fill="#fff" stroke="#171a3a" stroke-width="2.5"/><circle cx="51" cy="34" r="7" fill="#fff" stroke="#171a3a" stroke-width="2.5"/><circle cx="30" cy="36" r="3" fill="#171a3a"/><circle cx="50" cy="36" r="3" fill="#171a3a"/><path d="M20 24l14 6M60 24l-14 6" stroke="#171a3a" stroke-width="3" stroke-linecap="round"/><path d="M24 50l6 7 5-7 5 7 5-7 6 7 4-7" fill="#fff" stroke="#171a3a" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const hearts=()=>[0,1,2].map(i=>`<svg class="ht${i<S.lives?'':' off'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>`).join('');
+const bossHdr=()=>`<div class="boss">${BOSS}<div class="bb"><div class="bn">${esc(S.bn||'Boss')}</div><div class="hpb" role="img" aria-label="Viața boss-ului: ${S.hp}%"><i style="width:${S.hp}%"></i></div><div class="hts" aria-label="${S.lives} vieți">${hearts()}</div></div></div>`;
+function updBoss(r,hit){const b=r.querySelector('.boss');if(!b)return;b.querySelector('.hpb i').style.width=S.hp+'%';b.querySelector('.hpb').setAttribute('aria-label','Viața boss-ului: '+S.hp+'%');b.querySelector('.hts').innerHTML=hearts();if(hit){const o=b.querySelector('.bo');o.classList.remove('hit');void o.getBoundingClientRect();o.classList.add('hit')}}
+const BC=['form','irr','neg','q','wh','fix','trans'];
+const bossPool=n=>shuf(items.filter(i=>BC.includes(i.c))).slice(0,n);
+function startBoss(){startQuiz(bossPool(10),'boss',$('#quiz'));S.bn=BN[lvl(P.xp)]||'Boss';drawQ();$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function finishBoss(){const r=S.root,win=S.hp<=0,bn=S.bn;
+  if(win){P.bossDone=lvl(P.xp);addXP(50);badge('boss');save();drawHome()}
+  r.innerHTML=`<div class="card qc">${MAS}<h2>${win?'Ai învins boss-ul!':'Boss-ul a câștigat de data asta'}</h2><div class="big">${win?'+50 XP':'0 vieți'}</div><p>${win?esc(bn)+' a fost învins. Bravo!':'Mai exersează puțin și încearcă din nou.'}</p><div class="row"><button class="pri" id="bag">${win?'Închide':'Încearcă din nou'}</button></div></div>`;
+  setMas(r,win?'happy':'sad');if(win)confetti(r.querySelector('.big'),70);$('#bag').onclick=()=>win?(r.innerHTML=''):startBoss()}
+/* provocarea zilei */
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function dailyList(){const r=rng(today()*7919+13),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  return sh(['be','form','neg','q','wh','fix','sa','trans']).slice(0,5).map(c=>{const l=items.filter(i=>i.c===c);return l[r()*l.length|0]})}
+function markDaily(sc){const t=dk(new Date());if(P.daily.d===t&&P.daily.done)return;const y=dk(new Date(Date.now()-864e5));P.dstreak=P.dl===y?P.dstreak+1:1;P.dl=t;P.daily={d:t,done:true,sc};addXP(20);if(P.dstreak>=7)badge('daily7');save();drawHome()}
+/* povestiri */
+const STO=[["Vacanța lui Ricky","Last summer Ricky {went|go} to Edinburgh with his family. They {stayed|stay} in a small hotel near the castle. On the first day they {visited|visit} the castle and {took|take} a lot of photos. Ricky {didn't like|not like} the museum, but he {loved|love} the old streets. In the evening they {ate|eat} fish and chips and {watched|watch} a film. It {was|be} a great holiday!"],
+["Ziua Anei","Last Saturday Anna {had|have} a birthday party. Her friends {came|come} at four o'clock and {brought|bring} presents. They {played|play} games and {danced|dance} in the garden. Anna's mother {baked|bake} a big cake, but nobody {ate|eat} it all. Anna {was|be} very happy."],
+["Tom e bolnav","Tom {didn't go|not go} to school yesterday because he {felt|feel} ill. He {stayed|stay} in bed and {read|read} a book. His mother {made|make} soup and {called|call} the doctor. In the afternoon Tom {slept|sleep} for two hours."]];
+let SI=0;
+function startStory(){const [ti,x]=STO[SI%STO.length];SI++;const r=$('#quiz');
+  const body=esc(x).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,a,h)=>`<input type="text" class="gap" data-a="${a}" size="${Math.max(a.length,4)}" aria-label="${h}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><small class="ex">(${h})</small>`);
+  r.innerHTML=`<div class="card qc">${MAS}<h2>Povestire: ${esc(ti)}</h2><p class="ex">Pune verbele din paranteze la Past Simple.</p><p class="story" id="stx">${body}</p><div class="row"><button class="pri" id="stc">Verifică</button><button id="stn">Altă poveste</button></div><div id="stf" aria-live="polite"></div></div>`;
+  const gs=[...r.querySelectorAll('.gap')];gs.forEach((g,i)=>g.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();(gs[i+1]||$('#stc')).focus()}});
+  $('#stn').onclick=startStory;
+  $('#stc').onclick=()=>{let k=0;gs.forEach(g=>{const ans=g.dataset.a.split('/').map(norm),ok=ans.includes(norm(g.value));if(ok)k++;g.classList.add(ok?'okf':'nof');g.readOnly=true;if(!ok)g.insertAdjacentHTML('afterend',`<span class="fix"> → ${esc(g.dataset.a)}</span>`)});
+    $('#stc').disabled=true;addXP(k*4);P.stories++;if(k/gs.length>=.8)badge('story');save();$('#stf').innerHTML=`<div class="fb ${k===gs.length?'ok':'no'}">${k} din ${gs.length} corecte. +${k*4} XP</div>`;setMas(r,k/gs.length>=.7?'happy':'sad');if(k===gs.length)confetti($('#stf').firstChild,50)};
+  r.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function drawHome(){const n=dueList().length,dn=P.daily.d===dk(new Date())&&P.daily.done,bp=lvl(P.xp)>P.bossDone;
+  $('#home').innerHTML=`<h2>Azi</h2><div class="g2"><button class="hb" id="h-d"><b>Provocarea zilei</b><span>${dn?'Făcută: '+P.daily.sc+'/5. Serie: '+P.dstreak+(P.dstreak===1?' zi':' zile'):'5 întrebări, +20 XP. La fel pentru toți.'}</span></button>
+<button class="hb" id="h-r" ${n?'':'disabled'}><b>Recapitulare</b><span>${n?n+' lucruri de recapitulat':'Nimic de recapitulat azi'}</span></button>
+<button class="hb" id="h-s"><b>Povestire</b><span>Completează o poveste cu verbe la trecut</span></button>${bp?`<button class="hb bs" id="h-b"><b>Boss: ${esc(BN[lvl(P.xp)]||'Boss')}</b><span>10 întrebări grele, 3 vieți</span></button>`:''}</div>`;
+  $('#h-d').onclick=()=>{startQuiz(dailyList(),'daily',$('#quiz'));$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
+  $('#h-r').onclick=()=>{const l=shuf(dueList()).slice(0,12).map(k=>IDX[k]);if(l.length){startQuiz(l,'prac',$('#quiz'));$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
+  $('#h-s').onclick=startStory;const b=$('#h-b');if(b)b.onclick=startBoss}
+
 function reward(ok,mode){if(ok){run++;P.ok++;addXP((mode==='test'?15:10)+Math.min(run-1,5)*2);badge('first');if(run>=5)badge('s5')}else{run=0;gain=0}}
 
 let S=null,sel=new Set(Object.keys(CATS));
 
 function startQuiz(list,mode,root){
-  S={q:list,i:0,ok:0,mode,res:[],root,done:false,checked:false,req:new Set()};drawQ();
+  S={q:list,i:0,ok:0,mode,res:[],root,done:false,checked:false,req:new Set(),hp:100,lives:3};drawQ();
 }
 function drawQ(){
   const r=S.root;
   if(S.i>=S.q.length){return finish()}
   const q=S.q[S.i],t=S.mode==='test',pct=Math.round(S.i/S.q.length*100);
   r.innerHTML=`<div class="card qc">${MAS}<div class="top"><span>Întrebarea ${S.i+1} din ${S.q.length}</span><span>${t?'Test':'Corecte: '+S.ok}</span></div>
-  <div class="bar"><i style="width:${pct}%"></i></div><span class="tag">${CATS[q.c][0]}</span>
-  <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p><p class="q">${fmt(q.p)}</p>
+  ${S.mode==='boss'?bossHdr():`<div class="bar"><i style="width:${pct}%"></i></div>`}<span class="tag">${CATS[q.c][0]}</span>
+  <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p>${q.c==='dict'?dictUI(q):`<p class="q">${fmt(q.p)}</p>`}
   <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Răspunsul tău" placeholder="Scrie răspunsul…">
   <div class="row"><button class="pri" id="chk">${t?'Următoarea':'Verifică'}</button>${t?'':'<button id="skp">Nu știu</button>'}</div><div id="fb" aria-live="polite"></div></div>`;
   const inp=r.querySelector('#ans');inp.focus({preventScroll:true});
   r.querySelector('#chk').onclick=()=>act(inp);
   const sk=r.querySelector('#skp');if(sk)sk.onclick=()=>{if(!S.checked){inp.value='';judge('',true)}};
   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act(inp)}};
+  if(q.c==='dict')wireDict(q);
 }
 function act(inp){
-  if(S.checked){S.i++;S.checked=false;return drawQ()}
+  if(S.checked){if(S.mode==='boss'&&(S.hp<=0||S.lives<=0))return finishBoss();S.i++;S.checked=false;return drawQ()}
   if(S.mode==='test'){record(inp.value,S.q[S.i]);S.i++;return drawQ()}
   judge(inp.value,false);
 }
-function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.push({q,v,ok});reward(ok,S.mode);return ok}
+function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.push({q,v,ok});srs(q,ok);reward(ok,S.mode);return ok}
 function judge(v,skip){
-  const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});reward(false,S.mode)}
+  const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});srs(q,false);reward(false,S.mode)}
   S.checked=true;const r=S.root,fb=r.querySelector('#fb');
-  if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
+  if(S.mode==='boss'){if(ok)S.hp=Math.max(0,S.hp-10);else{S.lives--;S.q.push(...bossPool(1))}}
+  else if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
   if(ok){fb.innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
   else{fb.innerHTML=`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
+  fb.firstChild.insertAdjacentHTML('beforeend',SPK(sayText(q)));if(S.mode==='boss')updBoss(r,ok);
   r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.textContent='Următoarea';const sk=r.querySelector('#skp');if(sk)sk.hidden=true;b.focus();
 }
 function finish(){
@@ -288,10 +371,10 @@ function finish(){
   const tot=t?S.q.length:new Set(S.res.map(x=>x.q)).size,okSet=new Set(S.res.filter(x=>x.ok).map(x=>x.q)),right=t?S.ok:okSet.size;
   const miss=S.res.filter(x=>!x.ok);const missQ=[...new Set(miss.map(x=>x.q))].filter(q=>!okSet.has(q)||t);
   const by={};S.res.forEach(x=>{const b=by[x.q.c]||(by[x.q.c]={n:0,k:0});b.n++;if(x.ok)b.k++});
-  if(t&&right/tot>.9)badge('t90');
+  if(t&&right/tot>.9)badge('t90');if(S.mode==='daily')markDaily(right);
   let msg=right/tot>=.9?'Excelent!':right/tot>=.7?'Foarte bine, mai ai puțin de lucrat.':'Mai exersează, merge din ce în ce mai bine.';
   let best='';if(t){const b=ld('best',0),p=Math.round(right/tot*100);if(p>b){sv('best',p)}best=`<p class="ex">Cel mai bun scor: ${Math.max(b,p)}%</p>`}
-  r.innerHTML=`<div class="card qc">${MAS}<h2>${t?'Rezultatul testului':'Rundă terminată'}</h2><div class="big">${right} / ${tot}</div><p>${msg}</p>${best}
+  r.innerHTML=`<div class="card qc">${MAS}<h2>${t?'Rezultatul testului':S.mode==='daily'?'Provocarea zilei':'Rundă terminată'}</h2><div class="big">${right} / ${tot}</div><p>${msg}</p>${best}
   <h3>Pe tipuri de exerciții</h3>${Object.keys(by).map(c=>`<div class="m"><span>${CATS[c][0]}</span><span class="t"><i style="width:${by[c].k/by[c].n*100}%"></i></span><b>${by[c].k}/${by[c].n}</b></div>`).join('')}
   ${missQ.length?`<h3>Ce ai greșit</h3>`+(t?miss:S.res.filter(x=>!x.ok&&missQ.includes(x.q))).map(x=>`<div class="miss"><p>${fmt(x.q.p)}</p><p class="bad">Tu: ${esc(x.v||'(fără răspuns)')}</p><p class="ok">Corect: ${esc(x.q.a[0])}</p></div>`).join(''):''}
   <div class="row"><button class="pri" id="again">${t?'Alt test':'Încă o rundă'}</button>${missQ.length?'<button id="rm">Exersează greșelile</button>':''}</div></div>`;
@@ -302,7 +385,7 @@ function finish(){
   r.scrollIntoView({block:'start'});
 }
 function newPractice(){const l=[];CK(sel).forEach(c=>l.push(...sample(c,c==='irr'?10:8)));if(!l.length)return;startQuiz(shuf(l),'prac',$('#quiz'));$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})}
-function newTest(){const mix={be:4,form:6,irr:1,sa:1,trans:2,neg:2,q:2,wh:2},l=[];for(const c in mix)l.push(...sample(c,mix[c]));$('#testbox').classList.add('hide');startQuiz(shuf(l),'test',$('#tquiz'))}
+function newTest(){const mix={be:3,form:5,irr:1,sa:1,trans:2,neg:2,q:2,wh:2,fix:2},l=[];for(const c in mix)l.push(...sample(c,mix[c]));$('#testbox').classList.add('hide');startQuiz(shuf(l),'test',$('#tquiz'))}
 
 /* chips */
 const chips=$('#chips');
@@ -316,7 +399,7 @@ $('#tgo').onclick=newTest;
 const vb=$('#vb');
 function drawV(){const f=norm($('#vs').value),h=$('#vh').checked;
   const l=IRR.filter(r=>!f||r[0].includes(f)||r[1].toLowerCase().includes(f));
-  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span></td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
+  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}${SPK(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span>${h?'':SPK(pastSay(r))}</td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
   $('#vc').textContent=l.length+' verbe';}
 $('#vs').oninput=drawV;$('#vh').onchange=drawV;
 vb.onclick=e=>{const s=e.target.closest('.cv');if(s)s.classList.remove('cv')};
@@ -360,6 +443,7 @@ fw.onpointerdown=e=>{if(!C.deck.length||!e.target.closest('.fc'))return;drg={x:e
 fw.onpointermove=e=>{if(!drg)return;drg.dx=e.clientX-drg.x;fw.style.transform=`translateX(${drg.dx}px) rotate(${drg.dx/20}deg)`};
 fw.onpointerup=fw.onpointercancel=()=>{if(!drg)return;const d=drg.dx;drg=null;fw.style.transition='transform .2s';fw.style.transform='';if(Math.abs(d)>80)cardAns(d>0);else if(Math.abs(d)<6)flip()};
 fw.onclick=e=>{if(e.detail===0&&e.target.closest('.fc'))flip()};
+if(SYN)$('#cspk').classList.remove('hide');$('#cspk').onclick=()=>{if(C.deck.length){const r=IRRQ[C.deck[0]];say(r[0]+'. '+pastSay(r))}};
 $('#cno').onclick=()=>cardAns(false);$('#cyes').onclick=()=>cardAns(true);
 addEventListener('keydown',e=>{if($('#p-verbe').classList.contains('hide')||vw.cards.classList.contains('hide')||/INPUT/.test(e.target.tagName))return;
   if(e.key==='ArrowRight')cardAns(true);else if(e.key==='ArrowLeft')cardAns(false);else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();flip()}});
@@ -383,12 +467,47 @@ $('#tin').onkeydown=e=>{if(e.key!=='Enter'||!T||T.done)return;e.preventDefault()
   i.classList.add(ok?'okf':'nof');setTimeout(()=>i.classList.remove('okf','nof'),250);nextT()};
 $('#vmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#vmode .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const k in vw)vw[k].classList.toggle('hide',k!==b.dataset.m);if(b.dataset.m==='cards')initCards();if(b.dataset.m!=='timer'&&T)stopTimer()};
 
+/* ===== pronunția -ed ===== */
+const ED=[['/t/','după sunete tari: p, k, f, s, sh, ch',['walked','worked','asked','stopped','watched']],['/d/','după vocale și sunete moi: b, g, l, m, n, r, v, y',['played','opened','listened','showed','changed']],['/ɪd/','după t sau d',['wanted','needed','waited','started','visited']]];
+$('#edtab').innerHTML=ED.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2].map(w=>`<span class="wd">${w}${SPK(w)}</span>`).join('')}</td></tr>`).join('');
+
+/* ===== profil: clasament, raport, fișă ===== */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function addFriend(c){try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(typeof o.n!=='string'||!Number.isFinite(o.x)||!Number.isFinite(o.b))throw 0;const n=o.n.slice(0,20);FR[n]={x:Math.max(0,o.x|0),b:Math.max(0,o.b|0),d:dk(new Date())};sv('friends',FR);return n}catch(e){return null}}
+async function copyTxt(t,inp){try{await navigator.clipboard.writeText(t);toast('Copiat')}catch(e){if(inp){inp.classList.remove('hide');inp.value=t;inp.select()}toast('Selectează textul și copiază-l')}}
+function repData(){const cs=Object.entries(P.cs).filter(x=>x[1].n),tn=cs.reduce((a,x)=>a+x[1].n,0),tk=cs.reduce((a,x)=>a+x[1].k,0);
+  return{cs,tn,tk,weak:cs.filter(x=>x[1].n>=3).sort((a,b)=>a[1].k/a[1].n-b[1].k/b[1].n).slice(0,3),miss:Object.entries(ST).filter(x=>x[1].w>0&&IDX[x[0]]).sort((a,b)=>b[1].w-a[1].w).slice(0,5)}}
+function repText(){const d=repData(),L=[`Raport Past Simple: ${cur}`,`Nivel: ${LV[lvl(P.xp)][1]}, ${P.xp} XP, ${P.badges.length} insigne, ${P.ds} zile la rând`];
+  if(!d.tn)return L.concat('Încă nu a răspuns la întrebări.').join('\n');
+  L.push(`Întrebări: ${d.tn}, corecte: ${Math.round(d.tk/d.tn*100)}%, timp aproximativ: ${Math.max(1,Math.round(P.sec/60))} min`);
+  d.cs.forEach(x=>L.push(`- ${CATS[x[0]]?CATS[x[0]][0]:x[0]}: ${x[1].k}/${x[1].n}`));
+  if(d.weak.length)L.push('De exersat: '+d.weak.map(x=>CATS[x[0]][0]).join(', '));
+  if(d.miss.length){L.push('Cel mai des greșite:');d.miss.forEach(x=>L.push(`- ${IDX[x[0]].p} → ${IDX[x[0]].a[0]} (${x[1].w}×)`))}
+  return L.join('\n')}
+function renderProfil(){
+  $('#pls').innerHTML=PL.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
+  const rows=[...PL.map(n=>{const o=n===cur?P:ld('prof_'+n,{});return{n,x:o.xp||0,b:(o.badges||[]).length,src:n===cur?'activ':'',f:0}}),...Object.keys(FR).map(n=>({n,x:FR[n].x,b:FR[n].b,src:'cod, '+FR[n].d,f:1}))].sort((a,b)=>b.x-a.x);
+  $('#lb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n===cur&&!r.f?'<b>'+esc(r.n)+'</b>':esc(r.n)}${r.src?` <small class="ex">${esc(r.src)}</small>`:''}${r.f?` <button class="chip" data-f="${esc(r.n)}" aria-label="Șterge ${esc(r.n)}" style="min-height:28px;padding:0 8px">×</button>`:''}</td><td>${LV[lvl(r.x)][1]}</td><td>${r.x}</td><td>${r.b}</td></tr>`).join('');
+  $('#mycode').value=enc({n:cur,x:P.xp,b:P.badges.length});
+  const d=repData();$('#rep').innerHTML=d.tn?`<p><b>${esc(cur)}</b>: nivel ${LV[lvl(P.xp)][1]}, ${P.xp} XP, ${d.tn} întrebări, <b>${Math.round(d.tk/d.tn*100)}%</b> corect, aprox. ${Math.max(1,Math.round(P.sec/60))} min, ${P.ds} zile la rând.</p>${d.cs.map(x=>`<div class="m"><span>${CATS[x[0]][0]}</span><span class="t"><i style="width:${x[1].k/x[1].n*100}%"></i></span><b>${x[1].k}/${x[1].n}</b></div>`).join('')}${d.weak.length?`<h3>De exersat</h3><p>${d.weak.map(x=>CATS[x[0]][0]).join(', ')}</p>`:''}${d.miss.length?`<h3>Cel mai des greșite</h3>${d.miss.map(x=>`<div class="miss"><p>${fmt(IDX[x[0]].p)}</p><p class="ok">${esc(IDX[x[0]].a[0])} <small class="ex">(${x[1].w}×)</small></p></div>`).join('')}`:''}`:'<p>Încă nu ai răspuns la întrebări. Raportul apare după primele exerciții.</p>'}
+function switchP(n){cur=n;PL.includes(n)||PL.push(n);loadP();initDay();save();run=0;drawProf();drawHome();renderProfil()}
+$('#pls').onchange=e=>switchP(e.target.value);
+$('#pna').onclick=()=>{const n=$('#pnn').value.trim().slice(0,20);if(!n){return}if(PL.includes(n)){toast('Numele există deja');return}$('#pnn').value='';switchP(n);toast('Jucător nou: '+n)};
+$('#lb').onclick=e=>{const b=e.target.closest('[data-f]');if(b){delete FR[b.dataset.f];sv('friends',FR);renderProfil()}};
+$('#cpc').onclick=()=>copyTxt($('#mycode').value,$('#mycode'));
+$('#frb').onclick=()=>{const n=addFriend($('#frc').value);if(n){$('#frc').value='';toast('Adăugat: '+n);renderProfil()}else toast('Cod invalid')};
+$('#rcp').onclick=()=>copyTxt(repText(),$('#rta'));
+function genSheet(){const mix={be:4,form:5,irr:2,trans:2,neg:2,q:2,wh:2,fix:1},l=[];for(const c in mix)l.push(...sample(c,mix[c]));
+  $('#sheet').innerHTML=`<div class="card sh"><h2>Past Simple: fișă de lucru</h2><p>Nume: ______________________ Data: ____________</p><ol>${l.map(q=>`<li><small>${CATS[q.c][1]}</small><br>${fmt(q.p)}<div class="ln"></div></li>`).join('')}</ol><div class="pb"></div><h2>Răspunsuri</h2><ol>${l.map(q=>`<li>${esc(q.a.join(' / '))}</li>`).join('')}</ol></div>`}
+$('#shg').onclick=genSheet;$('#shp').onclick=()=>{if(!$('#sheet').firstChild)genSheet();try{window.print()}catch(e){}toast('Dacă nu se deschide, apasă Ctrl+P')};
+drawHome();
+
 /* ===== hărți animate ===== */
 function playMaps(){const p=$('#p-harti');p.classList.remove('play');$$('#p-harti .card').forEach(c=>[...c.querySelectorAll('.hub,.bx')].forEach((e,i)=>e.style.setProperty('--i',i)));void p.offsetWidth;p.classList.add('play')}
 
 /* routing */
-const tabs=['reguli','harti','verbe','exersare','test'];
+const tabs=['reguli','harti','verbe','exersare','test','profil'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
-function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='harti')playMaps()}
+function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='harti')playMaps();if(h==='profil')renderProfil();if(h==='exersare')drawHome()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 }</script></body></html>
