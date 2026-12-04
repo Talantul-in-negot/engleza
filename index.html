@@ -64,12 +64,12 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @keyframes dr{to{stroke-dashoffset:0}}@keyframes fl{to{transform:scale(1.18) rotate(4deg)}}
 @keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{40%{transform:translateY(-14px)}}@keyframes wob{30%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
-.qc{position:relative}.qc .top,.qc .q,.qc h2{padding-right:62px}.shake{animation:shake .4s}
+.qc{position:relative}.qc .top,.qc .q,.qc h2{padding-right:0}.shake{animation:shake .4s}
 .bot{overflow:visible;filter:drop-shadow(0 2px 2px rgba(23,26,58,.2))}
 .bot .mo{fill:none;stroke:#173e70;stroke-width:2;stroke-linecap:round;display:none}.bot .m-i{display:block}.bot .m-h{fill:#173e70}
 .bot.happy .m-h,.bot.sad .m-s{display:block}.bot.happy .m-i,.bot.sad .m-i{display:none}.bot.happy{animation:hop .6s 2}.bot.sad{animation:none}.bot.sad .tip{fill:#ff8a65}
 .bot .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.bot .tip{animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
-.mas{position:absolute;right:12px;top:6px;cursor:pointer}svg.mas{width:50px;height:56px}
+.mas{display:none}
 #askbtn{position:fixed;right:12px;bottom:12px;z-index:30;width:64px;height:72px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
 #askbtn.bot3d{width:auto;height:auto}#askbtn canvas{display:block}#askbtn svg{width:64px;height:72px;animation:rbf 3.2s ease-in-out infinite}#askbtn:hover svg{transform:scale(1.07)}
 @keyframes rbf{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
@@ -698,7 +698,7 @@ const react=m=>{if(rbBot)return react3(m==='happy'?'happy':'worry');const r=btn.
     BOTS.push(self); return self;
   }
 
-let rbBot=null,hdBot=null,masBot=null;const T0=performance.now(),clock=()=>(performance.now()-T0)/1000,vis=el=>el.isConnected&&el.offsetWidth>0;
+let rbBot=null,hdBot=null;const T0=performance.now(),clock=()=>(performance.now()-T0)/1000,vis=el=>el.isConnected&&el.offsetWidth>0;
 function init3D(){
   const big=innerWidth>=900,W=big?116:72;rbBot=makeBot(W,Math.round(W*1.11));hdBot=makeBot(46,52);if(!rbBot)return;
   btn.replaceChildren(rbBot.el);btn.classList.add('bot3d');const hs=AP.querySelector('.ahead svg');if(hs&&hdBot)hs.replaceWith(hdBot.el);
@@ -707,9 +707,7 @@ let mx=innerWidth/2,my=innerHeight/2;
   let lockT=0;
   addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(clock()<lockT)return;BOTS.forEach(x=>aim(x,mx,my))});
   const lookQ=()=>{const q=document.querySelector('.qc .q')||document.querySelector('.qc h2');if(!q)return;const r=q.getBoundingClientRect(),px=r.left+Math.min(r.width/2,160),py=r.top+r.height/2;lockT=clock()+2.8;BOTS.forEach(x=>aim(x,px,py));setTimeout(()=>{if(clock()>=lockT-.05)BOTS.forEach(x=>aim(x,mx,my))},2900)};
-  masBot=makeBot(54,60);if(masBot){masBot.el.className='mas';
-    const up=()=>{const sv=document.querySelector('svg.mas');if(!sv)return false;sv.replaceWith(masBot.el);return true};
-    new MutationObserver(()=>{if(up())lookQ()}).observe(document.body,{childList:true,subtree:true});if(up())lookQ()}
+  new MutationObserver(()=>{const sv=document.querySelector('svg.mas:not([data-s])');if(sv){sv.dataset.s=1;lookQ()}}).observe(document.body,{childList:true,subtree:true});
   (function loop(){const t=clock();BOTS.forEach(x=>{if(vis(x.el))x.tick(t)});requestAnimationFrame(loop)})()}
 const react3=m=>{BOTS.forEach(b=>{b.setMood(m);b.hop(clock())});clearTimeout(rt3);if(m!=='ok')rt3=setTimeout(()=>BOTS.forEach(b=>b.setMood('ok')),2600)};let rt3=0;
 if(window.THREE)init3D();else{const sc=document.createElement('script');sc.async=true;sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE&&init3D();sc.onerror=()=>{};document.head.append(sc)}
@@ -734,8 +732,8 @@ function closeAsk(){AP.hidden=true}
 btn.onclick=()=>AP.hidden?openAsk():closeAsk();$('#ax').onclick=closeAsk;
 $('#aform').onsubmit=e=>{e.preventDefault();ask(ain.value)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!AP.hidden)closeAsk()});
-document.addEventListener('click',e=>{if(e.target.closest('.qc .mas'))openAsk()});
-window.HELPER={mas:st=>{if(masBot){masBot.setMood(st==='happy'?'happy':st==='sad'?'worry':'ok');masBot.hop(clock())}},open:openAsk,close:closeAsk,ask,react};
+
+window.HELPER={open:openAsk,close:closeAsk,ask,react};
 }
 const tabs=['reguli','harti','verbe','exersare','test','profil'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
