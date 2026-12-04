@@ -53,18 +53,46 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .bd{flex:none;min-width:30px;height:30px;border-radius:99px;background:var(--grn);color:#fff;display:inline-grid;place-items:center;font-weight:700;padding:0 8px;font-size:14px}
 .fm{font-weight:600;font-size:15px;margin:0 0 6px}.fm .r{color:var(--bad)}.fm .b{color:var(--ac)}
 .bx p{margin:4px 0}.bx table td{padding:4px 8px;font-size:15px}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.prof{margin-top:14px}.pl{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--mut)}.pl b{font:700 26px Caveat,cursive;color:var(--ac)}
+.prof .bar{height:10px;margin:4px 0 10px}.prof .bar i{transition:width .7s}
+.bdg{display:flex;gap:6px;flex-wrap:wrap}.bg{width:42px;height:42px;min-height:42px;padding:0;border-radius:99px;display:grid;place-items:center}
+.bg svg{width:22px;height:22px;fill:var(--hl);stroke:#171a3a;stroke-width:1.5;stroke-linejoin:round}.bg.lk{border-color:var(--line)}.bg.lk svg{fill:var(--line);stroke:var(--mut)}.bg.new{animation:pop .7s}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fl{to{transform:scale(1.18) rotate(4deg)}}
+@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes hop{40%{transform:translateY(-14px)}}@keyframes wob{30%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
+.qc{position:relative}.qc .top,.qc .q,.qc h2{padding-right:58px}.shake{animation:shake .4s}
+.mas{position:absolute;right:14px;top:12px;width:44px;height:66px;overflow:visible}.mas .mo{fill:none;stroke:#171a3a;stroke-width:3;stroke-linecap:round;display:none}.mas .m-i{display:block}
+.mas.happy .m-h,.mas.sad .m-s{display:block}.mas.happy .m-i,.mas.sad .m-i{display:none}.mas.happy{animation:hop .6s 2}.mas.sad{animation:wob .6s}
+.mas .ey{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
+.ck{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.ck path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:dr .45s .05s forwards}
+.xp{font-weight:700;color:var(--ok);margin-left:6px}.fl{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-weight:700;color:light-dark(#c25a00,#ffb066)}.fl svg{width:20px;height:20px;fill:#ff8a00;animation:fl .6s infinite alternate}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#fcw{max-width:420px;margin:12px auto;touch-action:pan-y}
+.fc{display:block;width:100%;height:200px;perspective:900px;padding:0;border:0;background:none;cursor:grab;min-height:0}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fi.flip{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;border-radius:16px;border:2px solid var(--ac);background:var(--bg);backface-visibility:hidden;-webkit-backface-visibility:hidden;color:var(--ink)}
+.ff small{color:var(--mut);font-size:13px}.ff b{font:700 46px/1 Caveat,cursive;color:var(--ac)}.ff.bk{transform:rotateY(180deg);background:var(--hl);border-color:#d4bd00}.ff.bk b{color:#171a3a}.ff.bk small{color:#4a4a2a}
+#tbar{transition:width .1s linear}#tin.okf{border-color:var(--ok)}#tin.nof{border-color:var(--bad)}
+.line{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.line:empty::before{content:'Atinge cuvintele în ordinea corectă';color:var(--mut);font-size:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}.tile{padding:0 14px;border-radius:10px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif;box-shadow:0 3px 0 var(--ac)}.tile.in{background:var(--hl);color:#171a3a;border-color:#d4bd00;box-shadow:0 3px 0 #d4bd00}
+#p-harti.play .hub,#p-harti.play .bx{animation:pop .5s both;animation-delay:calc(var(--i,0)*.14s)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <h1>Past <span>Simple</span></h1>
 <p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
 <nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a></nav>
+<div class="prof" id="prof" role="group" aria-label="Profilul tău"><div class="pl"><b id="plv"></b><span id="pxp"></span><span id="pds"></span></div><div class="bar"><i id="pbar"></i></div><div class="bdg" id="bdg"></div></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 
 <section id="p-exersare" class="hide">
 <div class="card" id="setup"><h2>Alege ce exersezi</h2><div class="chips" id="chips"></div>
-<div class="row"><button class="pri" id="go">Începe</button></div></div>
+<div class="row"><button class="pri" id="go">Începe</button><button id="gm">Joc: construiește propoziția</button></div></div>
 <div id="quiz"></div>
 </section>
 
@@ -153,12 +181,17 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 <p><a href="#test" style="color:var(--ac);font-weight:600">Încearcă un test de probă →</a></p></div>
 </section>
 
-<section id="p-verbe" class="hide"><div class="card"><h2>Verbe neregulate</h2>
+<section id="p-verbe" class="hide"><div class="card" style="padding-block:12px"><div class="chips" id="vmode" style="margin:0"><button class="chip" data-m="list" aria-pressed="true">Listă</button><button class="chip" data-m="cards" aria-pressed="false">Cartonașe</button><button class="chip" data-m="timer" aria-pressed="false">Cronometru 60 s</button></div></div><div class="card" id="vlist"><h2>Verbe neregulate</h2>
 <div class="sr"><input type="search" id="vs" placeholder="Caută un verb…" aria-label="Caută un verb"><label class="ck"><input type="checkbox" id="vh">Ascunde forma de trecut (atinge ca s-o vezi)</label></div>
-<p class="ex" id="vc"></p><table class="vt"><thead><tr><th>Base form</th><th>Past simple</th></tr></thead><tbody id="vb"></tbody></table></div></section>
+<p class="ex" id="vc"></p><table class="vt"><thead><tr><th>Base form</th><th>Past simple</th></tr></thead><tbody id="vb"></tbody></table></div>
+<div class="card hide" id="vcards"><h2>Cartonașe</h2><p class="ex" id="cinfo"></p><div id="fcw"></div><div class="row" id="cbtn" style="justify-content:center"><button id="cno">Nu știu</button><button class="pri" id="cyes">Știu</button></div><p class="ex" style="text-align:center">Atinge cartonașul ca să-l întorci. Trage-l la dreapta (Știu) sau la stânga (Nu știu). Tastatură: Spațiu întoarce, ← nu știu, → știu.</p></div>
+<div class="card hide" id="vtimer"><h2>Cronometru: 60 de secunde</h2><div id="tstart"><p>Vezi forma de bază, scrii forma de Past Simple și apeși Enter. Câte verbe poți în 60 de secunde?</p><div class="row"><button class="pri" id="tmgo">Start</button></div><p class="ex" id="tbest"></p></div>
+<div id="tmrun" class="hide"><div class="top"><span id="tleft">60 s</span><span id="tscore">Corecte: 0</span></div><div class="bar"><i id="tbar" style="width:100%"></i></div><p class="q" id="tq"></p><input type="text" id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Past simple" placeholder="Past simple…"><p class="ex" id="thint" aria-live="polite"></p></div><div id="tres"></div></div>
+</section>
 
 </div></main>
 
+<div id="toasts" aria-live="polite"></div>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -186,6 +219,37 @@ IRRQ.forEach(r=>{const a=r[1].split('/').map(s=>s.trim());items.push(A('irr',r[0
 
 const sample=(c,n)=>shuf(items.filter(i=>i.c===c)).slice(0,n);
 const CK=a=>{const s=Object.keys(CATS).filter(k=>a.has(k));return s};
+/* ===== efecte, profil, mascotă ===== */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const P=Object.assign({xp:0,ok:0,verbs:0,game:0,tbest:0,last:'',ds:0,badges:[]},ld('prof',{}));
+const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
+const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc']};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
+const MAS='<svg class="mas" viewBox="0 0 60 90" aria-hidden="true"><rect x="14" y="14" width="32" height="52" rx="4" fill="#ffd93b" stroke="#171a3a" stroke-width="3"/><rect x="14" y="6" width="32" height="12" rx="4" fill="#f48fb1" stroke="#171a3a" stroke-width="3"/><path d="M14 66h32L30 87z" fill="#f5d7a8" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/><path d="M26.5 79l3.5 8 3.5-8z" fill="#171a3a"/><g class="ey"><circle cx="23" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="37" cy="34" r="5" fill="#fff" stroke="#171a3a" stroke-width="2"/><circle cx="24" cy="35" r="2.2" fill="#171a3a"/><circle cx="38" cy="35" r="2.2" fill="#171a3a"/></g><path class="mo m-h" d="M22 47q8 9 16 0"/><path class="mo m-s" d="M22 54q8-8 16 0"/><path class="mo m-i" d="M25 50h10"/></svg>';
+const lvl=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
+let run=0,gain=0;
+const save=()=>sv('prof',P);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
+function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
+  $('#plv').textContent=LV[i][1];$('#pxp').textContent=b?P.xp+' / '+b+' XP':P.xp+' XP';$('#pds').textContent=P.ds>1?P.ds+' zile la rând':'';
+  $('#pbar').style.width=(b?(P.xp-a)/(b-a)*100:100)+'%';
+  $('#bdg').innerHTML=Object.keys(BD).map(k=>{const h=P.badges.includes(k);return `<button class="bg ${h?'':'lk'}${k===nb?' new':''}" data-k="${k}" aria-label="${BD[k][0]}: ${BD[k][1]}${h?'':' (blocată)'}" title="${BD[k][0]}">${STAR}</button>`}).join('')}
+function addXP(n){const o=lvl(P.xp);P.xp+=n;gain=n;if(lvl(P.xp)>o)toast('Nivel nou: '+LV[lvl(P.xp)][1]+'!');save();drawProf()}
+function badge(k){if(P.badges.includes(k))return;P.badges.push(k);save();toast('Insignă nouă: '+BD[k][0]);drawProf(k)}
+$('#bdg').onclick=e=>{const b=e.target.closest('.bg');if(b)toast(BD[b.dataset.k][0]+': '+BD[b.dataset.k][1])};
+{const t=dk(new Date());if(P.last!==t){P.ds=P.last===dk(new Date(Date.now()-864e5))?P.ds+1:1;P.last=t;save()}}
+drawProf();if(P.ds>=3)badge('d3');
+const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x0=r.left+r.width/2,y0=r.top+r.height/2;cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),cols=['#ffe94d','#2434c9','#3d9a45','#f48fb1','#ff8a00'];
+  const ps=Array.from({length:n},()=>({x:x0,y:y0,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:5+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+  let f=0;(function tick(){c.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++f<70)requestAnimationFrame(tick);else c.clearRect(0,0,cv.width,cv.height)})()}
+const setMas=(r,s)=>{const m=r.querySelector('.mas');if(!m)return;m.classList.remove('happy','sad');void m.getBoundingClientRect();if(s)m.classList.add(s)};
+function typeInto(el,t){if(!el)return;if(RM){el.textContent=t;return}let i=0;const iv=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},35)}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function reward(ok,mode){if(ok){run++;P.ok++;addXP((mode==='test'?15:10)+Math.min(run-1,5)*2);badge('first');if(run>=5)badge('s5')}else{run=0;gain=0}}
+
 let S=null,sel=new Set(Object.keys(CATS));
 
 function startQuiz(list,mode,root){
@@ -195,7 +259,7 @@ function drawQ(){
   const r=S.root;
   if(S.i>=S.q.length){return finish()}
   const q=S.q[S.i],t=S.mode==='test',pct=Math.round(S.i/S.q.length*100);
-  r.innerHTML=`<div class="card"><div class="top"><span>Întrebarea ${S.i+1} din ${S.q.length}</span><span>${t?'Test':'Corecte: '+S.ok}</span></div>
+  r.innerHTML=`<div class="card qc">${MAS}<div class="top"><span>Întrebarea ${S.i+1} din ${S.q.length}</span><span>${t?'Test':'Corecte: '+S.ok}</span></div>
   <div class="bar"><i style="width:${pct}%"></i></div><span class="tag">${CATS[q.c][0]}</span>
   <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p><p class="q">${fmt(q.p)}</p>
   <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Răspunsul tău" placeholder="Scrie răspunsul…">
@@ -210,12 +274,13 @@ function act(inp){
   if(S.mode==='test'){record(inp.value,S.q[S.i]);S.i++;return drawQ()}
   judge(inp.value,false);
 }
-function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.push({q,v,ok});return ok}
+function record(v,q){const ok=q.a.some(x=>norm(x)===norm(v));if(ok)S.ok++;S.res.push({q,v,ok});reward(ok,S.mode);return ok}
 function judge(v,skip){
-  const q=S.q[S.i],ok=!skip&&record(v,q);if(skip)S.res.push({q,v:'',ok:false});
+  const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});reward(false,S.mode)}
   S.checked=true;const r=S.root,fb=r.querySelector('#fb');
   if(!ok&&!S.req.has(S.i)){S.req.add(S.i);S.q.splice(Math.min(S.i+4,S.q.length),0,q)}
-  fb.innerHTML=ok?`<div class="fb ok">Corect!<small>${esc(N[q.n]||'')}</small></div>`:`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b>${esc(q.a[0])}</b>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;
+  if(ok){fb.innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
+  else{fb.innerHTML=`<div class="fb no">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
   r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.textContent='Următoarea';const sk=r.querySelector('#skp');if(sk)sk.hidden=true;b.focus();
 }
 function finish(){
@@ -223,12 +288,14 @@ function finish(){
   const tot=t?S.q.length:new Set(S.res.map(x=>x.q)).size,okSet=new Set(S.res.filter(x=>x.ok).map(x=>x.q)),right=t?S.ok:okSet.size;
   const miss=S.res.filter(x=>!x.ok);const missQ=[...new Set(miss.map(x=>x.q))].filter(q=>!okSet.has(q)||t);
   const by={};S.res.forEach(x=>{const b=by[x.q.c]||(by[x.q.c]={n:0,k:0});b.n++;if(x.ok)b.k++});
+  if(t&&right/tot>.9)badge('t90');
   let msg=right/tot>=.9?'Excelent!':right/tot>=.7?'Foarte bine, mai ai puțin de lucrat.':'Mai exersează, merge din ce în ce mai bine.';
   let best='';if(t){const b=ld('best',0),p=Math.round(right/tot*100);if(p>b){sv('best',p)}best=`<p class="ex">Cel mai bun scor: ${Math.max(b,p)}%</p>`}
-  r.innerHTML=`<div class="card"><h2>${t?'Rezultatul testului':'Rundă terminată'}</h2><div class="big">${right} / ${tot}</div><p>${msg}</p>${best}
+  r.innerHTML=`<div class="card qc">${MAS}<h2>${t?'Rezultatul testului':'Rundă terminată'}</h2><div class="big">${right} / ${tot}</div><p>${msg}</p>${best}
   <h3>Pe tipuri de exerciții</h3>${Object.keys(by).map(c=>`<div class="m"><span>${CATS[c][0]}</span><span class="t"><i style="width:${by[c].k/by[c].n*100}%"></i></span><b>${by[c].k}/${by[c].n}</b></div>`).join('')}
   ${missQ.length?`<h3>Ce ai greșit</h3>`+(t?miss:S.res.filter(x=>!x.ok&&missQ.includes(x.q))).map(x=>`<div class="miss"><p>${fmt(x.q.p)}</p><p class="bad">Tu: ${esc(x.v||'(fără răspuns)')}</p><p class="ok">Corect: ${esc(x.q.a[0])}</p></div>`).join(''):''}
   <div class="row"><button class="pri" id="again">${t?'Alt test':'Încă o rundă'}</button>${missQ.length?'<button id="rm">Exersează greșelile</button>':''}</div></div>`;
+  setMas(r,right/tot>=.7?'happy':'');if(right/tot>=.9)confetti(r.querySelector('.big'),60);
   r.querySelector('#again').onclick=()=>t?newTest():newPractice();
   const rm=r.querySelector('#rm');if(rm)rm.onclick=()=>startQuiz(shuf(missQ),'prac',$('#quiz'));
   if(rm&&t)rm.onclick=()=>{go('exersare');startQuiz(shuf(missQ),'prac',$('#quiz'))};
@@ -256,9 +323,72 @@ vb.onclick=e=>{const s=e.target.closest('.cv');if(s)s.classList.remove('cv')};
 vb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cv');if(s){e.preventDefault();s.classList.remove('cv')}}};
 drawV();
 
+/* ===== joc: construiește propoziția ===== */
+let G=null;
+function startGame(){G={q:shuf(items.filter(i=>['q','neg','wh','trans','sa'].includes(i.c))).slice(0,8),i:0,ok:0};drawGame();$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function drawGame(){const r=$('#quiz');
+  if(G.i>=G.q.length){r.innerHTML=`<div class="card qc">${MAS}<h2>Joc terminat</h2><div class="big">${G.ok} / ${G.q.length}</div><p>Propoziții construite din prima încercare.</p><div class="row"><button class="pri" id="gag">Încă un joc</button></div></div>`;setMas(r,G.ok>=5?'happy':'');if(G.ok>=5)confetti(r.querySelector('.big'),50);$('#gag').onclick=startGame;return}
+  const q=G.q[G.i],w=q.a[0].split(' ').map((t,i)=>({id:i,t}));let n=0,m;do{m=shuf(w)}while(n++<6&&m.map(x=>x.id).join()===w.map(x=>x.id).join());
+  G.pool=m;G.line=[];G.tries=0;G.done=false;
+  r.innerHTML=`<div class="card qc">${MAS}<div class="top"><span>Joc · propoziția ${G.i+1} din ${G.q.length}</span><span>Din prima: ${G.ok}</span></div><div class="bar"><i style="width:${G.i/G.q.length*100}%"></i></div><span class="tag">${CATS[q.c][0]}</span><p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p><p class="q">${fmt(q.p)}</p><div class="line" id="gl" aria-label="Propoziția ta"></div><div class="tiles" id="gp" aria-label="Cuvinte disponibile"></div><div class="row"><button class="pri" id="gchk">Verifică</button><button id="grs">Resetează</button><button id="gsh" class="hide">Arată răspunsul</button></div><div id="gfb" aria-live="polite"></div></div>`;
+  tiles();
+  const mv=(from,to)=>e=>{const b=e.target.closest('.tile');if(!b||G.done)return;const k=from.findIndex(t=>t.id==b.dataset.id);to.push(...from.splice(k,1));tiles()};
+  $('#gp').onclick=mv(G.pool,G.line);$('#gl').onclick=mv(G.line,G.pool);
+  $('#grs').onclick=()=>{if(G.done)return;G.pool.push(...G.line.splice(0));tiles()};
+  $('#gsh').onclick=()=>{G.done=true;G.tries=9;$('#gfb').innerHTML=`<div class="fb no">Răspunsul corect: <b>${esc(q.a[0])}</b><small>${esc(N[q.n]||'')}</small></div>`;$('#gchk').textContent='Următoarea';$('#gsh').classList.add('hide')};
+  $('#gchk').onclick=()=>{if(G.done){G.i++;return drawGame()}
+    const v=G.line.map(t=>t.t).join(' ');
+    if(q.a.some(x=>norm(x)===norm(v))){G.done=true;if(!G.tries)G.ok++;addXP(15);P.game++;save();if(P.game>=5)badge('g5');$('#gfb').innerHTML=`<div class="fb ok"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+15 XP</span></div>`;confetti($('#gfb').firstChild);setMas(r,'happy');$('#gchk').textContent='Următoarea';$('#gsh').classList.add('hide')}
+    else{G.tries++;shake(r.querySelector('.qc'));setMas(r,'sad');$('#gfb').innerHTML=`<div class="fb no">Mai încearcă: ordinea nu e corectă încă.</div>`;$('#gsh').classList.remove('hide')}};
+}
+function tiles(){const t=c=>x=>`<button class="tile${c}" data-id="${x.id}">${esc(x.t)}</button>`;$('#gl').innerHTML=G.line.map(t(' in')).join('');$('#gp').innerHTML=G.pool.map(t('')).join('')}
+$('#gm').onclick=startGame;
+
+/* ===== cartonașe ===== */
+const vw={list:$('#vlist'),cards:$('#vcards'),timer:$('#vtimer')};
+let C={deck:[],kn:0,tot:0},drg=null;
+const fw=$('#fcw'),flip=()=>{const f=$('#fi');if(f)f.classList.toggle('flip')};
+function initCards(){C.deck=shuf(IRRQ.map((_,i)=>i));C.kn=0;C.tot=C.deck.length;$('#cbtn').classList.remove('hide');drawCard()}
+function drawCard(){fw.style.transition='none';fw.style.transform='';fw.style.opacity='';
+  if(!C.deck.length){fw.innerHTML=`<p class="q" style="text-align:center">Gata! Ai trecut prin toate cele ${C.tot} verbe.</p><div class="row" style="justify-content:center"><button class="pri" id="crs">Încă o dată</button></div>`;$('#cbtn').classList.add('hide');$('#cinfo').textContent='';$('#crs').onclick=initCards;confetti(fw,40);return}
+  const r=IRRQ[C.deck[0]];
+  fw.innerHTML=`<button class="fc" aria-label="Cartonaș: ${esc(r[0])}. Apasă ca să vezi forma de trecut."><span class="fi" id="fi"><span class="ff"><small>Base form</small><b>${esc(r[0])}</b></span><span class="ff bk"><small>Past simple</small><b>${esc(r[1])}</b></span></span></button>`;
+  $('#cinfo').textContent='Știu: '+C.kn+' · Rămase: '+C.deck.length}
+function cardAns(k){if(!C.deck.length)return;const i=C.deck.shift();if(k){C.kn++;P.verbs++;addXP(2);if(P.verbs>=20)badge('v20')}else C.deck.push(i);
+  if(RM)return drawCard();fw.style.transition='transform .22s,opacity .22s';fw.style.transform=`translateX(${k?'':'-'}140%) rotate(${k?14:-14}deg)`;fw.style.opacity='0';setTimeout(drawCard,220)}
+fw.onpointerdown=e=>{if(!C.deck.length||!e.target.closest('.fc'))return;drg={x:e.clientX,dx:0};fw.setPointerCapture(e.pointerId);fw.style.transition='none'};
+fw.onpointermove=e=>{if(!drg)return;drg.dx=e.clientX-drg.x;fw.style.transform=`translateX(${drg.dx}px) rotate(${drg.dx/20}deg)`};
+fw.onpointerup=fw.onpointercancel=()=>{if(!drg)return;const d=drg.dx;drg=null;fw.style.transition='transform .2s';fw.style.transform='';if(Math.abs(d)>80)cardAns(d>0);else if(Math.abs(d)<6)flip()};
+fw.onclick=e=>{if(e.detail===0&&e.target.closest('.fc'))flip()};
+$('#cno').onclick=()=>cardAns(false);$('#cyes').onclick=()=>cardAns(true);
+addEventListener('keydown',e=>{if($('#p-verbe').classList.contains('hide')||vw.cards.classList.contains('hide')||/INPUT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')cardAns(true);else if(e.key==='ArrowLeft')cardAns(false);else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();flip()}});
+
+/* ===== cronometru ===== */
+let T=null;
+const tb=()=>$('#tbest').textContent=P.tbest?'Cel mai bun rezultat: '+P.tbest+' verbe':'';tb();
+function stopTimer(){if(T&&T.iv)clearInterval(T.iv);T=null;$('#tmrun').classList.add('hide');$('#tstart').classList.remove('hide');$('#tres').innerHTML=''}
+function nextT(){if(!T.deck.length)T.deck=shuf(IRRQ);T.cur=T.deck.pop();$('#tq').textContent=T.cur[0]+' →';$('#tin').value=''}
+function startTimer(){let ac=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
+  T={t:600,ok:0,tot:0,deck:shuf(IRRQ),ac,done:false};$('#tstart').classList.add('hide');$('#tmrun').classList.remove('hide');$('#tres').innerHTML='';$('#thint').textContent='';
+  $('#tin').disabled=false;$('#tscore').textContent='Corecte: 0';$('#tleft').textContent='60 s';$('#tbar').style.width='100%';nextT();$('#tin').focus();
+  T.iv=setInterval(()=>{T.t--;$('#tbar').style.width=T.t/6+'%';$('#tleft').textContent=Math.ceil(T.t/10)+' s';if(T.t<=0)endTimer()},100)}
+function bell(ac){if(!ac)return;try{[880,1175,1568].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.start(t);o.stop(t+.5)})}catch(e){}}
+function endTimer(){clearInterval(T.iv);T.done=true;$('#tin').disabled=true;bell(T.ac);const n=T.ok;addXP(n*3);if(n>P.tbest){P.tbest=n;save()}if(n>=10)badge('t10');tb();if(n>=10)confetti($('#tq'),50);
+  $('#tres').innerHTML=`<div class="fb ok" style="margin-top:12px"><b>Timp! ${n} verbe corecte din ${T.tot}.</b><small>+${n*3} XP</small></div><div class="row"><button class="pri" id="tag2">Încă o dată</button><button id="tbk">Înapoi</button></div>`;
+  $('#tag2').onclick=startTimer;$('#tbk').onclick=stopTimer}
+$('#tmgo').onclick=startTimer;
+$('#tin').onkeydown=e=>{if(e.key!=='Enter'||!T||T.done)return;e.preventDefault();const v=norm($('#tin').value);if(!v)return;
+  const ok=T.cur[1].split('/').some(x=>norm(x)===v),i=$('#tin');T.tot++;if(ok){T.ok++;$('#tscore').textContent='Corecte: '+T.ok;$('#thint').textContent=''}else $('#thint').textContent='Era: '+T.cur[0]+' → '+T.cur[1];
+  i.classList.add(ok?'okf':'nof');setTimeout(()=>i.classList.remove('okf','nof'),250);nextT()};
+$('#vmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#vmode .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const k in vw)vw[k].classList.toggle('hide',k!==b.dataset.m);if(b.dataset.m==='cards')initCards();if(b.dataset.m!=='timer'&&T)stopTimer()};
+
+/* ===== hărți animate ===== */
+function playMaps(){const p=$('#p-harti');p.classList.remove('play');$$('#p-harti .card').forEach(c=>[...c.querySelectorAll('.hub,.bx')].forEach((e,i)=>e.style.setProperty('--i',i)));void p.offsetWidth;p.classList.add('play')}
+
 /* routing */
 const tabs=['reguli','harti','verbe','exersare','test'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
-function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='harti')playMaps()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 }</script></body></html>
