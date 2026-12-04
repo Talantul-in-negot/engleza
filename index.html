@@ -95,7 +95,7 @@ button{transition:transform .08s,box-shadow .08s}
 .hb,.tile:not(.in){box-shadow:0 4px 0 var(--line)}.hb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.tile:active{transform:translateY(3px)}
 .qc>.bar{height:16px;margin-bottom:18px}.qc>.bar i{background:#58cc02;border-radius:99px;position:relative;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
 .qc>.bar i::after{content:'';position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
-.qc:has(.fb.sheet){margin-bottom:190px}
+#quiz:not(:empty),#tquiz:not(:empty){padding-bottom:190px}
 .fb.sheet{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;border-radius:22px 22px 0 0;padding:18px max(16px,calc((100vw - 900px)/2)) calc(22px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:21px;font-weight:700;animation:up .32s cubic-bezier(.2,1.2,.4,1) both;box-shadow:0 -4px 22px rgba(0,0,0,.14)}
 .fb.sheet.ok{background:light-dark(#d7ffb8,#1f3a12);color:light-dark(#2a7a00,#9be85a)}
 .fb.sheet.no{background:light-dark(#ffe9c7,#3d2b10);color:light-dark(#a35200,#ffc069)}
@@ -397,7 +397,7 @@ function judge(v,skip){
   if(ok){fb.innerHTML=`<div class="fb ok sheet"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Corect!<span class="xp">+${gain} XP</span>${run>=3?`<span class="fl">${FL}${run} la rând</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;confetti(fb.firstChild);setMas(r,'happy')}
   else{fb.innerHTML=`<div class="fb no sheet">${skip?'Răspunsul corect':'Aproape. Răspunsul corect'}: <b id="rv" aria-hidden="true"></b><span class="vh">${esc(q.a[0])}</span>${q.a.length>1?` <span style="font-weight:400">(sau ${esc(q.a.slice(1).join(' / '))})</span>`:''}<small>${esc(N[q.n]||'')}</small></div>`;typeInto(r.querySelector('#rv'),q.a[0]);setMas(r,'sad');shake(r.querySelector('.qc'))}
   ding(ok);fb.firstChild.insertAdjacentHTML('beforeend',SPK(sayText(q))+'<button class="cont" type="button" id="cnt">Continuă</button>');if(S.mode==='boss')updBoss(r,ok);
-  r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.hidden=true;const sk=r.querySelector('#skp');if(sk)sk.hidden=true;const cn=r.querySelector('#cnt');cn.onclick=()=>act(r.querySelector('#ans'));cn.focus();
+  r.querySelector('#ans').readOnly=true;const b=r.querySelector('#chk');b.style.visibility='hidden';const sk=r.querySelector('#skp');if(sk)sk.style.visibility='hidden';const cn=r.querySelector('#cnt');cn.onclick=()=>act(r.querySelector('#ans'));cn.focus({preventScroll:true});
 }
 function finish(){
   const r=S.root,t=S.mode==='test',firsts=S.res.filter(x=>!x.re);
