@@ -58,7 +58,7 @@ label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 <header class="band"><div class="wrap">
 <h1>Past <span>Simple</span></h1>
 <p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
-<nav class="scroll" aria-label="Secțiuni"><a href="#exersare">Exersează</a><a href="#test">Test</a><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a></nav>
+<nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a></nav>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 
@@ -257,8 +257,8 @@ vb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cv'
 drawV();
 
 /* routing */
-const tabs=['exersare','test','reguli','harti','verbe'];
-function go(h){h=tabs.includes(h)?h:'exersare';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
-function show(h){h=tabs.includes(h)?h:'exersare';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+const tabs=['reguli','harti','verbe','exersare','test'];
+function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
+function show(h){h=tabs.includes(h)?h:'reguli';tabs.forEach(t=>$('#p-'+t).classList.toggle('hide',t!==h));$$('nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 }</script></body></html>
