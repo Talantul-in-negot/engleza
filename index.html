@@ -100,7 +100,7 @@ body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{bottom:calc(var(--sh,190px)
 .tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}.tile{padding:0 14px;border-radius:10px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif;box-shadow:0 3px 0 var(--ac)}.tile.in{background:var(--hl);color:#171a3a;border-color:#d4bd00;box-shadow:0 3px 0 #d4bd00}
 #p-harti.play .hub,#p-harti.play .bx{animation:pop .5s both;animation-delay:calc(var(--i,0)*.14s)}
 select{font:500 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.spk{min-height:34px;width:34px;padding:0;border-radius:99px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:6px;border-width:1.5px}.spk svg{width:17px;height:17px;fill:var(--ac);stroke:var(--ac)}.spk .w{fill:none;stroke-width:2;stroke-linecap:round}
+.spk{min-height:30px;width:30px;padding:0;border:0!important;background:none!important;box-shadow:none!important;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px;cursor:pointer}.spk:active{transform:scale(.9)}.spk svg{width:21px;height:21px;fill:var(--ac);stroke:var(--ac)}.spk .w{fill:none;stroke-width:2;stroke-linecap:round}
 .wd{display:inline-flex;align-items:center;margin:2px 12px 2px 0;font-weight:600}
 .hb{display:grid;gap:4px;text-align:left;padding:14px;min-height:78px;height:auto;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}.hb b{color:var(--ac);font-size:17px}.hb span{font-weight:400;color:var(--mut);font-size:14px}.hb.bs{border-color:var(--ok)}.hb.bs b{color:var(--ok)}.hb:disabled{opacity:.5;cursor:default}
 .boss{display:flex;gap:14px;align-items:center;margin-bottom:14px}.bo{width:84px;flex:none}.bo.hit{animation:shake .4s}.bb{flex:1}.bn{font-weight:700;margin-bottom:4px}.hpb{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.hpb i{display:block;height:100%;background:var(--ok);transition:width .5s}.hts{margin-top:6px;display:flex;gap:4px}.ht{width:22px;height:22px;fill:var(--bad)}.ht.off{fill:var(--line)}
@@ -122,13 +122,19 @@ button{transition:transform .08s,box-shadow .08s}
 .fb.sheet .cont{order:4;margin-left:auto;min-width:140px}
 .fb.sheet.no .cont{background:#e07b00;border-color:#e07b00;box-shadow:0 4px 0 #a35200}.fb.sheet.no .cont:active{box-shadow:0 1px 0 #a35200}
 .fb.sheet .xp,.fb.sheet .fl{color:inherit}.fb.sheet .ck{width:32px;height:32px;margin:0;animation:pop .45s both}.fb.sheet .ck path{stroke:currentColor}
-.fb.sheet .spk{border-color:currentColor}.fb.sheet .spk svg{fill:currentColor;stroke:currentColor}
+.fb.sheet .spk svg{fill:currentColor;stroke:currentColor}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .bar,.m .t{background:light-dark(#d5d9ee,#2b2e45);box-shadow:inset 0 2px 3px rgba(23,26,58,.18);border-radius:99px;overflow:hidden}
 .bar{height:14px}.prof .bar{height:12px}.m .t{height:12px}
 .bar i,.m .t i{background:linear-gradient(#7fe03a,#58cc02 55%,#46a800)!important;border-radius:99px;position:relative;display:block;height:100%;box-shadow:0 2px 0 rgba(31,100,0,.35)}
 .bar i::after,.m .t i::after{content:'';position:absolute;left:7px;right:7px;top:2px;height:28%;min-height:2px;border-radius:4px;background:rgba(255,255,255,.45)}
 .prof .bar i{background:linear-gradient(color-mix(in srgb,var(--ac) 65%,#fff),var(--ac) 55%,color-mix(in srgb,var(--ac) 80%,#000))!important;box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 40%,transparent)}
+#snd .si{display:none;width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill-opacity:.9}
+@media(max-width:600px){
+.pl{gap:2px 10px;align-items:center}.pl b{font-size:24px}#pds{white-space:nowrap}
+#snd{min-height:0;width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;background:none;box-shadow:none}#snd .si{display:block}#snd .sl{display:none}
+.bdg{flex-wrap:nowrap;justify-content:space-between;gap:0;margin-top:2px}.bg{flex:1 1 0;min-width:0;width:auto;height:34px;min-height:34px}.bg svg{width:min(30px,100%);height:30px}
+}
 @media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
@@ -328,12 +334,12 @@ function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList
 let SND=ld('snd',false),AC=null;
 function tone(f,t,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
 const ding=ok=>{if(ok)requestAnimationFrame(()=>{const f=document.querySelector('.fb.sheet');if(f)document.documentElement.style.setProperty('--sh',f.offsetHeight+'px');window.HELPER&&HELPER.react('happy')});if(!SND)return;if(ok){tone(660,0,.15);tone(880,.12,.28)}else tone(330,0,.28)};
-function drawSnd(){$('#snd').textContent='Sunet: '+(SND?'pornit':'oprit');$('#snd').setAttribute('aria-pressed',SND)}
+function drawSnd(){const t='Sunet: '+(SND?'pornit':'oprit'),b=$('#snd');b.innerHTML=`<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/>${SND?'<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg><span class="sl">${t}</span>`;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',SND)}
 $('#snd').onclick=()=>{SND=!SND;sv('snd',SND);drawSnd();if(SND)ding(true)};drawSnd();
 const SYN='speechSynthesis' in window;
 let VOICE=null;
 const FEM=/(google us english|google uk english female|libby|sonia|jenny|aria|ava|emma|amy|samantha|karen|moira|serena|tessa|zira|hazel|susan|fiona|allison|joanna|salli|kendra|female)/i,MAL=/\b(david|mark|george|ryan|thomas|guy|daniel|alex|fred|oliver|james|richard|brian|eric|male)\b/i;
-const vscore=x=>(FEM.test(x.name)?4:0)+(/natural|online|neural/i.test(x.name)?3:0)+(/en-GB/i.test(x.lang)?1:0)-(MAL.test(x.name)&&!/female/i.test(x.name)?6:0);
+const vscore=x=>(/google/i.test(x.name)&&/(us english|en[-_ ]?us)/i.test(x.name+' '+x.lang)?20:0)+(FEM.test(x.name)?4:0)+(/natural|online|neural/i.test(x.name)?3:0)+(/en-GB/i.test(x.lang)?1:0)-(MAL.test(x.name)&&!/female/i.test(x.name)?6:0);
 const enVoices=()=>SYN?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
 function pickVoice(){const vs=enVoices(),sv0=ld('voice','');VOICE=vs.find(x=>x.name===sv0)||[...vs].sort((a,b)=>vscore(b)-vscore(a))[0]||null;if(SYN&&$('#vsel'))drawVoices()}
 function drawVoices(){const vs=enVoices().sort((a,b)=>vscore(b)-vscore(a));$('#vsel').innerHTML=vs.length?vs.map(v=>`<option value="${esc(v.name)}" ${VOICE&&v.name===VOICE.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Nicio voce engleză găsită</option>';
