@@ -85,6 +85,17 @@ body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{bottom:calc(var(--sh,190px)
 .anote{margin:0;padding:0 12px 10px;font-size:12px;color:var(--mut)}
 .askhit{outline:3px solid var(--hl);outline-offset:3px;border-radius:8px;animation:askhl 2.4s ease-out}@keyframes askhl{0%{background:var(--hl)}100%{background:transparent}}
 @media(min-width:900px){.askpanel{bottom:150px}body{padding-bottom:140px}}
+/* asistent minimalist: fără chenare */
+.askpanel{border:0;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.ahead{border:0;padding:12px 14px 0}.ahead svg,.ahead canvas,.ahead>span,.ahead div span{display:none!important}.ahead div b{font-size:15px;font-weight:600}
+.ahead button{font-size:22px}
+.achips{padding:8px 14px 0;gap:6px}.achips button{border:0;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac);padding:5px 12px}
+.aform{padding:10px 14px;gap:4px}.aform input{border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:none;box-shadow:none;padding-left:2px}.aform input:focus{outline:0;border-bottom-color:var(--ac)}
+.aform button.pri{border:0;background:none;box-shadow:none;color:var(--ac);font-weight:700;padding:0 6px}.aform button.pri:active{transform:none}
+.aout{padding:0 14px 8px}.aq{border-radius:14px}
+.acard{border:0;background:none;padding:2px 0}.acard+.acard{margin-top:2px}
+.ago{box-shadow:none}
+.anote{display:none}
 @media print{#askbtn,.askpanel{display:none!important}}
 .ck{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.ck path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:dr .45s .05s forwards}
 .xp{font-weight:700;color:var(--ok);margin-left:6px}.fl{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-weight:700;color:light-dark(#c25a00,#ffb066)}.fl svg{width:20px;height:20px;fill:#ff8a00;animation:fl .6s infinite alternate}
