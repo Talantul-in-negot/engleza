@@ -135,13 +135,21 @@ button{transition:transform .08s,box-shadow .08s}
 #snd{min-height:0;width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;background:none;box-shadow:none}#snd .si{display:block}#snd .sl{display:none}
 .bdg{flex-wrap:nowrap;justify-content:space-between;gap:0;margin-top:2px}.bg{flex:1 1 0;min-width:0;width:auto;height:34px;min-height:34px}.bg svg{width:min(30px,100%);height:30px}
 }
+nav a svg{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .s{display:none}
+@media(max-width:700px){
+nav.scroll{position:fixed;left:0;right:0;bottom:0;z-index:35;margin:0;border:0;border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:0;overflow:visible;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 7px;min-height:58px;font-size:11px;font-weight:600;border:0;margin:0;position:relative;min-width:0}
+nav a svg{display:block;width:24px;height:24px}nav .l{display:none}nav .s{display:inline}
+nav a[aria-current=page]::before{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;border-radius:0 0 4px 4px;background:var(--ac)}
+body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
+}
 @media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <h1>Past <span>Simple</span></h1>
 <p class="sub">Exersare pentru testul de engleză: forme regulate și neregulate, negativ, întrebări și cuvintele Wh-.</p>
-<nav class="scroll" aria-label="Secțiuni"><a href="#reguli">Reguli</a><a href="#harti">Hărți</a><a href="#verbe">Verbe neregulate</a><a href="#exersare">Exersează</a><a href="#test">Test</a><a href="#profil">Profil</a></nav>
+<nav class="scroll" aria-label="Secțiuni"><a href="#reguli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span class="l">Reguli</span><span class="s">Reguli</span></a><a href="#harti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span class="l">Hărți</span><span class="s">Hărți</span></a><a href="#verbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="l">Verbe neregulate</span><span class="s">Verbe</span></a><a href="#exersare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="l">Exersează</span><span class="s">Exersare</span></a><a href="#test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM6 5h3M15 5h3v16H6V5M9 14l2 2 4-4"/></svg><span class="l">Test</span><span class="s">Test</span></a><a href="#profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="l">Profil</span><span class="s">Profil</span></a></nav>
 <div class="prof" id="prof" role="group" aria-label="Profilul tău"><div class="pl"><b id="plv"></b><span id="pxp"></span><span id="pds"></span><button class="chip" id="snd" aria-pressed="false" style="margin-left:auto">Sunet: oprit</button></div><div class="bar"><i id="pbar"></i></div><div class="bdg" id="bdg"></div></div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
