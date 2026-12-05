@@ -465,7 +465,7 @@ $('#tgo').onclick=newTest;
 const vb=$('#vb');
 function drawV(){const f=norm($('#vs').value),h=$('#vh').checked;
   const l=IRR.filter(r=>!f||r[0].includes(f)||r[1].toLowerCase().includes(f));
-  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}${SPK(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span>${h?'':SPK(pastSay(r))}</td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
+  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}${SPK(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span>${h?'':(r[1].includes('/')?'<br>':'')+SPK(pastSay(r))}</td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
   $('#vc').textContent=l.length+' verbe';}
 $('#vs').oninput=drawV;$('#vh').onchange=drawV;
 vb.onclick=e=>{const s=e.target.closest('.cv');if(s)s.classList.remove('cv')};
