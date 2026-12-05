@@ -831,10 +831,14 @@ const SC=[
  `<rect x="292" y="400" width="216" height="40" fill="#b64633" ${O}/>`+rng(8,i=>`<rect x="${304+i*26}" y="412" width="14" height="22" rx="4" fill="#ffe27a" ${O} stroke-width="2"/>`)+
  `<rect x="355" y="296" width="90" height="16" fill="#f2c14e" ${O}/><rect x="393" y="150" width="14" height="116" fill="#d9503b" ${O}/><ellipse cx="400" cy="252" rx="36" ry="14" fill="#f2c14e" ${O}/><path d="M400 150V70" stroke="#2b2f55" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="66" r="7" fill="#ffd23f" ${O}/>`+
  `<path d="M120 480l24-34 24 34z" fill="#e53935" ${O}/><path d="M144 446v44" stroke="#2b2f55" stroke-width="3"/><path d="M640 480l24-34 24 34z" fill="#2a8bd6" ${O}/><path d="M664 446v44" stroke="#2b2f55" stroke-width="3"/>`],
-['Angel of the North · Gateshead','#b8d7ee','#eaf4fb',()=>cloud(160,90,1.2)+cloud(560,70,1.2)+cloud(420,150,.8)+`<path d="M0 410Q200 340 420 372T800 350V500H0z" fill="#6aa84f" ${O}/>`+
- `<path d="M386 200h28l10 150h-48z" fill="#b5532a" ${O}/><circle cx="400" cy="180" r="15" fill="#b5532a" ${O}/>`+
- `<path d="M386 220L150 270l4 22 232-26zM414 220L650 270l-4 22-232-26z" fill="#b5532a" ${O}/>`+
- `<path d="M392 250v90M408 250v90" stroke="#8f3f1e" stroke-width="3"/><path d="M360 350h80l24 40H336z" fill="#9aa09a" ${O}/>`]
+['Tower of London · London','#a9d9ff','#eef8ff',()=>sun(120,90)+cloud(600,90)+cloud(330,60,.7)+grass(400,'#69bf5e')+wave(444,'#4fa6df')+
+ `<rect x="40" y="360" width="720" height="54" fill="#cfc8b8" ${O}/>`+rng(18,i=>`<rect x="${40+i*40}" y="344" width="22" height="18" fill="#cfc8b8" ${O}/>`)+
+ [90,690].map(x=>`<rect x="${x-24}" y="290" width="48" height="124" fill="#d9d2c2" ${O}/><path d="M${x-30} 290l30-44 30 44z" fill="#3b5b8a" ${O}/>`+win(x-8,318,16,30,'#587ba8')).join('')+
+ `<rect x="250" y="190" width="300" height="224" fill="#f3eee2" ${O}/>`+
+ [[250,150],[510,150]].map(([x,y])=>`<rect x="${x}" y="${y}" width="40" height="62" fill="#ece6d8" ${O}/><path d="M${x-4} ${y}a24 24 0 0 1 48 0z" fill="#8fb0c9" ${O}/><path d="M${x+20} ${y-24}V${y-48}" stroke="#2b2f55" stroke-width="3"/><rect x="${x+20}" y="${y-48}" width="22" height="14" fill="#d62828" ${O} stroke-width="2"/>`).join('')+
+ rng(7,i=>`<rect x="${262+i*38}" y="196" width="16" height="12" fill="#f3eee2" ${O} stroke-width="2"/>`)+
+ rng(3,i=>win(300+i*80,236,22,40))+rng(3,i=>win(300+i*80,320,22,40))+`<path d="M382 414v-36a18 18 0 0 1 36 0v36z" fill="#6b4a2a" ${O}/>`+
+ `<path d="M120 480q40-20 80 0M520 490q40-20 80 0" stroke="#bfe6ff" stroke-width="4" fill="none" stroke-linecap="round"/>`]
 ];
 const host=document.createElement('div');host.id='bgscenes';host.setAttribute('aria-hidden','true');
 const cap=document.createElement('div');cap.className='bcap';
