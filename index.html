@@ -326,7 +326,7 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.te
 function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
   $('#plv').textContent=LV[i][1];$('#pxp').textContent=b?P.xp+' / '+b+' XP':P.xp+' XP';$('#pds').textContent=P.ds>1?P.ds+' zile la rând':'';
   $('#pbar').style.width=(b?(P.xp-a)/(b-a)*100:100)+'%';
-  $('#bdg').innerHTML=Object.keys(BD).map(k=>{const h=P.badges.includes(k);return `<button class="bg ${h?'':'lk'}${k===nb?' new':''}" data-k="${k}" aria-label="${BD[k][0]}: ${BD[k][1]}${h?'':' (blocată)'}" title="${BD[k][0]}">${STAR}</button>`}).join('')}
+  $('#bdg').innerHTML=[...P.badges.filter(k=>BD[k]),...Object.keys(BD).filter(k=>!P.badges.includes(k))].map(k=>{const h=P.badges.includes(k);return `<button class="bg ${h?'':'lk'}${k===nb?' new':''}" data-k="${k}" aria-label="${BD[k][0]}: ${BD[k][1]}${h?'':' (blocată)'}" title="${BD[k][0]}">${STAR}</button>`}).join('')}
 function addXP(n){const o=lvl(P.xp);P.xp+=n;gain=n;if(lvl(P.xp)>o)toast('Nivel nou: '+LV[lvl(P.xp)][1]+'!');save();drawProf()}
 function badge(k){if(P.badges.includes(k))return;P.badges.push(k);save();toast('Insignă nouă: '+BD[k][0]);drawProf(k)}
 $('#bdg').onclick=e=>{const b=e.target.closest('.bg');if(b)toast(BD[b.dataset.k][0]+': '+BD[b.dataset.k][1])};
