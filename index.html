@@ -144,6 +144,13 @@ nav a[aria-current=page]::before{content:'';position:absolute;top:0;left:20%;rig
 body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 }
 @media(max-width:700px){#vmode{flex-wrap:nowrap;gap:6px}#vmode .chip{flex:1 1 auto;min-width:0;padding:0 8px;font-size:13.5px;white-space:nowrap;text-align:center}}
+#bgscenes{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#bgscenes::after{content:'';position:absolute;inset:0;z-index:1;background:color-mix(in srgb,var(--bg) 64%,transparent)}
+.bs{position:absolute;inset:0;opacity:0;transition:opacity 3.5s ease-in-out}.bs.on{opacity:1}.bs svg{width:100%;height:100%;display:block}
+.bcap{position:absolute;left:14px;bottom:14px;z-index:2;font:600 12px Inter,sans-serif;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 10px;border-radius:99px;transition:opacity 3.5s}
+.cl{animation:cld 55s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(80px)}}
+@media(max-width:700px){.bcap{bottom:68px;left:10px}}
+@media print{#bgscenes{display:none!important}}
 @media print{body{background:#fff!important;color:#000!important}header,nav,.prof,#toasts{display:none!important}main section:not(#p-profil){display:none!important}#p-profil>.card:not(.sh){display:none!important}.pb{break-after:page}.card.sh{border:0;background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ck path{stroke-dashoffset:0}}
 </style></head><body>
@@ -758,6 +765,86 @@ $('#aform').onsubmit=e=>{e.preventDefault();ask(ain.value)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!AP.hidden)closeAsk()});
 
 window.HELPER={open:openAsk,close:closeAsk,ask,react};
+}
+
+/* ===== fundal: 10 puncte turistice din Anglia, desene animate, schimbate la 15 s cu fade ===== */
+{
+const O='stroke="#2b2f55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const cloud=(x,y,k=1)=>`<g class="cl"><g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="46" ry="18" fill="#fff"/><ellipse cx="-24" cy="-10" rx="26" ry="18" fill="#fff"/><ellipse cx="14" cy="-16" rx="30" ry="22" fill="#fff"/></g></g>`;
+const sun=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe27a"/><circle cx="${x}" cy="${y}" r="${r*.7}" fill="#fff3b0"/>`;
+const wave=(y,c='#4aa3df')=>`<rect y="${y}" width="800" height="${500-y}" fill="${c}"/><path d="M0 ${y+22}q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0M0 ${y+55}q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#cdeeff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+const grass=(y,c='#62bd5c')=>`<rect y="${y}" width="800" height="${500-y}" fill="${c}"/>`;
+const win=(x,y,w=22,h=34,c='#7fb5e0')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${c}" ${O} stroke-width="2"/>`;
+const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+
+const SC=[
+['Big Ben · London','#7ec8f2','#dff3ff',()=>sun(130,90)+cloud(580,90)+cloud(250,140,.8)+
+ `<rect y="400" width="800" height="32" fill="#59607a"/>`+wave(432)+
+ `<rect x="90" y="320" width="260" height="112" fill="#d8b46a" ${O}/>`+rng(8,i=>win(106+i*30,345,18,26,'#8a6a2f'))+rng(8,i=>win(106+i*30,388,18,26,'#8a6a2f'))+
+ `<rect x="118" y="276" width="38" height="46" fill="#c9a259" ${O}/><path d="M114 276l23-38 23 38z" fill="#3c6e8f" ${O}/><rect x="290" y="276" width="38" height="46" fill="#c9a259" ${O}/><path d="M286 276l23-38 23 38z" fill="#3c6e8f" ${O}/>`+
+ `<rect x="360" y="190" width="80" height="242" fill="#e3bf6a" ${O}/><rect x="350" y="148" width="100" height="48" fill="#d9ad52" ${O}/>`+
+ `<circle cx="400" cy="234" r="30" fill="#fff" ${O}/><path d="M400 234V212M400 234l14 9" stroke="#2b2f55" stroke-width="4" stroke-linecap="round"/>`+
+ `<path d="M350 148L400 50l50 98z" fill="#3c6e8f" ${O}/><path d="M400 50V26" stroke="#2b2f55" stroke-width="4"/><circle cx="400" cy="24" r="6" fill="#ffd23f"/>`+
+ rng(4,i=>win(364+i*18,160,12,24,'#8a6a2f'))+`<path d="M376 432v-40a10 10 0 0 1 20 0v40zM404 432v-40a10 10 0 0 1 20 0v40z" fill="#9c7a3a"/>`+
+ `<rect x="500" y="354" width="124" height="50" rx="9" fill="#e53935" ${O}/>`+rng(4,i=>`<rect x="512" y="${0}" width="0" height="0"/>`)+rng(4,i=>`<rect x="${510+i*26}" y="364" width="18" height="16" rx="3" fill="#cfeeff" ${O} stroke-width="2"/>`)+`<circle cx="530" cy="406" r="11" fill="#2b2f55"/><circle cx="596" cy="406" r="11" fill="#2b2f55"/>`],
+['Tower Bridge · London','#8fd3ff','#e8f6ff',()=>sun(640,80)+cloud(160,100)+cloud(500,150,.7)+wave(400,'#4fa6df')+
+ `<path d="M60 316Q150 215 236 178M740 316Q650 215 564 178" fill="none" stroke="#3b5b8a" stroke-width="6" stroke-linecap="round"/>`+
+ `<rect x="60" y="300" width="680" height="24" fill="#4a5a8a" ${O}/>`+
+ [235,505].map(x=>`<rect x="${x}" y="150" width="60" height="252" fill="#9fb4d6" ${O}/><path d="M${x-8} 150l38-64 38 64z" fill="#3b5b8a" ${O}/><path d="M${x-6} 150l10-30 10 30zM${x+46} 150l10-30 10 30z" fill="#3b5b8a" ${O}/>`+win(x+19,205,22,44,'#2b4a72')+win(x+19,320,22,40,'#2b4a72')).join('')+
+ `<rect x="293" y="188" width="214" height="18" fill="#4a5a8a" ${O}/>`+rng(9,i=>`<path d="M${305+i*23} 206v94" stroke="#6f86b5" stroke-width="3"/>`)+
+ `<path d="M120 500q40-20 80 0M520 470q40-20 80 0" stroke="#bfe6ff" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+['London Eye · London','#9bd7ff','#fff1d6',()=>sun(120,100)+cloud(600,90)+cloud(300,60,.7)+wave(420,'#58aee3')+
+ `<path d="M400 238L322 436M400 238L478 436" stroke="#2b2f55" stroke-width="11" stroke-linecap="round"/><path d="M400 238L322 436M400 238L478 436" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+
+ `<circle cx="400" cy="238" r="172" fill="none" stroke="#2b2f55" stroke-width="10"/><circle cx="400" cy="238" r="172" fill="none" stroke="#fff" stroke-width="5"/>`+
+ rng(12,i=>{const a=i*Math.PI/6;return `<path d="M400 238L${(400+172*Math.cos(a)).toFixed(1)} ${(238+172*Math.sin(a)).toFixed(1)}" stroke="#2b2f55" stroke-width="2"/>`})+
+ rng(16,i=>{const a=i*Math.PI/8;return `<ellipse cx="${(400+172*Math.cos(a)).toFixed(1)}" cy="${(238+172*Math.sin(a)).toFixed(1)}" rx="11" ry="15" fill="#7fd0ff" ${O} stroke-width="2"/>`})+
+ `<circle cx="400" cy="238" r="12" fill="#fff" ${O}/>`],
+['Stonehenge · Wiltshire','#ffb877','#ffe9bd',()=>sun(610,330,70)+cloud(180,110)+cloud(430,70,.7)+`<path d="M0 360Q200 320 400 350T800 340V500H0z" fill="#6bbf59" ${O}/>`+grass(420,'#5fb352')+
+ [[175,34],[375,34],[560,34]].map(([x])=>`<rect x="${x}" y="230" width="38" height="170" fill="#b9b3a8" ${O}/><rect x="${x+78}" y="230" width="38" height="170" fill="#b9b3a8" ${O}/><rect x="${x-8}" y="206" width="132" height="32" rx="4" fill="#cbc5ba" ${O}/>`).join('')+
+ `<rect x="100" y="320" width="34" height="90" rx="6" fill="#a9a398" ${O}/><rect x="700" y="330" width="30" height="80" rx="6" fill="#a9a398" ${O}/><rect x="300" y="350" width="40" height="60" rx="6" fill="#b9b3a8" ${O}/>`+
+ rng(6,i=>`<path d="M${185+i*95} ${270+(i%2)*40}v24" stroke="#8c867b" stroke-width="3" stroke-linecap="round"/>`)],
+['Buckingham Palace · London','#9ad8ff','#eaf7ff',()=>sun(110,90)+cloud(620,100)+cloud(280,70,.8)+grass(410)+`<rect y="440" width="800" height="60" fill="#6b7080"/>`+
+ `<rect x="140" y="250" width="520" height="164" fill="#efe3c8" ${O}/><rect x="320" y="212" width="160" height="202" fill="#f6ecd3" ${O}/><path d="M308 212h184l-92-46z" fill="#e0cfa6" ${O}/>`+
+ rng(9,i=>win(158+i*55,276,24,36))+rng(9,i=>win(158+i*55,338,24,36))+`<path d="M382 414v-34a18 18 0 0 1 36 0v34z" fill="#8a6a2f" ${O}/>`+
+ `<path d="M400 166V104" stroke="#2b2f55" stroke-width="4"/><rect x="400" y="104" width="50" height="32" fill="#2a4aa8" ${O}/><path d="M400 104l50 32M450 104l-50 32" stroke="#fff" stroke-width="6"/><path d="M425 104v32M400 120h50" stroke="#d62828" stroke-width="6"/>`+
+ rng(24,i=>`<path d="M${130+i*24} 424v-30" stroke="#2b2f55" stroke-width="3"/><circle cx="${130+i*24}" cy="392" r="3" fill="#ffd23f"/>`)+
+ `<rect x="60" y="340" width="44" height="86" rx="8" fill="#d62828" ${O}/><rect x="64" y="422" width="15" height="30" fill="#1d3557" ${O}/><rect x="86" y="422" width="15" height="30" fill="#1d3557" ${O}/><circle cx="82" cy="330" r="15" fill="#ffd8b0" ${O}/><path d="M63 326q19-62 38 0z" fill="#2a2a2a" ${O}/>`],
+['Windsor Castle · Berkshire','#a3dcff','#f0fbff',()=>sun(660,90)+cloud(170,90)+cloud(440,140,.7)+
+ `<path d="M0 420Q200 340 400 350T800 410V500H0z" fill="#69bf5e" ${O}/>`+
+ `<rect x="130" y="296" width="540" height="116" fill="#cfc8b8" ${O}/>`+rng(13,i=>`<rect x="${130+i*41}" y="278" width="24" height="20" fill="#cfc8b8" ${O}/>`)+
+ `<rect x="340" y="172" width="120" height="240" fill="#ddd6c7" ${O}/>`+rng(4,i=>`<rect x="${340+i*34}" y="152" width="26" height="22" fill="#ddd6c7" ${O}/>`)+
+ [175,565].map(x=>`<rect x="${x}" y="230" width="60" height="182" fill="#d3ccbc" ${O}/><path d="M${x-8} 230l38-58 38 58z" fill="#3b5b8a" ${O}/>`+win(x+19,262,22,38,'#587ba8')).join('')+
+ win(372,200,22,44,'#587ba8')+win(406,200,22,44,'#587ba8')+win(372,290,22,44,'#587ba8')+win(406,290,22,44,'#587ba8')+`<path d="M385 412v-46a15 15 0 0 1 30 0v46z" fill="#6b4a2a" ${O}/>`+
+ `<path d="M400 152V100" stroke="#2b2f55" stroke-width="4"/><rect x="400" y="100" width="52" height="32" fill="#d62828" ${O}/>`],
+['White Cliffs of Dover · Kent','#7fd0ff','#e6f7ff',()=>sun(640,90)+cloud(300,80)+cloud(560,170,.7)+wave(340,'#3f9fe0')+
+ `<g transform="translate(150 0)"><path d="M0 120V500H300L270 340Q285 250 245 200Q200 150 110 140Q40 124 0 120z" fill="#fdfdf8" ${O}/><path d="M0 118Q50 96 120 128Q225 138 265 186Q235 166 150 160Q60 154 0 168z" fill="#5dbb63" ${O}/><path d="M70 220l30 44M150 190l16 70M205 260l-10 60M40 330l28 40M120 360l-4 80" stroke="#cfcfc4" stroke-width="4" stroke-linecap="round"/></g>`+
+ `<path d="M520 360h130l-20 26h-90z" fill="#e53935" ${O}/><path d="M585 360V270" stroke="#2b2f55" stroke-width="4"/><path d="M585 276l42 78h-42zM580 284l-36 70h36z" fill="#fff" ${O}/>`+
+ `<path d="M470 150q10-12 20 0q10-12 20 0M560 110q10-12 20 0q10-12 20 0" fill="none" stroke="#2b2f55" stroke-width="3" stroke-linecap="round"/>`],
+["St Paul's Cathedral · London",'#b8dcff','#fff0d8',()=>sun(120,100)+cloud(620,100)+cloud(320,70,.7)+`<rect y="420" width="800" height="80" fill="#7a7f90"/><rect y="418" width="800" height="12" fill="#b9bcc8"/>`+
+ `<rect x="232" y="250" width="56" height="170" fill="#e6e0d2" ${O}/><path d="M232 250a28 28 0 0 1 56 0z" fill="#8fb0c9" ${O}/><rect x="512" y="250" width="56" height="170" fill="#e6e0d2" ${O}/><path d="M512 250a28 28 0 0 1 56 0z" fill="#8fb0c9" ${O}/>`+
+ `<rect x="255" y="296" width="290" height="124" fill="#ece6d8" ${O}/><path d="M318 296l82-38 82 38z" fill="#d9d2c0" ${O}/>`+rng(8,i=>`<rect x="${278+i*32}" y="314" width="12" height="100" fill="#fbf7ee" ${O} stroke-width="2"/>`)+
+ `<rect x="320" y="218" width="160" height="82" fill="#f1ecdf" ${O}/>`+rng(5,i=>win(332+i*30,236,14,32))+
+ `<path d="M314 218a86 86 0 0 1 172 0z" fill="#8fb0c9" ${O}/><path d="M358 218Q400 120 442 218M380 218Q400 128 420 218" fill="none" stroke="#6e92af" stroke-width="3"/><rect x="388" y="96" width="24" height="38" fill="#f1ecdf" ${O}/><circle cx="400" cy="88" r="8" fill="#ffd23f" ${O}/><path d="M400 80V50M390 62h20" stroke="#2b2f55" stroke-width="4" stroke-linecap="round"/>`+
+ `<rect x="250" y="402" width="300" height="20" fill="#d9d2c0" ${O}/>`],
+['Blackpool Tower · Lancashire','#ffcf9e','#ffeed8',()=>sun(640,120)+cloud(150,100)+cloud(470,60,.8)+wave(380,'#4aa3df')+`<rect y="436" width="800" height="64" fill="#f3d38a"/>`+
+ `<path d="M335 436L388 262H412L465 436z" fill="#d9503b" ${O}/>`+
+ [[352,380,448,380],[366,340,434,340],[378,300,422,300]].map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}M${a} ${b}L${c} ${b+40}M${c} ${b}L${a} ${b+40}" stroke="#ffd2c9" stroke-width="3" fill="none"/>`).join('')+
+ `<rect x="292" y="400" width="216" height="40" fill="#b64633" ${O}/>`+rng(8,i=>`<rect x="${304+i*26}" y="412" width="14" height="22" rx="4" fill="#ffe27a" ${O} stroke-width="2"/>`)+
+ `<rect x="355" y="296" width="90" height="16" fill="#f2c14e" ${O}/><rect x="393" y="150" width="14" height="116" fill="#d9503b" ${O}/><ellipse cx="400" cy="252" rx="36" ry="14" fill="#f2c14e" ${O}/><path d="M400 150V70" stroke="#2b2f55" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="66" r="7" fill="#ffd23f" ${O}/>`+
+ `<path d="M120 480l24-34 24 34z" fill="#e53935" ${O}/><path d="M144 446v44" stroke="#2b2f55" stroke-width="3"/><path d="M640 480l24-34 24 34z" fill="#2a8bd6" ${O}/><path d="M664 446v44" stroke="#2b2f55" stroke-width="3"/>`],
+['Angel of the North · Gateshead','#b8d7ee','#eaf4fb',()=>cloud(160,90,1.2)+cloud(560,70,1.2)+cloud(420,150,.8)+`<path d="M0 410Q200 340 420 372T800 350V500H0z" fill="#6aa84f" ${O}/>`+
+ `<path d="M386 200h28l10 150h-48z" fill="#b5532a" ${O}/><circle cx="400" cy="180" r="15" fill="#b5532a" ${O}/>`+
+ `<path d="M386 220L150 270l4 22 232-26zM414 220L650 270l-4 22-232-26z" fill="#b5532a" ${O}/>`+
+ `<path d="M392 250v90M408 250v90" stroke="#8f3f1e" stroke-width="3"/><path d="M360 350h80l24 40H336z" fill="#9aa09a" ${O}/>`]
+];
+const host=document.createElement('div');host.id='bgscenes';host.setAttribute('aria-hidden','true');
+const cap=document.createElement('div');cap.className='bcap';
+host.innerHTML=SC.map(([n,a,b,f],i)=>`<div class="bs"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="500" fill="url(#sk${i})"/>${f()}</svg></div>`).join('');
+host.append(cap);document.body.prepend(host);
+const bs=[...host.querySelectorAll('.bs')];let cur=-1;
+const nextBg=()=>{cur=(cur+1)%bs.length;bs.forEach((e,i)=>e.classList.toggle('on',i===cur));cap.textContent='📍 '+SC[cur][0]};
+nextBg();setInterval(()=>{if(!document.hidden)nextBg()},15000);
+window.BGSCENE={next:nextBg,count:SC.length};
 }
 const tabs=['reguli','harti','verbe','exersare','test','profil'];
 function go(h){h=tabs.includes(h)?h:'reguli';if(location.hash.slice(1)!==h)location.hash=h;show(h)}
