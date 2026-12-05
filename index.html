@@ -44,7 +44,7 @@ input:focus{border-color:var(--ac)}
 .miss{border-top:1px solid var(--line);padding:10px 0}.miss p{margin:2px 0}
 .cv{filter:blur(7px);cursor:pointer;user-select:none}
 .sr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sr input[type=search]{flex:1 1 200px;width:auto}
-.vt td:nth-child(1){font-weight:600}.vt{font-size:17px}.vt td{white-space:nowrap}.vt td .spk{margin-left:2px}@media(max-width:420px){.vt{font-size:16px}.vt th,.vt td{padding-inline:6px}}
+.vt td:nth-child(1){font-weight:600}.vt{font-size:17px}.vt td{white-space:nowrap}.vt td.wr{white-space:normal}.nw{white-space:nowrap}.vt td .spk{margin-left:2px}@media(max-width:420px){.vt{font-size:16px}.vt th,.vt td{padding-inline:6px}}
 label.ck{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.sr label.ck{flex:1 1 260px}label.ck input{flex:none}label.ck input{width:20px;height:20px}
 .hide{display:none}
 .hub{background:var(--grn);color:#fff;font:700 clamp(22px,4vw,30px)/1.1 Caveat,cursive;text-align:center;padding:12px 16px;border-radius:14px;margin:12px 0}
@@ -465,7 +465,7 @@ $('#tgo').onclick=newTest;
 const vb=$('#vb');
 function drawV(){const f=norm($('#vs').value),h=$('#vh').checked;
   const l=IRR.filter(r=>!f||r[0].includes(f)||r[1].toLowerCase().includes(f));
-  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}${SPK(r[0])}</td><td><span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span>${h?'':(r[1].includes('/')?'<br>':'')+SPK(pastSay(r))}</td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
+  vb.innerHTML=l.map(r=>`<tr><td>${esc(r[0])}${SPK(r[0])}</td><td class="${/\(.*\/.*\(/.test(r[1])?'wr':''}">${h||!/\(.*\/.*\(/.test(r[1])?`<span class="${h?'cv':''}" ${h?'tabindex="0" role="button"':''}>${esc(r[1])}</span>${h?'':SPK(pastSay(r))}`:r[1].split('/').map((x,i,ar)=>`<span class="nw">${esc(x)}${i<ar.length-1?'/':SPK(pastSay(r))}</span>`).join('<wbr>')}</td></tr>`).join('')||'<tr><td colspan="2">Niciun verb găsit.</td></tr>';
   $('#vc').textContent=l.length+' verbe';}
 $('#vs').oninput=drawV;$('#vh').onchange=drawV;
 vb.onclick=e=>{const s=e.target.closest('.cv');if(s)s.classList.remove('cv')};
