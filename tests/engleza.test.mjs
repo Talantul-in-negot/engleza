@@ -1,0 +1,146 @@
+// Teste pentru engleza (Past Simple): date, verificarea răspunsurilor și progresul (XP, niveluri, insigne).
+// Rulare: node --test tests/   (cere ca depozitul `shared` să fie alături și `npm install` făcut în el)
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { deschide, scrie } from '../../shared/tests/pagina.mjs';
+
+const HTML = path.resolve(import.meta.dirname, '../index.html');
+const GANCA = [["const IDX={};items.forEach(i=>IDX[i.c+'|'+i.p]=i);",
+  'window.__t={items,IDX,CATS,norm,get LV(){return LV},newPractice,newTest,get S(){return S},get P(){return P},get R(){return R},get sel(){return sel}};']];
+const deschidePagina = stocare => {
+  const p = deschide(HTML, { ganci: GANCA, stocare });
+  after(() => p.w.close());
+  return p;
+};
+
+/** Rezolvă un joc de întrebări: scrie răspunsul dat de `raspuns(q)`, apoi „Continuă”, până la ecranul final. */
+function rezolva(p, raspuns, max = 500) {
+  const t = p.w.__t;
+  for (let n = 0; n < max && t.S && !t.S.done && t.S.i < t.S.q.length; n++) {
+    const q = t.S.q[t.S.i];
+    const inp = t.S.root.querySelector('#ans');
+    scrie(p.w, inp, raspuns(q));
+    const cnt = t.S.root.querySelector('#cnt');
+    if (cnt && t.S.mode !== 'test') cnt.onclick();
+  }
+}
+const ecran = p => p.w.__t.S.root.textContent;
+
+test('datele: fiecare exercițiu are tip, enunț și cel puțin un răspuns', () => {
+  const { w } = deschidePagina({});
+  const { items, IDX, CATS } = w.__t;
+  assert.ok(items.length > 300);
+  for (const i of items) {
+    assert.ok(CATS[i.c], 'tip necunoscut: ' + i.c);
+    assert.ok(i.p && i.a.length && i.a.every(x => x && x.trim()), 'gol: ' + i.p);
+    assert.doesNotMatch(i.p + i.a.join(), /undefined|null|\[object|NaN/);
+  }
+  // dictările au toate enunțul „(ascultă)”: ele împart o cheie în IDX și în repetiția spațiată (cunoscut); restul nu au voie să se repete
+  const fara = items.filter(i => i.c !== 'dict');
+  assert.equal(new Set(fara.map(i => i.c + '|' + i.p)).size, fara.length, 'enunțuri duplicate');
+  assert.ok(Object.keys(IDX).length >= fara.length);
+});
+
+test('verificarea răspunsului: majuscule, apostrof, forme scurte și punctuația finală', () => {
+  const { norm } = deschidePagina({}).w.__t;
+  assert.equal(norm("They DID NOT go."), norm("they didn't go"));
+  assert.equal(norm("She didn’t go?"), norm("she didn't go"));
+  assert.equal(norm("It was not  me!"), "it wasn't me");
+  assert.equal(norm("I cannot"), "i can't");
+  assert.notEqual(norm("he went"), norm("he go"));
+});
+
+test('exersare cu toate răspunsurile corecte: rundă terminată, XP și insigne', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  p.d.querySelector('#go').click();
+  const total = t.S.q.length;
+  assert.ok(total >= 50);
+  rezolva(p, q => q.a[0]);
+  assert.match(ecran(p), /Rundă terminată/);
+  assert.match(ecran(p), new RegExp(`${total} / ${total}`));
+  assert.ok(t.R.xp >= total * 10, 'XP: ' + t.R.xp);
+  assert.ok(t.R.insigne.first && t.R.insigne.s5, 'insigne: ' + Object.keys(t.R.insigne));
+  assert.ok(t.P.xp === t.R.xp && t.P.badges.includes('first'), 'oglinda P');
+  const salvat = JSON.parse(p.w.localStorage.getItem('xp_Elev'));
+  assert.equal(salvat.xp, t.R.xp);
+  assert.deepEqual(p.erori, []);
+});
+
+test('fiecare răspuns alternativ este acceptat', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  const cu = t.items.filter(i => i.a.length > 1);
+  assert.ok(cu.length > 5);
+  for (const i of cu.slice(0, 40)) for (const a of i.a) assert.ok(i.a.some(x => t.norm(x) === t.norm(a.toUpperCase())), i.p);
+});
+
+test('răspuns greșit: se arată cel corect, nu dă XP, întrebarea revine', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  p.d.querySelector('#go').click();
+  const lung = t.S.q.length, q = t.S.q[0];
+  scrie(p.w, t.S.root.querySelector('#ans'), 'zzz greșit');
+  assert.equal(t.R.xp, 0);
+  assert.match(t.S.root.querySelector('#fb').textContent, new RegExp(q.a[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.equal(t.S.q.length, lung + 1, 'întrebarea trebuie să revină');
+  assert.equal(t.R.run, 0);
+});
+
+test('„Nu știu” arată răspunsul și nu dă punctaj', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  p.d.querySelector('#go').click();
+  const q = t.S.q[0];
+  t.S.root.querySelector('#skp').click();
+  assert.equal(t.R.xp, 0);
+  assert.ok(t.S.root.querySelector('#fb').textContent.includes(q.a[0]));
+});
+
+test('testul: răspunsuri corecte dau 100%, insigna Test peste 90% și cel mai bun scor', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  t.newTest();
+  const total = t.S.q.length;
+  assert.equal(total, 20);
+  rezolva(p, q => q.a[0]);
+  assert.match(ecran(p), /Rezultatul testului/);
+  assert.match(ecran(p), new RegExp(`${total} / ${total}`));
+  assert.ok(t.R.insigne.t90);
+  assert.ok(t.R.xp >= total * 15, 'XP test: ' + t.R.xp);
+  assert.deepEqual(p.erori, []);
+});
+
+test('testul: răspunsuri greșite dau scor mic și lista greșelilor, fără insigna Test', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  t.newTest();
+  rezolva(p, () => 'nimic');
+  assert.match(ecran(p), /0 \/ 20/);
+  assert.match(ecran(p), /Ce ai greșit/);
+  assert.ok(!t.R.insigne.t90);
+});
+
+test('progresul vechi (prof_) se copiază o dată în formatul comun, fără pierderi', () => {
+  const p = deschidePagina({ players: ['Elev'], cur: 'Elev', prof_Elev: { xp: 640, ok: 80, badges: ['first', 's5'], last: '2026-1-5', ds: 4 } });
+  const t = p.w.__t;
+  assert.equal(t.R.xp, 640);
+  assert.equal(t.R.ok, 80);
+  assert.ok(t.R.insigne.first && t.R.insigne.s5);
+  assert.equal(t.R.zile.max, 4, 'cea mai lungă serie se păstrează (seria curentă se actualizează la deschidere)');
+  assert.equal(p.d.querySelector('#plv').textContent, 'Scriitor de propoziții'); // 640 XP: între 450 și 700
+});
+
+test('profiluri: progresul fiecărui elev e separat', () => {
+  const p = deschidePagina({ players: ['Ana', 'Ben'], cur: 'Ana', xp_Ana: { xp: 120 }, xp_Ben: { xp: 500 } });
+  const t = p.w.__t;
+  assert.equal(t.R.xp, 120);
+  assert.equal(p.d.querySelector('#plv').textContent, 'Explorator');
+});
+
+test('date stricate nu strică pagina', () => {
+  const p = deschidePagina({ players: 'nu-este-lista', xp_Elev: '{rupt', prof_Elev: '???', st_Elev: 'x' });
+  assert.ok(p.w.__t.R.xp >= 0);
+  assert.deepEqual(p.erori, []);
+});
