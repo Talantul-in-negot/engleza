@@ -290,7 +290,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=3"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -688,7 +688,8 @@ function answer(q){
     const more=hits.filter((x,i)=>i&&!x.el.contains(hits[0].el)&&!hits[0].el.contains(x.el)&&x.sc>=hits[0].sc*.6).slice(0,2);
     if(more.length)out.push(E('p','akind','Vezi și:'),...more.map(x=>noteCard(x,false)))}
   const found=!!(vc||faq||hits.length);
-  if(!found){const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));out.push(d)}
+  if(!found){const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));out.push(d);
+    const sug=Robotel.voiaiSa(KB.map(x=>({label:x.term.split(' › ').pop(),n:x.nt})),q);if(sug)out.push(sug)}
   Robotel.react(found?'happy':'sad');
   return{noduri:out,gasit:found}}
 if(window.Robotel){
@@ -700,7 +701,8 @@ if(window.Robotel){
     priveste:{nou:'svg.mas',tinta:()=>document.querySelector('.qc .q')||document.querySelector('.qc h2')},
     sugestii:chips,
     intrebare:q=>E('div','aq',q),
-    raspunde:answer
+    raspunde:answer,
+    sinonime:[['negatie','forma negativa'],['interogativ','forma interogativa']]
   })}
 }
 
