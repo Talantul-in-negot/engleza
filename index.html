@@ -290,7 +290,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
-<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=3"></script>
 <script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=5"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -341,7 +341,7 @@ function oglinda(){P.xp=R.xp;P.ok=R.ok;P.badges=Object.keys(R.insigne);P.ds=R.zi
 function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{});
   const n=Recompense.nou();R=Object.assign(n,ld('xp_'+cur,null)||dinP(P));R.zile=Object.assign(Recompense.nou().zile,R.zile);R.run=0}loadP();
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
+const LV=Recompense.NIVELURI_APP.engleza; // pragurile stau în shared/recompense.v1.js
 const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Alpinist','Ai ajuns pe vârful unei provocări de nivel']};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" stroke-width="2" stroke="inherit" d="M12 2.6l2.9 6 6.5.9-4.7 4.5 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.5l6.5-.9z"/><path fill="#fff" opacity=".55" d="M12 4.6l1.6 3.6-3.4 1.2z"/></svg>';
 const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
