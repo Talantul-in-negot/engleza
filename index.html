@@ -290,7 +290,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=3"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=4"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -679,19 +679,14 @@ function chips(){const h=location.hash.slice(1),l=['Când folosim Past Simple?',
   return l.slice(0,6)}
 function answer(q){
   if(!KB)buildKB();
-  const n=an(q),out=[],vc=verbCard(n),faq=vc?null:FAQ.find(f=>f.k.test(n)),hits=vc?[]:search(n);
-  if(vc)out.push(vc);
-  if(faq)out.push(faqCard(faq));
-  if(hits.length&&!(faq&&hits[0].sc<7)){
-    if(!faq)out.push(E('p','','Am găsit asta:'));
-    out.push(noteCard(hits[0],!faq));
-    const more=hits.filter((x,i)=>i&&!x.el.contains(hits[0].el)&&!hits[0].el.contains(x.el)&&x.sc>=hits[0].sc*.6).slice(0,2);
-    if(more.length)out.push(E('p','akind','Vezi și:'),...more.map(x=>noteCard(x,false)))}
-  const found=!!(vc||faq||hits.length);
-  if(!found){const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));out.push(d);
-    const sug=Robotel.voiaiSa(KB.map(x=>({label:x.term.split(' › ').pop(),n:x.nt})),q);if(sug)out.push(sug)}
-  Robotel.react(found?'happy':'sad');
-  return{noduri:out,gasit:found}}
+  const n=an(q),vc=verbCard(n);
+  // scheletul răspunsului (întrebări frecvente → rezultat → „Vezi și” → „nu am găsit”) vine din motorul comun
+  return Robotel.compune({q,n,pre:[vc],faq:vc?[]:FAQ,hits:vc?[]:search(n),nVezi:2,
+    same:(a,b)=>a.el.contains(b.el)||b.el.contains(a.el),
+    carduri:{faq:faqCard,hit:noteCard,
+      eticheta:(txt,fel)=>fel==='vezi'?E('p','akind',txt):E('p','',txt),
+      nimic:()=>{const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));return d}},
+    cand:()=>KB.map(x=>({label:x.term.split(' › ').pop(),n:x.nt}))})}
 if(window.Robotel){
   document.body.append(btn);
   Robotel.init({
@@ -702,6 +697,8 @@ if(window.Robotel){
     sugestii:chips,
     intrebare:q=>E('div','aq',q),
     raspunde:answer,
+    salut:'Salut! Întreabă-mă ceva din lecție. Te duc la locul răspunsului.',
+    salutNod:t=>{const d=E('div','acard');d.append(E('p','',t));return d},
     sinonime:[['negatie','forma negativa'],['interogativ','forma interogativa']]
   })}
 }
