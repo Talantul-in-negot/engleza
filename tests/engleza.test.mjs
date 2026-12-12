@@ -6,8 +6,8 @@ import path from 'node:path';
 import { deschide, scrie } from '../../shared/tests/pagina.mjs';
 
 const HTML = path.resolve(import.meta.dirname, '../index.html');
-const GANCA = [["const IDX={};items.forEach(i=>IDX[i.c+'|'+i.p]=i);",
-  'window.__t={items,IDX,CATS,norm,get LV(){return LV},newPractice,newTest,get S(){return S},get P(){return P},get R(){return R},get sel(){return sel}};']];
+const GANCA = [["const IDX={};items.forEach(i=>IDX[KEY(i)]=i);",
+  'window.__t={items,IDX,KEY,CATS,norm,get LV(){return LV},newPractice,newTest,get S(){return S},get P(){return P},get R(){return R},get sel(){return sel}};']];
 const deschidePagina = stocare => {
   const p = deschide(HTML, { ganci: GANCA, stocare });
   after(() => p.w.close());
@@ -36,10 +36,9 @@ test('datele: fiecare exercițiu are tip, enunț și cel puțin un răspuns', ()
     assert.ok(i.p && i.a.length && i.a.every(x => x && x.trim()), 'gol: ' + i.p);
     assert.doesNotMatch(i.p + i.a.join(), /undefined|null|\[object|NaN/);
   }
-  // dictările au toate enunțul „(ascultă)”: ele împart o cheie în IDX și în repetiția spațiată (cunoscut); restul nu au voie să se repete
-  const fara = items.filter(i => i.c !== 'dict');
-  assert.equal(new Set(fara.map(i => i.c + '|' + i.p)).size, fara.length, 'enunțuri duplicate');
-  assert.ok(Object.keys(IDX).length >= fara.length);
+  // cheia din repetiția spațiată e unică pentru fiecare exercițiu (dictările au toate enunțul „(ascultă)”)
+  assert.equal(Object.keys(IDX).length, items.length, 'chei duplicate');
+  for (const i of items) assert.equal(IDX[w.__t.KEY(i)], i);
 });
 
 test('verificarea răspunsului: majuscule, apostrof, forme scurte și punctuația finală', () => {
@@ -143,4 +142,20 @@ test('date stricate nu strică pagina', () => {
   const p = deschidePagina({ players: 'nu-este-lista', xp_Elev: '{rupt', prof_Elev: '???', st_Elev: 'x' });
   assert.ok(p.w.__t.R.xp >= 0);
   assert.deepEqual(p.erori, []);
+});
+
+test('dictări: greșeala la una se ține minte separat și revine la exersarea greșelilor', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  const dict = t.items.filter(i => i.c === 'dict');
+  assert.ok(dict.length >= 5);
+  p.d.querySelector('#go').click(); // pornește o rundă ca să existe starea aplicației
+  const { S } = t;
+  S.q.splice(0, S.q.length, dict[3]);
+  S.i = 0;
+  p.w.eval('drawQ()');
+  S.root.querySelector('#skp').click(); // „Nu știu” la dictarea a patra
+  const chei = Object.keys(JSON.parse(p.w.localStorage.getItem('st_Elev')));
+  assert.deepEqual(chei, [t.KEY(dict[3])]);
+  assert.equal(t.IDX[chei[0]], dict[3], 'cheia duce la propoziția greșită');
 });

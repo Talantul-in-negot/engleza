@@ -320,7 +320,9 @@ IRRQ.forEach(r=>{const a=r[1].split('/').map(s=>s.trim());items.push(A('irr',r[0
 Object.assign(N,{fx:"Verifică: după did / didn't verbul rămâne la forma de bază; cu they/we/you folosești were; atenție la ortografia lui -ed.",dc:"Ascultă din nou și scrie fiecare cuvânt. Atenție la didn't și la terminația -ed."});
 [["I didn't went to school yesterday.","I didn't go to school yesterday."],["Did he was late?","Was he late?"],["She goed to the cinema.","She went to the cinema."],["We didn't played football.","We didn't play football."],["They was at home last night.","They were at home last night."],["I recieved a letter yesterday.","I received a letter yesterday."],["He studyed all night.","He studied all night."],["Did you saw the film?","Did you see the film?"],["She stoped at the shop.","She stopped at the shop."],["I eated a lot of sweets.","I ate a lot of sweets."],["Where did you went?","Where did you go?"],["We wasn't at the party.","We weren't at the party."],["He didn't wrote the letter.","He didn't write the letter."],["Who did broke the window?","Who broke the window?"],["She cryed at the end of the film.","She cried at the end of the film."]].forEach(x=>items.push(A('fix',x[0],x[1],'fx')));
 ["I went to work by bus yesterday.","We didn't play football last Saturday.","Did they go to the mall?","The boys weren't here five minutes ago.","She studied English last night.","My friends didn't tell me about the concert.","Where did you go on holiday?","He wrote a long letter to his cousin.","Harry was late for school.","They stopped at the red light."].forEach(x=>items.push(A('dict','(ascultă)',x,'dc')));
-const IDX={};items.forEach(i=>IDX[i.c+'|'+i.p]=i);
+// cheia unui exercițiu în repetiția spațiată; dictările au toate enunțul „(ascultă)”, deci se deosebesc după propoziție
+const KEY=q=>q.c+'|'+(q.c==='dict'?q.a[0]:q.p);
+const IDX={};items.forEach(i=>IDX[KEY(i)]=i);
 const sample=(c,n)=>shuf(items.filter(i=>i.c===c)).slice(0,n);
 const CK=a=>{const s=Object.keys(CATS).filter(k=>a.has(k));return s};
 /* ===== efecte, profil, mascotă ===== */
@@ -394,7 +396,7 @@ const pastSay=r=>r[0]==='read'?'red':r[1].split(/[\/ (]/)[0];
 function sayText(q){return q.c==='be'||q.c==='form'?q.p.replace(/\s*\(.*?\)\s*/g,' ').replace('___',q.a[0]).replace(/\s+/g,' ').trim():q.a[0]}
 const dictUI=q=>SYN?'<p class="q"><button class="pri" type="button" id="dl">Ascultă</button> <button type="button" id="dls">Mai rar</button></p>':`<p class="q">Browserul nu poate citi cu voce. Propoziția: <i>${esc(q.a[0])}</i></p>`;
 function wireDict(q){if(!SYN)return;$('#dl').onclick=()=>say(q.a[0],.9);$('#dls').onclick=()=>say(q.a[0],.55);setTimeout(()=>say(q.a[0],.9),350)}
-function srs(q,ok){const k=q.c+'|'+q.p,e=ST[k]||(ST[k]={b:0,d:0,w:0,n:0}),n=Date.now();P.sec+=lastT&&n-lastT<6e4?(n-lastT)/1e3:10;lastT=n;e.n++;
+function srs(q,ok){const k=KEY(q),e=ST[k]||(ST[k]={b:0,d:0,w:0,n:0}),n=Date.now();P.sec+=lastT&&n-lastT<6e4?(n-lastT)/1e3:10;lastT=n;e.n++;
   if(ok){e.b=Math.min(e.b+1,5);e.d=today()+[0,1,2,4,7,14][e.b]}else{e.b=0;e.w++;e.d=today()}
   const c=P.cs[q.c]||(P.cs[q.c]={n:0,k:0});c.n++;if(ok)c.k++;save()}
 const dueList=()=>Object.keys(ST).filter(k=>ST[k].w>0&&ST[k].b<4&&ST[k].d<=today()&&IDX[k]);
