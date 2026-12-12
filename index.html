@@ -290,6 +290,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
+<script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=2"></script>
 <script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=4"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -327,8 +328,16 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const PL=ld('players',['Elev']);let cur=ld('cur',PL[0]);if(!PL.includes(cur))PL.push(cur);
 const PD=()=>({xp:0,ok:0,verbs:0,game:0,tbest:0,last:'',ds:0,badges:[],cs:{},sec:0,daily:{d:'',done:false,sc:0},dl:'',dstreak:0,bossDone:0,stories:0});
-let P,ST,FR=ld('friends',{}),lastT=0;
-function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{})}loadP();
+let P,ST,R,FR=ld('friends',{}),lastT=0;
+/* XP, niveluri, insigne și zile la rând: motorul comun (shared/recompense.v1.js), starea în 'xp_'+elev.
+   La prima deschidere după trecerea pe motor, progresul din prof_ se copiază o dată în formatul comun. */
+const zPad=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):''};
+const zDk=s=>s?s.split('-').map(Number).join('-'):'';
+function dinP(p){const r=Recompense.nou();r.xp=p.xp|0;r.ok=p.ok|0;(p.badges||[]).forEach(k=>r.insigne[k]='înainte');r.zile={ultima:zPad(p.last),serie:p.ds|0,max:p.ds|0};return r}
+// oglinda în P: profilul, clasamentul, raportul și codul pentru prieteni citesc mai departe din P
+function oglinda(){P.xp=R.xp;P.ok=R.ok;P.badges=Object.keys(R.insigne);P.ds=R.zile.serie;P.last=zDk(R.zile.ultima)}
+function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{});
+  const n=Recompense.nou();R=Object.assign(n,ld('xp_'+cur,null)||dinP(P));R.zile=Object.assign(Recompense.nou().zile,R.zile);R.run=0}loadP();
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const LV=[[0,'Începător'],[100,'Explorator'],[250,'Detectiv de verbe'],[450,'Scriitor de propoziții'],[700,'Expert Past Simple'],[1000,'Maestru'],[1400,'Legendă']];
 const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Alpinist','Ai ajuns pe vârful unei provocări de nivel']};
@@ -338,18 +347,23 @@ const BOTDEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="
 document.body.insertAdjacentHTML('afterbegin',BOTDEFS+'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="stG" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6a8"/><stop offset=".45" stop-color="#ffd21f"/><stop offset="1" stop-color="#e08a00"/></radialGradient><radialGradient id="stL" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#e4e6f2"/><stop offset="1" stop-color="#a9aec6"/></radialGradient></defs></svg>');
 const ROBOT=c=>`<svg class="${c}" viewBox="0 0 64 72" aria-hidden="true"><ellipse cx="32" cy="68" rx="17" ry="3.2" fill="#173e70" opacity=".25"/><line x1="32" y1="6" x2="32" y2="15" stroke="#2f6fb8" stroke-width="3" stroke-linecap="round"/><circle class="tip" cx="32" cy="6" r="4.2" fill="url(#botTip)"/><rect x="8" y="26" width="5" height="14" rx="2.5" fill="#173e70"/><rect x="51" y="26" width="5" height="14" rx="2.5" fill="#173e70"/><rect x="10" y="14" width="44" height="40" rx="15" fill="url(#botBody)"/><rect x="15" y="21" width="34" height="25" rx="10" fill="url(#botFace)"/><ellipse cx="25" cy="18.5" rx="11" ry="3" fill="url(#botShine)"/><g class="ey"><ellipse cx="25" cy="32" rx="3.4" ry="4.2" fill="#173e70"/><circle cx="26.2" cy="30.6" r="1.2" fill="#fff"/><ellipse cx="39" cy="32" rx="3.4" ry="4.2" fill="#173e70"/><circle cx="40.2" cy="30.6" r="1.2" fill="#fff"/></g><circle cx="20" cy="38" r="2.3" fill="#f7a1a1" opacity=".7"/><circle cx="44" cy="38" r="2.3" fill="#f7a1a1" opacity=".7"/><path class="mo m-i" d="M27 39.5q5 3.5 10 0"/><path class="mo m-h" d="M26 38.5q6 6 12 0z"/><path class="mo m-s" d="M27 41.5q5-3 10 0"/><rect x="22" y="55" width="20" height="8" rx="4" fill="url(#botBody)"/></svg>`;
 const MAS=ROBOT('bot mas');
-const lvl=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
+const lvl=x=>Recompense.nivel(x,LV).i;
+// nivelurile și insignele engleza, date motorului comun (fără insignele comune ale celorlalte aplicații)
+const AUTO={first:st=>st.ok>=1,s5:st=>st.run>=5,d3:st=>st.zile.serie>=3};
+const RCO={niveluri:LV,comune:false,insigne:Object.keys(BD).map(id=>({id,nume:BD[id][0],desc:BD[id][1],cand:AUTO[id]}))};
 let run=0,gain=0;
-const save=()=>{sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
+const save=()=>{oglinda();sv('xp_'+cur,R);sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
   $('#plv').textContent=LV[i][1];$('#pxp').textContent=b?P.xp+' / '+b+' XP':P.xp+' XP';$('#pds').textContent=P.ds>1?P.ds+' zile la rând':'';
   $('#pbar').style.width=(b?(P.xp-a)/(b-a)*100:100)+'%';
   $('#bdg').innerHTML=[...P.badges.filter(k=>BD[k]),...Object.keys(BD).filter(k=>!P.badges.includes(k))].map(k=>{const h=P.badges.includes(k);return `<button class="bg ${h?'':'lk'}${k===nb?' new':''}" data-k="${k}" aria-label="${BD[k][0]}: ${BD[k][1]}${h?'':' (blocată)'}" title="${BD[k][0]}">${STAR}</button>`}).join('')}
-function addXP(n){const o=lvl(P.xp);P.xp+=n;gain=n;if(lvl(P.xp)>o)toast('Nivel nou: '+LV[lvl(P.xp)][1]+'!');save();drawProf()}
-function badge(k){if(P.badges.includes(k))return;P.badges.push(k);save();toast('Insignă nouă: '+BD[k][0]);drawProf(k)}
+// ce a dat motorul: nivel nou și insigne noi, anunțate ca înainte
+function castig(r){if(r.nivelNou!=null)toast('Nivel nou: '+LV[r.nivelNou][1]+'!');r.insigne.forEach(k=>toast('Insignă nouă: '+BD[k][0]));save();drawProf(r.insigne[r.insigne.length-1]);return r}
+function addXP(n){gain=n;castig(Recompense.aplica(R,{tip:'xp',n},RCO))}
+function badge(k){if(R.insigne[k])return;castig(Recompense.aplica(R,{tip:'insigna',id:k},RCO))}
 $('#bdg').onclick=e=>{const b=e.target.closest('.bg');if(b)toast(BD[b.dataset.k][0]+': '+BD[b.dataset.k][1])};
-function initDay(){const t=dk(new Date());if(P.last!==t){P.ds=P.last===dk(new Date(Date.now()-864e5))?P.ds+1:1;P.last=t;save()}}
+function initDay(){castig(Recompense.aplica(R,{tip:'zi'},RCO))}
 initDay();drawProf();if(P.ds>=3)badge('d3');
 const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';cv.setAttribute('aria-hidden','true');document.body.append(cv);
 function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x0=r.left+r.width/2,y0=r.top+r.height/2;cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),cols=['#ffe94d','#2434c9','#3d9a45','#f48fb1','#ff8a00'];
@@ -420,7 +434,8 @@ function drawHome(){const n=dueList().length,dn=P.daily.d===dk(new Date())&&P.da
   $('#h-r').onclick=()=>{const l=shuf(dueList()).slice(0,12).map(k=>IDX[k]);if(l.length){startQuiz(l,'prac',$('#quiz'));$('#quiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
   $('#h-s').onclick=startStory;const b=$('#h-b');if(b)b.onclick=startBoss}
 
-function reward(ok,mode){if(ok){run++;P.ok++;addXP((mode==='test'?15:10)+Math.min(run-1,5)*2);badge('first');if(run>=5)badge('s5')}else{run=0;gain=0}}
+// 10 XP pe răspuns corect (15 la test) + bonus pentru corecte la rând; „Primul pas” și „Serie de 5” le dă motorul
+function reward(ok,mode){const r=Recompense.aplica(R,{tip:'raspuns',ok,mod:mode==='test'?'test':'exersare'},RCO);run=R.run;gain=r.xp;castig(r)}
 
 let S=null,sel=new Set(Object.keys(CATS));
 
