@@ -290,7 +290,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 </div></main>
 
 <div id="toasts" aria-live="polite"></div>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=2"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -625,14 +625,8 @@ function buildKB(){KB=[];
   $$('#p-harti .card').forEach(card=>{const h2=card.querySelector('h2');if(!h2)return;const t2=h2.textContent.trim();
     add('harti',t2,clean(card,'h2'),card,0);
     card.querySelectorAll('.bx').forEach(bx=>{const h3=bx.querySelector('h3');if(!h3)return;add('harti',t2+' › '+clean(h3),clean(bx,'h3'),bx,1)})})}
-function search(n){
-  const toks=n.split(' ').filter(w=>w.length>1&&!STOPW.has(w)).map(stem);if(!toks.length)return[];
-  const at=(t,k)=>(' '+t).includes(' '+k);let hits=[];
-  const pass=rel=>KB.forEach((x,idx)=>{let m=0,sc=0;toks.forEach(k=>{const a=at(x.nt,k),b=at(x.nx,k);if(a||b)m++;sc+=(a?4:0)+(b?1:0)});
-    if(rel?!toks.some(k=>at(x.nt,k)):m<(toks.length<=2?toks.length:Math.ceil(toks.length*2/3))||!sc)return;
-    if(m===toks.length)sc+=3;if(x.sub)sc+=1;hits.push({...x,sc,idx})});
-  pass(false);if(!hits.length&&toks.length>1)pass(true);
-  return hits.sort((a,b)=>b.sc-a.sc||a.idx-b.idx)}
+// căutarea comună (shared/robotel.v2.js); bonus pentru subsecțiuni (h3 / casete)
+function search(n){return Robotel.cauta(KB,n,{norm:an,stem,stop:STOPW,minLen:1,campuri:{t:'nt',x:'nx',l:'-'},bonus:x=>x.sub?1:0}).hits}
 const FAQ=[
  {k:/cum (invat|folosesc|merge|se foloseste|ma folosesc)|ce pot face|ce stii|ajutor|aplicati/,q:'Cum învăț cu aplicația?',a:'Citești Regulile și Hărțile, înveți Verbele neregulate, apoi exersezi. Fiecare răspuns corect îți dă XP. Aplicația repetă mai des ce greșești. Când te simți gata, încearcă Testul.',go:['exersare','Mergi la Exersează']},
  {k:/\bxp\b|puncte|nivel|insign|badge|provocar|munte|serie|streak/,q:'Cum câștig XP și urc de nivel?',a:'Fiecare răspuns corect îți dă XP. Cu XP urci de nivel și deschizi insigne. În Exersează găsești Provocarea de nivel și provocarea zilei.',go:['profil','Vezi profilul']},
