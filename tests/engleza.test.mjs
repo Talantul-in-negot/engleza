@@ -1,5 +1,5 @@
 // Teste pentru engleza (Past Simple): date, verificarea răspunsurilor și progresul (XP, niveluri, insigne).
-// Rulare: node --test tests/   (cere ca depozitul `shared` să fie alături și `npm install` făcut în el)
+// Rulare: node --test tests/engleza.test.mjs   (cere ca depozitul `shared` să fie alături și `npm install` făcut în el)
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -55,7 +55,7 @@ test('exersare cu toate răspunsurile corecte: rundă terminată, XP și insigne
   const t = p.w.__t;
   p.d.querySelector('#go').click();
   const total = t.S.q.length;
-  assert.ok(total >= 50);
+  assert.equal(total, 20);
   rezolva(p, q => q.a[0]);
   assert.match(ecran(p), /Rundă terminată/);
   assert.match(ecran(p), new RegExp(`${total} / ${total}`));
@@ -158,4 +158,65 @@ test('dictări: greșeala la una se ține minte separat și revine la exersarea 
   const chei = Object.keys(JSON.parse(p.w.localStorage.getItem('st_Elev')));
   assert.deepEqual(chei, [t.KEY(dict[3])]);
   assert.equal(t.IDX[chei[0]], dict[3], 'cheia duce la propoziția greșită');
+});
+
+test('răspunsuri bune scrise altfel: was/were, fără virgulă, cu „you”', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  const incearca = (prefix, v) => {
+    const q = t.items.find(i => i.p.startsWith(prefix));
+    p.d.querySelector('#go').click();
+    t.S.q.splice(0, t.S.q.length, q);
+    p.w.eval('drawQ()');
+    scrie(p.w, t.S.root.querySelector('#ans'), v);
+    return t.S.res.at(-1).ok;
+  };
+  p.d.querySelector('#go').click();
+  assert.ok(incearca('be → ?', 'was/were'));
+  assert.ok(incearca('burn → ?', 'burned, burnt'));
+  assert.ok(!incearca('be → ?', 'was/are'));
+  assert.ok(incearca('Did you play tennis? (da)', 'yes I did'));
+  assert.ok(incearca('I went to work', 'How did you go to work?'));
+});
+
+test('exersare: scorul numără prima încercare și arată greșelile', () => {
+  const p = deschidePagina({});
+  const t = p.w.__t;
+  p.d.querySelector('#go').click();
+  const vazute = new Set();
+  rezolva(p, q => vazute.has(q) ? q.a[0] : (vazute.add(q), 'nimic'));
+  assert.match(ecran(p), /0 \/ 20/);
+  assert.match(ecran(p), /Ce ai greșit/);
+  assert.ok(t.S.root.querySelector('#rm'));
+  assert.equal(t.S.q.length, 40, 'fiecare întrebare greșită revine o singură dată');
+});
+
+test('statistici: testul se înregistrează', () => {
+  const p = deschidePagina({});
+  p.w.__t.newTest();
+  rezolva(p, q => q.a[0]);
+  assert.equal(JSON.parse(p.w.localStorage.getItem('stat:engleza')).n, 20);
+});
+
+test('cel mai bun scor la test e al fiecărui jucător', () => {
+  const p = deschidePagina({ players: ['Ana', 'Ben'], cur: 'Ana', best: 95 });
+  assert.match(p.d.querySelector('#testbox').textContent, /95%/);
+  const sel = p.d.querySelector('#pls');
+  sel.innerHTML = '<option selected>Ben</option>';
+  sel.onchange({ target: { value: 'Ben' } });
+  assert.doesNotMatch(p.d.querySelector('#testbox').textContent, /95%/);
+});
+
+test('fără motorul de recompense pagina tot merge', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const f = path.join(os.tmpdir(), 'engleza-fara-recompense.html');
+  fs.writeFileSync(f, fs.readFileSync(HTML, 'utf8').replace(/<script src="[^"]*recompense[^"]*"><\/script>/, ''));
+  const p = deschide(f, { ganci: GANCA, stocare: { xp_Elev: { xp: 300 } } });
+  after(() => { p.w.close(); fs.rmSync(f, { force: true }); });
+  assert.deepEqual(p.erori, []);
+  p.d.querySelector('#go').click();
+  rezolva(p, q => q.a[0]);
+  assert.match(ecran(p), /20 \/ 20/);
+  assert.equal(JSON.parse(p.w.localStorage.getItem('xp_Elev')).xp, 300);
 });
