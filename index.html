@@ -292,7 +292,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 <div id="toasts" aria-live="polite"></div>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
 <script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=13"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=21"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=22"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -735,16 +735,21 @@ const btn=E('button');btn.id='askbtn';btn.type='button';btn.title='Întreabă-m�
 function chips(){const h=location.hash.slice(1),l=['Când folosim Past Simple?','Cum fac negativul?','Care e trecutul lui go?','Cum se scrie verbul cu -ed?','Cum învăț cu aplicația?','Cum câștig XP?'];
   if(h==='harti')l.unshift('Cum fac întrebarea cu did?');if(h==='verbe')l.unshift('Care e trecutul lui buy?');
   return l.slice(0,6)}
+// noțiunea din reguli → categoria de exerciții, pentru „dă-mi un exercițiu” și „dă-mi un exemplu”
+const SETURI=[[/raspuns\w* scurt/,'sa'],[/\bwh\b/,'wh'],[/negativ/,'neg'],[/intreb|interogativ|\bdid\b/,'q'],[/\bwas\b|\bwere\b|to be/,'be'],[/neregulat/,'irr'],[/scriere|regulat|\bed\b/,'form'],[/past simple/,'trans']];
 function answer(q){
   if(!KB)buildKB();
   const n=an(q),vc=verbCard(n);
   // scheletul răspunsului (întrebări frecvente → rezultat → „Vezi și” → „nu am găsit”) vine din motorul comun
-  return Robotel.compune({q,n,pre:[vc],faq:vc?[]:FAQ,hits:vc?[]:search(n),nVezi:2,
+  const r=Robotel.compune({q,n,tema:x=>{const nume=x.term.split(' › ').pop(),s=SETURI.find(y=>y[0].test(an(nume)))||SETURI.find(y=>y[0].test(x.nt));return{nume,text:'',set:s?CATS[s[1]][0]:nume}},pre:[vc],faq:vc?[]:FAQ,hits:vc?[]:search(n),nVezi:2,
     same:(a,b)=>a.el.contains(b.el)||b.el.contains(a.el),
     carduri:{faq:faqCard,hit:noteCard,
       eticheta:(txt,fel)=>fel==='vezi'?E('p','akind',txt):E('p','',txt),
       nimic:()=>{const d=E('div','acard');d.append(E('b','','Nu am găsit un răspuns.'),E('p','','Încearcă un singur termen din aplicație, de exemplu „negativ”, „did”, „was”, „yesterday” sau „trecutul lui go”.'));return d}},
-    cand:()=>KB.map(x=>({label:x.term.split(' › ').pop(),n:x.nt}))})}
+    cand:()=>KB.map(x=>({label:x.term.split(' › ').pop(),n:x.nt}))});
+  if(vc)r.tema={nume:'Verbe neregulate',text:'',set:CATS.irr[0]};
+  return r}
+const laCategorie=c=>{sel=new Set([c]);drawChips();go('exersare');newPractice()};
 if(window.Robotel){
   document.body.append(btn);
   window.Statistici&&Statistici.start({app:'engleza',eticheta:'Engleză',player:false});
@@ -755,7 +760,8 @@ if(window.Robotel){
     priveste:{nou:'svg.mas',tinta:()=>document.querySelector('.qc .q')||document.querySelector('.qc h2')},
     sugestii:chips,
     indicii:true,pot:'îți explic o regulă și te duc la locul ei',
-    exerseaza:n=>{const c=Object.keys(CATS).find(k=>CATS[k][0]===n);return c?()=>{sel=new Set([c]);drawChips();go('exersare');newPractice()}:null},
+    exerseaza:n=>{const c=Object.keys(CATS).find(k=>CATS[k][0]===n);return c?()=>laCategorie(c):null},
+    exersari:()=>Object.keys(CATS).map(c=>({nume:CATS[c][0],mergi:()=>laCategorie(c),intrebari:()=>shuf(items.filter(i=>i.c===c)).map(i=>({type:'fill',q:i.p,answers:i.a,why:N[i.n]}))})),
     pasi:()=>[{rang:4,text:'Fă o rundă scurtă de exersare.',buton:'Exersează',mergi:()=>go('exersare')}],
     intrebare:q=>E('div','aq',q),
     raspunde:answer,
