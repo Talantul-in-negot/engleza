@@ -291,8 +291,8 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 
 <div id="toasts" aria-live="polite"></div>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=11"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=19"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=12"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=20"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -333,9 +333,18 @@ const CK=a=>{const s=Object.keys(CATS).filter(k=>a.has(k));return s};
 if(!window.Recompense)window.Recompense={NIVELURI_APP:{engleza:[[0,'Începător']]},nou:()=>({xp:0,ok:0,run:0,insigne:{},zile:{ultima:'',serie:0,max:0}}),nivel:()=>({i:0}),aplica:()=>({xp:0,nivelNou:null,insigne:[]})};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const PL=ld('players',['Elev']);let cur=ld('cur',PL[0]);if(!PL.includes(cur))PL.push(cur);
+/* ce vine din stocare (și dintr-un fișier de progres primit de la altcineva) ajunge în pagină: fiecare câmp își păstrează felul lui */
+const nr=x=>typeof x==='number'&&isFinite(x)?x:0,ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},txt=(x,d)=>typeof x==='string'?x:d;
+const ldPL=()=>{const l=ld('players',null),b=Array.isArray(l)?l.filter(n=>typeof n==='string'&&n):[];return b.length?b:['Elev']};
+const ldFR=()=>Object.fromEntries(Object.entries(ob(ld('friends',{}))).map(([n,f])=>[n,{x:nr(ob(f).x),b:nr(ob(f).b),d:txt(ob(f).d,'')}]));
+const PL=ldPL();let cur=txt(ld('cur',PL[0]),PL[0]);if(!PL.includes(cur))PL.push(cur);
 const PD=()=>({xp:0,ok:0,verbs:0,game:0,tbest:0,last:'',ds:0,badges:[],cs:{},sec:0,daily:{d:'',done:false,sc:0},dl:'',dstreak:0,bossDone:0,stories:0});
-let P,ST,R,FR=ld('friends',{}),lastT=0;
+let P,ST,R,FR=ldFR(),lastT=0;
+function curatP(o){const p=PD();o=ob(o);for(const k in p)if(typeof p[k]==='number')p[k]=nr(o[k]);else if(typeof p[k]==='string')p[k]=txt(o[k],'');
+  p.badges=Array.isArray(o.badges)?o.badges.filter(k=>typeof k==='string'):[];
+  for(const c in ob(o.cs))if(CATS[c]&&nr(ob(o.cs[c]).n)>0)p.cs[c]={n:nr(o.cs[c].n),k:nr(o.cs[c].k)};
+  const d=ob(o.daily);p.daily={d:txt(d.d,''),done:!!d.done,sc:nr(d.sc)};return p}
+function curatST(o){const s={};for(const k in ob(o)){const e=ob(o[k]);s[k]={b:nr(e.b),d:nr(e.d),w:nr(e.w),n:nr(e.n)}}return s}
 /* XP, niveluri, insigne și zile la rând: motorul comun (shared/recompense.v1.js), starea în 'xp_'+elev.
    La prima deschidere după trecerea pe motor, progresul din prof_ se copiază o dată în formatul comun. */
 const zPad=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):''};
@@ -343,8 +352,14 @@ const zDk=s=>s?s.split('-').map(Number).join('-'):'';
 function dinP(p){const r=Recompense.nou();r.xp=p.xp|0;r.ok=p.ok|0;(p.badges||[]).forEach(k=>r.insigne[k]='înainte');r.zile={ultima:zPad(p.last),serie:p.ds|0,max:p.ds|0};return r}
 // oglinda în P: profilul, clasamentul, raportul și codul pentru prieteni citesc mai departe din P
 function oglinda(){P.xp=R.xp;P.ok=R.ok;P.badges=Object.keys(R.insigne);P.ds=R.zile.serie;P.last=zDk(R.zile.ultima)}
-function loadP(){P=Object.assign(PD(),ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=ld('st_'+cur,{});
-  const n=Recompense.nou();R=Object.assign(n,ld('xp_'+cur,null)||dinP(P));R.zile=Object.assign(Recompense.nou().zile,R.zile);R.run=0}loadP();
+function loadP(){P=curatP(ld('prof_'+cur,cur===PL[0]?ld('prof',{}):{}));ST=curatST(ld('st_'+cur,{}));
+  const x=ld('xp_'+cur,null);R=Recompense.curata?Recompense.curata(x||dinP(P)):Object.assign(Recompense.nou(),ob(x||dinP(P)));
+  R.xp=nr(R.xp);R.ok=nr(R.ok);R.zile=Object.assign(Recompense.nou().zile,ob(R.zile));R.zile.ultima=txt(R.zile.ultima,'');R.zile.serie=nr(R.zile.serie);R.run=0;BR=brut()}
+/* Două file deschise: dacă cealaltă a salvat ceva, starea se recitește înainte de orice schimbare, altfel s-ar șterge una pe alta.
+   BR = textul din stocare de care știe fila aceasta */
+let BR;const brut=()=>['players','xp_'+cur,'prof_'+cur,'st_'+cur].map(k=>{try{return localStorage.getItem(k)}catch(e){return null}}).join('\n');
+function sincron(){if(brut()===BR)return false;const r=R.run;ldPL().forEach(n=>PL.includes(n)||PL.push(n));loadP();R.run=r;return true}
+loadP();
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const LV=Recompense.NIVELURI_APP.engleza; // pragurile stau în shared/recompense.v1.js
 const BD={first:['Primul pas','Primul răspuns corect'],s5:['Serie de 5','5 răspunsuri corecte la rând'],v20:['Colecționar de verbe','20 de verbe marcate „Știu” la cartonașe'],t10:['Fulger','10 verbe corecte în 60 de secunde'],t90:['Test de nota 10','Un test cu peste 90%'],d3:['3 zile la rând','Ai exersat 3 zile la rând'],g5:['Constructor','5 propoziții construite corect la joc'],story:['Povestitor','O poveste completată corect (cel puțin 80%)'],daily7:['Săptămâna perfectă','Provocarea zilei, 7 zile la rând'],boss:['Alpinist','Ai ajuns pe vârful unei provocări de nivel']};
@@ -359,7 +374,7 @@ const lvl=x=>Recompense.nivel(x,LV).i;
 const AUTO={first:st=>st.ok>=1,s5:st=>st.run>=5,d3:st=>st.zile.serie>=3};
 const RCO={niveluri:LV,comune:false,insigne:Object.keys(BD).map(id=>({id,nume:BD[id][0],desc:BD[id][1],cand:AUTO[id]}))};
 let run=0,gain=0;
-const save=()=>{oglinda();sv('xp_'+cur,R);sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur)};
+const save=()=>{oglinda();sv('xp_'+cur,R);sv('prof_'+cur,P);sv('st_'+cur,ST);sv('players',PL);sv('cur',cur);BR=brut()};
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
 function drawProf(nb){const i=lvl(P.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:null;
   $('#plv').textContent=LV[i][1];$('#pxp').textContent=b?P.xp+' / '+b+' XP':P.xp+' XP';$('#pds').textContent=P.ds>1?P.ds+' zile la rând':'';
@@ -372,6 +387,8 @@ function badge(k){if(R.insigne[k])return;castig(Recompense.aplica(R,{tip:'insign
 $('#bdg').onclick=e=>{const b=e.target.closest('.bg');if(b)toast(BD[b.dataset.k][0]+': '+BD[b.dataset.k][1])};
 function initDay(){castig(Recompense.aplica(R,{tip:'zi'},RCO))}
 initDay();drawProf();if(P.ds>=3)badge('d3');
+['click','keydown','change'].forEach(t=>addEventListener(t,sincron,true)); // înaintea oricărei acțiuni a elevului
+{const reia=()=>{if(sincron()){drawProf();drawHome()}};addEventListener('storage',reia);document.addEventListener('visibilitychange',reia)}
 const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';cv.setAttribute('aria-hidden','true');document.body.append(cv);
 function confetti(el,n=36){if(RM)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},x0=r.left+r.width/2,y0=r.top+r.height/2;cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d'),cols=['#ffe94d','#2434c9','#3d9a45','#f48fb1','#ff8a00'];
   const ps=Array.from({length:n},()=>({x:x0,y:y0,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,s:5+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
@@ -511,7 +528,7 @@ const chips=$('#chips');
 const drawChips=()=>{chips.innerHTML=Object.keys(CATS).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${sel.has(c)}">${CATS[c][0]}</button>`).join('')+`<button class="chip" data-c="*" aria-pressed="false">Toate</button>`;$('#go').disabled=!sel.size};
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(c==='*')sel=new Set(Object.keys(CATS));else sel.has(c)?sel.delete(c):sel.add(c);drawChips()};
 $('#go').onclick=newPractice;drawChips();
-const bestT=()=>ld('best_'+cur,cur===PL[0]?ld('best',0):0);
+const bestT=()=>nr(ld('best_'+cur,cur===PL[0]?ld('best',0):0));
 function drawTestbox(){$('#testbox').innerHTML=`<h2>Test de probă</h2><p>20 de întrebări în stilul testului din clasă: was/were, forma verbului, verbe neregulate, trecut, negativ, întrebări. Primești rezultatul la final, fără indicii pe parcurs.</p>${bestT()?`<p class="ex">Cel mai bun scor: ${bestT()}%</p>`:''}<div class="row"><button class="pri" id="tgo">Începe testul</button></div>`;
 $('#tgo').onclick=newTest}
 drawTestbox();
@@ -583,7 +600,7 @@ function startTimer(){let ac=null;try{ac=new(window.AudioContext||window.webkitA
   $('#tin').disabled=false;$('#tscore').textContent='Corecte: 0';$('#tleft').textContent='60 s';$('#tbar').style.width='100%';nextT();$('#tin').focus();
   T.iv=setInterval(()=>{T.t--;$('#tbar').style.width=T.t/6+'%';$('#tleft').textContent=Math.ceil(T.t/10)+' s';if(T.t<=0)endTimer()},100)}
 function bell(ac){if(!ac)return;try{[880,1175,1568].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.start(t);o.stop(t+.5)})}catch(e){}}
-function endTimer(){clearInterval(T.iv);T.done=true;$('#tin').disabled=true;bell(T.ac);const n=T.ok;addXP(n*3);if(n>P.tbest){P.tbest=n;save()}if(n>=10)badge('t10');tb();if(n>=10)confetti($('#tq'),50);
+function endTimer(){sincron();clearInterval(T.iv);T.done=true;$('#tin').disabled=true;bell(T.ac);const n=T.ok;addXP(n*3);if(n>P.tbest){P.tbest=n;save()}if(n>=10)badge('t10');tb();if(n>=10)confetti($('#tq'),50);
   $('#tres').innerHTML=`<div class="fb ok" style="margin-top:12px"><b>Timp! ${n} verbe corecte din ${T.tot}.</b><small>+${n*3} XP</small></div><div class="row"><button class="pri" id="tag2">Încă o dată</button><button id="tbk">Înapoi</button></div>`;
   $('#tag2').onclick=startTimer;$('#tbk').onclick=stopTimer}
 $('#tmgo').onclick=startTimer;
@@ -612,7 +629,7 @@ function repText(){const d=repData(),L=[`Raport Past Simple: ${cur}`,`Nivel: ${L
 function renderProfil(){
   if(SYN)drawVoices();
   $('#pls').innerHTML=PL.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
-  const rows=[...PL.map(n=>{const o=n===cur?P:ld('prof_'+n,{});return{n,x:o.xp||0,b:(o.badges||[]).length,src:n===cur?'activ':'',f:0}}),...Object.keys(FR).map(n=>({n,x:FR[n].x,b:FR[n].b,src:'cod, '+FR[n].d,f:1}))].sort((a,b)=>b.x-a.x);
+  const rows=[...PL.map(n=>{const o=n===cur?P:curatP(ld('prof_'+n,{}));return{n,x:o.xp||0,b:(o.badges||[]).length,src:n===cur?'activ':'',f:0}}),...Object.keys(FR).map(n=>({n,x:FR[n].x,b:FR[n].b,src:'cod, '+FR[n].d,f:1}))].sort((a,b)=>b.x-a.x);
   $('#lb').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n===cur&&!r.f?'<b>'+esc(r.n)+'</b>':esc(r.n)}${r.src?` <small class="ex">${esc(r.src)}</small>`:''}${r.f?` <button class="chip" data-f="${esc(r.n)}" aria-label="Șterge ${esc(r.n)}" style="min-height:28px;padding:0 8px">×</button>`:''}</td><td>${LV[lvl(r.x)][1]}</td><td>${r.x}</td><td>${r.b}</td></tr>`).join('');
   $('#mycode').value=enc({n:cur,x:P.xp,b:P.badges.length});
   const d=repData();$('#rep').innerHTML=d.tn?`<p><b>${esc(cur)}</b>: nivel ${LV[lvl(P.xp)][1]}, ${P.xp} XP, ${d.tn} întrebări, <b>${Math.round(d.tk/d.tn*100)}%</b> corect, aprox. ${Math.max(1,Math.round(P.sec/60))} min, ${P.ds} zile la rând.</p>${d.cs.map(x=>`<div class="m"><span>${CATS[x[0]][0]}</span><span class="t"><i style="width:${x[1].k/x[1].n*100}%"></i></span><b>${x[1].k}/${x[1].n}</b></div>`).join('')}${d.weak.length?`<h3>De exersat</h3><p>${d.weak.map(x=>CATS[x[0]][0]).join(', ')}</p>`:''}${d.miss.length?`<h3>Cel mai des greșite</h3>${d.miss.map(x=>`<div class="miss"><p>${fmt(IDX[x[0]].p)}</p><p class="ok">${esc(IDX[x[0]].a[0])} <small class="ex">(${x[1].w}×)</small></p></div>`).join('')}`:''}`:'<p>Încă nu ai răspuns la întrebări. Raportul apare după primele exerciții.</p>'}

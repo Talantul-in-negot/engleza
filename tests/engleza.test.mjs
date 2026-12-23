@@ -220,3 +220,32 @@ test('fără motorul de recompense pagina tot merge', async () => {
   assert.match(ecran(p), /20 \/ 20/);
   assert.equal(JSON.parse(p.w.localStorage.getItem('xp_Elev')).xp, 300);
 });
+
+test('date meșterite în stocare (fișier de progres străin): nimic nu ajunge HTML în pagină', async () => {
+  const rau = '<img src=x onerror="window.SPART=1">';
+  const p = deschidePagina({ players: ['Elev', 'Ana', 5], cur: 'Elev', best_Elev: rau, prof_Ana: { xp: rau, badges: { length: rau } }, friends: { Ion: { x: rau, b: rau, d: rau } },
+    prof_Elev: { ds: rau, sec: rau, dstreak: rau, daily: { d: rau, done: true, sc: rau }, cs: { be: { n: rau, k: rau }, [rau]: { n: 1, k: 1 } } }, xp_Elev: { xp: rau, zile: { ultima: 5, serie: rau } }, st_Elev: { x: { w: rau } } });
+  p.w.location.hash = '#profil'; await new Promise(r => setTimeout(r, 60));
+  assert.equal(p.d.querySelectorAll('img').length, 0); assert.deepEqual(p.erori, []);
+  assert.match(p.d.querySelector('#lb').textContent, /Ana/); // clasamentul chiar s-a desenat
+});
+
+test('progresul bun trece neschimbat prin verificare', () => {
+  const st = { 'be|x': { b: 2, d: 5, w: 1, n: 3 } };
+  const p = deschidePagina({ players: ['Elev'], cur: 'Elev', st_Elev: st, prof_Elev: { xp: 40, verbs: 7, game: 2, tbest: 9, sec: 61.5, dl: '2026-1-2', dstreak: 3, bossDone: 1, stories: 4, badges: ['first'], cs: { be: { n: 4, k: 3 } }, daily: { d: '2026-1-2', done: true, sc: 4 } }, xp_Elev: { xp: 40, ok: 4, insigne: { first: 'x' }, zile: { ultima: '2026-01-02', serie: 1, max: 6 } } });
+  const { P, R } = p.w.__t, ia = k => JSON.parse(p.w.localStorage.getItem(k));
+  assert.deepEqual([P.verbs, P.game, P.tbest, P.sec, P.dl, P.dstreak, P.bossDone, P.stories, P.cs.be.n, P.daily.sc], [7, 2, 9, 61.5, '2026-1-2', 3, 1, 4, 4, 4]);
+  assert.equal(R.xp, 40); assert.equal(R.zile.max, 6); assert.ok(R.insigne.first); assert.deepEqual(ia('st_Elev'), st);
+});
+
+test('două file: punctele din cealaltă filă nu se pierd', () => {
+  const p = deschidePagina({}), t = p.w.__t, ls = p.w.localStorage;
+  t.newPractice(); const q = t.S.q[0]; scrie(p.w, t.S.root.querySelector('#ans'), q.a[0]); assert.ok(t.R.xp > 0);
+  // cealaltă filă: +100 XP, un elev nou și o povestire
+  const x = JSON.parse(ls.getItem('xp_Elev')), pr = JSON.parse(ls.getItem('prof_Elev')); x.xp += 100; pr.xp += 100; pr.stories = 1;
+  ls.setItem('xp_Elev', JSON.stringify(x)); ls.setItem('prof_Elev', JSON.stringify(pr)); ls.setItem('players', '["Elev","Ana"]');
+  t.S.root.querySelector('#cnt').click(); scrie(p.w, t.S.root.querySelector('#ans'), t.S.q[1].a[0]);
+  const dupa = JSON.parse(ls.getItem('xp_Elev'));
+  assert.ok(dupa.xp > x.xp, `${dupa.xp} > ${x.xp}`); assert.equal(dupa.ok, 2);
+  assert.equal(JSON.parse(ls.getItem('prof_Elev')).stories, 1); assert.deepEqual(JSON.parse(ls.getItem('players')), ['Elev', 'Ana']);
+});
