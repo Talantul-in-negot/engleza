@@ -41,6 +41,12 @@ test('datele: fiecare exercițiu are tip, enunț și cel puțin un răspuns', ()
   for (const i of items) assert.equal(IDX[w.__t.KEY(i)], i);
 });
 
+test('explicația: la was/were nu se dă regula cu didn\'t', () => {
+  const { items } = deschidePagina({}).w.__t;
+  assert.equal(items.filter(i => i.n === 'n' && !/didn't/.test(i.a.join())).map(i => i.p + ' → ' + i.a[0]).join('\n'), '');
+  assert.equal(items.find(i => i.p === 'They were at the shops.').n, 'be');
+});
+
 test('verificarea răspunsului: majuscule, apostrof, forme scurte și punctuația finală', () => {
   const { norm } = deschidePagina({}).w.__t;
   assert.equal(norm("They DID NOT go."), norm("they didn't go"));
