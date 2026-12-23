@@ -291,8 +291,8 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 
 <div id="toasts" aria-live="polite"></div>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=12"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=20"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=13"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=21"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -475,6 +475,8 @@ function drawQ(){
   <p style="margin:12px 0 0;color:var(--mut)">${CATS[q.c][1]}</p>${q.c==='dict'?dictUI(q):`<p class="q">${fmt(q.p)}${SPK(sayPrompt(q))}</p>`}
   <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Răspunsul tău" placeholder="Scrie răspunsul…">
   <div class="row"><button class="pri" id="chk">${t?'Următoarea':'Verifică'}</button>${t?'':'<button id="skp">Nu știu</button>'}</div><div id="fb" aria-live="polite"></div></div>`;
+  // robotelul știe la ce lucrează elevul: indiciu la exersare, niciunul la test sau la provocarea de nivel
+  if(window.Robotel&&Robotel.intrebare)Robotel.intrebare({q:q.rb||(q.rb={type:'fill',q:q.p,answer:q.a,indiciu:N[q.n]}),mod:t||S.mode==='boss'?'test':'exersare',nod:r.querySelector('.qc')});
   const inp=r.querySelector('#ans');inp.focus({preventScroll:true});
   r.querySelector('#chk').onclick=()=>act(inp);
   if(!t){const c=r.querySelector('#chk');c.disabled=true;inp.addEventListener('input',()=>{c.disabled=!inp.value.trim()})}
@@ -488,7 +490,7 @@ function act(inp){
   judge(inp.value,false);
 }
 // jurnalul de răspunsuri pentru statistici (shared/statistici.v1.js); dictările au același enunț, deci primesc începutul propoziției
-function jurnal(q,ok,v){window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v})}
+function jurnal(q,ok,v){if(q.rb&&window.Robotel&&Robotel.raspuns)Robotel.raspuns({q:q.rb,ok,mod:S.mode==='test'||S.mode==='boss'?'test':'exersare'});window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v})}
 function record(v,q){const ok=potrivit(q.a,v,q.c==='irr');if(ok)S.ok++;S.res.push({q,v,ok});srs(q,ok);reward(ok,S.mode);jurnal(q,ok,v);return ok}
 function judge(v,skip){
   const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});srs(q,false);reward(false,S.mode);jurnal(q,false,'')}
@@ -752,6 +754,9 @@ if(window.Robotel){
     marime:{mic:72,mare:116,fata:[46,52]},
     priveste:{nou:'svg.mas',tinta:()=>document.querySelector('.qc .q')||document.querySelector('.qc h2')},
     sugestii:chips,
+    indicii:true,pot:'îți explic o regulă și te duc la locul ei',
+    exerseaza:n=>{const c=Object.keys(CATS).find(k=>CATS[k][0]===n);return c?()=>{sel=new Set([c]);drawChips();go('exersare');newPractice()}:null},
+    pasi:()=>[{rang:4,text:'Fă o rundă scurtă de exersare.',buton:'Exersează',mergi:()=>go('exersare')}],
     intrebare:q=>E('div','aq',q),
     raspunde:answer,
     salut:'Salut! Întreabă-mă ceva din lecție. Te duc la locul răspunsului.',
