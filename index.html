@@ -293,9 +293,9 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 <div id="toasts" aria-live="polite"></div>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
 <script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=15"></script>
-<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=9"></script>
-<script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=1"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=24"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=10"></script>
+<script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=2"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=25"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -706,7 +706,18 @@ function regPast(v){
 const ALTE=Object.fromEntries('arise|arose;awake|awoke;bear|bore;bind|bound;breed|bred;broadcast|broadcast;cast|cast;cling|clung;creep|crept;flee|fled;fling|flung;grind|ground;kneel|knelt;leap|leapt/leaped;overcome|overcame;mistake|mistook;quit|quit;shed|shed;slide|slid;sling|slung;spill|spilt/spilled;spin|spun;spit|spat;spoil|spoilt/spoiled;thrust|thrust;tread|trod;upset|upset;weave|wove;weep|wept;wind|wound;withdraw|withdrew;wring|wrung'.split(';').map(x=>x.split('|')));
 const MODALE={can:'could',will:'would',may:'might',shall:'should',must:''};
 const irrRow=w=>IRR.find(r=>r[0]===w||r[1].split('/').includes(w));
+// „ce înseamnă bought?”: aplicația nu are traduceri, dar știe al cui trecut e; {b: verbul} sau {ed: true}
+function dinTrecut(n){
+  const m=/^(?:ce (?:inseamna|e|este|verb e|verb este|forma e|forma este)|de unde vine|tradu|traducerea lui)(?: verbul| cuvantul)? ([a-z]{2,14})$/.exec(n),x=m&&m[1];
+  if(!x||STOPW.has(x)||BLOCK.has(x)||/^(was|were)$/.test(x))return null;
+  const r=IRR.find(r=>r[1].split('/').includes(x)&&r[0]!==x),a=r?r[0]:Object.keys(ALTE).find(k=>k!==x&&ALTE[k].split('/').includes(x));
+  return a?{x,b:a}:/[a-z]{2}ed$/.test(x)&&!irrRow(x)&&!ALTE[x]?{x,ed:true}:null}
 function verbCard(n){
+  const t=dinTrecut(n);
+  if(t){const d=E('div','acard');d.append(E('div','akind',t.b?'Verb neregulat, la trecut':'Verb la trecut'),E('b','',t.b?t.x+' = trecutul lui '+t.b:t.x),
+      E('p','',t.b?'Perechea se învață pe de rost: '+t.b+' → '+t.x+'.':'Se termină în -ed, deci pare trecutul unui verb regulat. Verbul de bază îl afli scoțând -ed sau -d (la -ied, pui -y în loc).'),
+      E('p','','Traducerea nu e în aplicație: caută '+(t.b?'„'+t.b+'”':'verbul de bază')+' în dicționar.'));
+    d.insertAdjacentHTML('beforeend',SPK(t.b?t.b+', '+t.x:t.x));return d}
   const w=n.split(' ').filter(Boolean),pastQ=/trecut|past|forma/.test(n);
   let cand=null;
   if(pastQ)cand=w[w.length-1];
@@ -762,6 +773,7 @@ if(window.Robotel){
   // exercițiile paginii trec prin jurnal(); playerul comun apare doar în fereastra robotelului
   document.addEventListener('exercitii:raspuns',e=>{const d=e.detail;window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:d.q.sec,ok:d.ok,c:d.sol,a:d.dat,...pentruStat(d.q.q,d.q.answers[0],d.q.cheieStat)})});
   Robotel.init({
+    voce:false, // pronunția are butoanele ei; o voce românească ar citi greșit cuvintele englezești
     stil:false,mascota:btn,svg:ROBOT('bot'),clasaSugestie:'',
     panou:`<div class="askpanel" id="askpanel" role="dialog" aria-label="Asistent"><div class="ahead"><span data-rb="fata">${ROBOT('bot')}</span><div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" data-rb="inchide" aria-label="Închide">×</button></div><div class="achips" id="achips" data-rb="sugestii"></div><form class="aform" id="aform" data-rb="form"><input type="text" id="ain" data-rb="intrebare" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" data-rb="raspuns" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p></div>`,
     marime:{mic:72,mare:116,fata:[46,52]},
