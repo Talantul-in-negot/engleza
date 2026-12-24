@@ -302,6 +302,9 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>esc(s).replace(/\[\[(.*?)\]\]/g,'<u>$1</u>');
+// partea subliniată [[…]]: în fereastra robotelului subliniată, în statistici marcată (**…**), cu aceeași cheie ca înainte
+const desenat=s=>{const e=document.createElement('span');e.innerHTML=fmt(s);return e},faraMarcaj=s=>String(s).replace(/\[\[|\]\]/g,'');
+const pentruStat=(q,c,k)=>/\[\[/.test(q)?{q:q.replace(/\[\[(.*?)\]\]/g,'**$1**'),k:k||q+' | '+c}:{q,k};
 const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/,/g,' ').replace(/\bdid not\b/g,"didn't").replace(/\bwas not\b/g,"wasn't").replace(/\bwere not\b/g,"weren't").replace(/\bcould not\b/g,"couldn't").replace(/\bwould not\b/g,"wouldn't").replace(/\bcannot\b/g,"can't").replace(/\s+/g,' ').trim().replace(/[\s.?!;]+$/,'');
 // la verbe, „was/were” sau „burned, burnt” sunt bune dacă fiecare variantă scrisă e corectă
 const potrivit=(alte,v,verb)=>{const a=alte.map(norm);if(a.includes(norm(v)))return true;if(!verb)return false;const p=String(v).split(/\/|,|\s(?:sau|or)\s/i).map(norm).filter(Boolean);return p.length>1&&p.every(x=>a.includes(x))};
@@ -493,7 +496,7 @@ function act(inp){
   judge(inp.value,false);
 }
 // jurnalul de răspunsuri pentru statistici (shared/statistici.v1.js); dictările au același enunț, deci primesc începutul propoziției
-function jurnal(q,ok,v){if(q.rb&&window.Robotel&&Robotel.raspuns)Robotel.raspuns({q:q.rb,ok,dat:v,mod:S.mode==='test'||S.mode==='boss'?'test':'exersare'});window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v})}
+function jurnal(q,ok,v){if(q.rb&&window.Robotel&&Robotel.raspuns)Robotel.raspuns({q:q.rb,ok,dat:v,mod:S.mode==='test'||S.mode==='boss'?'test':'exersare'});window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v,...(q.c==='dict'?{}:pentruStat(q.p,q.a[0]))})}
 function record(v,q){const ok=potrivit(q.a,v,q.c==='irr');if(ok)S.ok++;S.res.push({q,v,ok});srs(q,ok);reward(ok,S.mode);jurnal(q,ok,v);return ok}
 function judge(v,skip){
   const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});srs(q,false);reward(false,S.mode);jurnal(q,false,'')}
@@ -757,7 +760,7 @@ if(window.Robotel){
   document.body.append(btn);
   window.Statistici&&Statistici.start({app:'engleza',eticheta:'Engleză',player:false});
   // exercițiile paginii trec prin jurnal(); playerul comun apare doar în fereastra robotelului
-  document.addEventListener('exercitii:raspuns',e=>{const d=e.detail;window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:d.q.sec,ok:d.ok,k:d.q.cheieStat,q:d.q.q,c:d.sol,a:d.dat})});
+  document.addEventListener('exercitii:raspuns',e=>{const d=e.detail;window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:d.q.sec,ok:d.ok,c:d.sol,a:d.dat,...pentruStat(d.q.q,d.q.answers[0],d.q.cheieStat)})});
   Robotel.init({
     stil:false,mascota:btn,svg:ROBOT('bot'),clasaSugestie:'',
     panou:`<div class="askpanel" id="askpanel" role="dialog" aria-label="Asistent"><div class="ahead"><span data-rb="fata">${ROBOT('bot')}</span><div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" data-rb="inchide" aria-label="Închide">×</button></div><div class="achips" id="achips" data-rb="sugestii"></div><form class="aform" id="aform" data-rb="form"><input type="text" id="ain" data-rb="intrebare" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" data-rb="raspuns" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p></div>`,
@@ -771,7 +774,8 @@ if(window.Robotel){
     seturi:()=>Object.keys(CATS).filter(c=>c!=='dict').map(c=>({nume:CATS[c][0],cap:'Past Simple',mergi:()=>laCategorie(c),
       intrebari:()=>items.filter(i=>i.c===c).map(i=>({type:'fill',q:i.p,qM:CATS[c][1]+' '+i.p,answers:i.a,why:N[i.n],indiciu:N[i.n],sec:CATS[c][0],irr:c==='irr'})),
       reguli:()=>[...new Set(items.filter(i=>i.c===c).map(i=>N[i.n]).filter(Boolean))].slice(0,2).map(text=>({titlu:CATS[c][0],text}))})),
-    exercitii:{acelasiRaspuns:(v,a,q)=>potrivit(q.answers,v,q.irr)},
+    desen:desenat,
+    exercitii:{rich:desenat,plain:faraMarcaj,acelasiRaspuns:(v,a,q)=>potrivit(q.answers,v,q.irr)},
     pasi:()=>[{rang:4,text:'Fă o rundă scurtă de exersare.',buton:'Exersează',mergi:()=>go('exersare')}],
     intrebare:q=>E('div','aq',q),
     raspunde:answer,

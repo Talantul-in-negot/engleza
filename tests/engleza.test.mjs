@@ -255,3 +255,19 @@ test('două file: punctele din cealaltă filă nu se pierd', () => {
   assert.ok(dupa.xp > x.xp, `${dupa.xp} > ${x.xp}`); assert.equal(dupa.ok, 2);
   assert.equal(JSON.parse(ls.getItem('prof_Elev')).stories, 1); assert.deepEqual(JSON.parse(ls.getItem('players')), ['Elev', 'Ana']);
 });
+
+test('partea subliniată [[…]]: fără paranteze în fereastra robotelului și în statistici', async () => {
+  const p = deschidePagina({}), { w, d } = p, form = d.querySelector('[data-rb=form]');
+  const ask = async t => { form.querySelector('input').value = t; form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 60)); };
+  // rămân doar exercițiile cu parte subliniată, ca întrebarea să fie sigur una dintre ele
+  const { items } = w.__t, wh = items.filter(i => i.c === 'wh' && i.p.includes('[[')); assert.ok(wh.length > 5);
+  items.splice(0, items.length, ...wh);
+  await ask('întreabă-mă tu');
+  const panou = d.querySelector('#askpanel');
+  assert.match(panou.textContent, /Întrebarea 1 din 5/); assert.ok(panou.querySelector('.q u'), 'partea subliniată'); assert.doesNotMatch(panou.textContent, /\[\[|\]\]/);
+  scrie(w, panou.querySelector('input.txt'), 'xyz'); await new Promise(r => setTimeout(r, 60));
+  assert.doesNotMatch(panou.textContent, /\[\[|\]\]|undefined/);
+  const g = JSON.parse(w.localStorage.getItem('stat:engleza')).g[0];
+  assert.match(g.q, /\*\*.+\*\*/); assert.doesNotMatch(g.q, /\[\[/); assert.match(g.k, /\[\[.*\]\].* \| /);
+  assert.deepEqual(p.erori, []);
+});
