@@ -95,6 +95,7 @@ body{padding-bottom:84px}body:has(.fb.sheet) #askbtn{bottom:calc(var(--sh,190px)
 .aout{padding:0 14px 8px}.aq{border-radius:14px}
 .acard{border:0;background:none;padding:2px 0}.acard+.acard{margin-top:2px}
 .ago{box-shadow:none}
+@media(max-height:760px),(max-width:600px){.askpanel.answered .achips{flex:none;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.askpanel.answered .achips>*{flex:none}}
 .anote{display:none}
 @media print{#askbtn,.askpanel{display:none!important}}
 .ck{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.ck path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:dr .45s .05s forwards}
@@ -291,8 +292,10 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 
 <div id="toasts" aria-live="polite"></div>
 <script src="https://talantul-in-negot.github.io/shared/recompense.v1.js?v=5"></script>
-<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=13"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=22"></script>
+<script src="https://talantul-in-negot.github.io/shared/statistici.v1.js?v=15"></script>
+<script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=9"></script>
+<script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=1"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=24"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -490,7 +493,7 @@ function act(inp){
   judge(inp.value,false);
 }
 // jurnalul de răspunsuri pentru statistici (shared/statistici.v1.js); dictările au același enunț, deci primesc începutul propoziției
-function jurnal(q,ok,v){if(q.rb&&window.Robotel&&Robotel.raspuns)Robotel.raspuns({q:q.rb,ok,mod:S.mode==='test'||S.mode==='boss'?'test':'exersare'});window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v})}
+function jurnal(q,ok,v){if(q.rb&&window.Robotel&&Robotel.raspuns)Robotel.raspuns({q:q.rb,ok,dat:v,mod:S.mode==='test'||S.mode==='boss'?'test':'exersare'});window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:CATS[q.c][0],ok,q:q.c==='dict'?'(ascultă) '+q.a[0].split(' ').slice(0,3).join(' ')+' …':q.p,c:q.a[0],a:v})}
 function record(v,q){const ok=potrivit(q.a,v,q.c==='irr');if(ok)S.ok++;S.res.push({q,v,ok});srs(q,ok);reward(ok,S.mode);jurnal(q,ok,v);return ok}
 function judge(v,skip){
   const q=S.q[S.i],ok=!skip&&record(v,q);if(skip){S.res.push({q,v:'',ok:false});srs(q,false);reward(false,S.mode);jurnal(q,false,'')}
@@ -753,6 +756,8 @@ const laCategorie=c=>{sel=new Set([c]);drawChips();go('exersare');newPractice()}
 if(window.Robotel){
   document.body.append(btn);
   window.Statistici&&Statistici.start({app:'engleza',eticheta:'Engleză',player:false});
+  // exercițiile paginii trec prin jurnal(); playerul comun apare doar în fereastra robotelului
+  document.addEventListener('exercitii:raspuns',e=>{const d=e.detail;window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:d.q.sec,ok:d.ok,k:d.q.cheieStat,q:d.q.q,c:d.sol,a:d.dat})});
   Robotel.init({
     stil:false,mascota:btn,svg:ROBOT('bot'),clasaSugestie:'',
     panou:`<div class="askpanel" id="askpanel" role="dialog" aria-label="Asistent"><div class="ahead"><span data-rb="fata">${ROBOT('bot')}</span><div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" data-rb="inchide" aria-label="Închide">×</button></div><div class="achips" id="achips" data-rb="sugestii"></div><form class="aform" id="aform" data-rb="form"><input type="text" id="ain" data-rb="intrebare" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" data-rb="raspuns" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p></div>`,
@@ -762,6 +767,11 @@ if(window.Robotel){
     indicii:true,pot:'îți explic o regulă și te duc la locul ei',
     exerseaza:n=>{const c=Object.keys(CATS).find(k=>CATS[k][0]===n);return c?()=>laCategorie(c):null},
     exersari:()=>Object.keys(CATS).map(c=>({nume:CATS[c][0],mergi:()=>laCategorie(c),intrebari:()=>shuf(items.filter(i=>i.c===c)).map(i=>({type:'fill',q:i.p,answers:i.a,why:N[i.n]}))})),
+    // „Întreabă-mă tu” și planul de test (shared/antrenor.v1.js): aceleași exerciții, cu cerința scrisă; dictările au nevoie de sunet
+    seturi:()=>Object.keys(CATS).filter(c=>c!=='dict').map(c=>({nume:CATS[c][0],cap:'Past Simple',mergi:()=>laCategorie(c),
+      intrebari:()=>items.filter(i=>i.c===c).map(i=>({type:'fill',q:i.p,qM:CATS[c][1]+' '+i.p,answers:i.a,why:N[i.n],indiciu:N[i.n],sec:CATS[c][0],irr:c==='irr'})),
+      reguli:()=>[...new Set(items.filter(i=>i.c===c).map(i=>N[i.n]).filter(Boolean))].slice(0,2).map(text=>({titlu:CATS[c][0],text}))})),
+    exercitii:{acelasiRaspuns:(v,a,q)=>potrivit(q.answers,v,q.irr)},
     pasi:()=>[{rang:4,text:'Fă o rundă scurtă de exersare.',buton:'Exersează',mergi:()=>go('exersare')}],
     intrebare:q=>E('div','aq',q),
     raspunde:answer,
