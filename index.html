@@ -296,7 +296,7 @@ body{padding-bottom:150px}#askbtn{bottom:70px}.askpanel{bottom:150px}
 <script src="https://talantul-in-negot.github.io/shared/offline.v1.js?v=1" defer></script>
 <script src="https://talantul-in-negot.github.io/shared/exercitii.v1.js?v=12"></script>
 <script src="https://talantul-in-negot.github.io/shared/antrenor.v1.js?v=4"></script>
-<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=30"></script>
+<script src="https://talantul-in-negot.github.io/shared/robotel.v2.js?v=31"></script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -774,7 +774,6 @@ if(window.Robotel){
   // exercițiile paginii trec prin jurnal(); playerul comun apare doar în fereastra robotelului
   document.addEventListener('exercitii:raspuns',e=>{const d=e.detail;window.Statistici&&Statistici.log('engleza',{e:'Engleză',s:d.q.sec,ok:d.ok,c:d.sol,a:d.dat,...pentruStat(d.q.q,d.q.answers[0],d.q.cheieStat)})});
   Robotel.init({
-    voce:false, // pronunția are butoanele ei; o voce românească ar citi greșit cuvintele englezești
     stil:false,mascota:btn,svg:ROBOT('bot'),clasaSugestie:'',
     panou:`<div class="askpanel" id="askpanel" role="dialog" aria-label="Asistent"><div class="ahead"><span data-rb="fata">${ROBOT('bot')}</span><div><b>Întreabă-mă</b><span>Răspund din regulile și hărțile aplicației.</span></div><button type="button" id="ax" data-rb="inchide" aria-label="Închide">×</button></div><div class="achips" id="achips" data-rb="sugestii"></div><form class="aform" id="aform" data-rb="form"><input type="text" id="ain" data-rb="intrebare" maxlength="120" placeholder="Ex: cum fac negativul?" aria-label="Întrebarea ta"><button class="pri" type="submit">Întreabă</button></form><div class="aout" id="aout" data-rb="raspuns" aria-live="polite"></div><p class="anote">Răspunsurile vin din textul aplicației, nu de la o inteligență artificială.</p></div>`,
     marime:{mic:72,mare:116,fata:[46,52]},
